@@ -1,4 +1,5 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Core.Models;
 
 namespace FraisCAS.ViewModels;
@@ -61,6 +62,14 @@ public partial class PersonItemViewModel : ObservableObject
     {
         if (!_silent) _owner.OnHasCarChanged(this, value);
     }
+
+    /// <summary>Toggles the leader flag; bound to the "Leader" label so that it is tappable like the checkbox.</summary>
+    [RelayCommand]
+    private void ToggleLeader() => IsLeader = !IsLeader;
+
+    /// <summary>Toggles the car flag; bound to the "Car" label so that it is tappable like the checkbox.</summary>
+    [RelayCommand]
+    private void ToggleCar() => HasCar = !HasCar;
 
     /// <summary>Updates the "car" checkbox without triggering the addition/removal of a car.</summary>
     /// <param name="value">The new value of the checkbox.</param>

@@ -71,9 +71,17 @@
                                         </Grid>
                                         <HorizontalStackLayout Spacing="4" Margin="-8,0,0,0">
                                             <CheckBox IsChecked="{Binding IsLeader}" MinimumWidthRequest="0" WidthRequest="40" />
-                                            <Label Text="{loc:Translate People_IsLeader}" VerticalOptions="Center" Margin="0,0,16,0" />
+                                            <Label Text="{loc:Translate People_IsLeader}" VerticalOptions="Center" Margin="0,0,16,0" Padding="0,10">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding ToggleLeaderCommand}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
                                             <CheckBox IsChecked="{Binding HasCar}" MinimumWidthRequest="0" WidthRequest="40" />
-                                            <Label Text="{loc:Translate People_HasCar}" VerticalOptions="Center" />
+                                            <Label Text="{loc:Translate People_HasCar}" VerticalOptions="Center" Padding="0,10,24,10">
+                                                <Label.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding ToggleCarCommand}" />
+                                                </Label.GestureRecognizers>
+                                            </Label>
                                         </HorizontalStackLayout>
                                         <BoxView Style="{StaticResource Separator}" />
                                     </VerticalStackLayout>

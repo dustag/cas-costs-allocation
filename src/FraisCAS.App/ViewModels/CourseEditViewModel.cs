@@ -197,6 +197,12 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             await Dialogs.AlertAsync(T("People_FromContacts"), T("People_ContactsUnavailable"));
         }
+        catch (Exception ex)
+        {
+            // Any other failure of the platform picker must not crash the app (commands rethrow on the UI thread).
+            MauiProgram.LogCrash(ex);
+            await Dialogs.AlertAsync(T("People_FromContacts"), T("People_ContactsUnavailable"));
+        }
     }
 
     /// <summary>Adds a person to the course and to the lists.</summary>

@@ -21,7 +21,16 @@ public sealed class ContactPickerService
                 throw new PermissionException("ContactsRead");
         }
 
-        var contact = await Contacts.Default.PickContactAsync();
+        Contact? contact;
+        try
+        {
+            contact = await Contacts.Default.PickContactAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            // MAUI reports a picker closed without a choice as a cancelled task (Android).
+            return null;
+        }
         if (contact is null) return null;
 
         // Some contacts have no display name: rebuild it from given and family names.

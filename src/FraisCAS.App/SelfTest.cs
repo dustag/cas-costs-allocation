@@ -103,7 +103,7 @@ internal static class SelfTest
         var section = (await sections.GetDefaultAsync())!;
         log($"Section par défaut : {section.Name}");
 
-        var leader = new Person { Name = "Anne Chef", IsLeader = true, Phone = "079 000 00 00" };
+        var leader = new Person { Name = "Anne CdC", IsLeader = true, Phone = "079 000 00 00" };
         var a = new Person { Name = "Bruno" };
         var b = new Person { Name = "Carla", Email = "carla@example.com" };
         var c = new Person { Name = "Dario" };

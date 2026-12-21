@@ -8,12 +8,17 @@ namespace FraisCAS.Core.Services;
 /// <param name="Group">The group the expense was actually split among.</param>
 /// <param name="GroupSize">The number of people sharing the expense.</param>
 /// <param name="Payer">The person to reimburse, or null if none was selected.</param>
+/// <param name="IndependentCount">
+/// For a car split with participants travelling by their own means: how many of them only pay their part of
+/// the leaders' share. <see cref="GroupSize"/> is then the number of people travelling together. 0 otherwise.
+/// </param>
 public sealed record SettlementLine(
     Expense Expense,
     decimal Amount,
     SplitGroup Group,
     int GroupSize,
-    Person? Payer);
+    Person? Payer,
+    int IndependentCount = 0);
 
 /// <summary>Balance of one person: Paid = money advanced; Share = part owed; Net &gt; 0: receives, Net &lt; 0: must pay.</summary>
 /// <param name="Person">The person.</param>
@@ -65,6 +70,9 @@ public sealed class Settlement
 
     /// <summary>Gets the number of leaders.</summary>
     public int LeaderCount { get; init; }
+
+    /// <summary>Gets the number of participants who travel by their own means.</summary>
+    public int IndependentCount { get; init; }
 }
 
 /// <summary>
@@ -83,6 +91,7 @@ public static class SettlementCalculator
         var p = course.Parameters;
         var people = course.People;
         var participants = people.Where(x => !x.IsLeader).ToList();
+        var independents = participants.Where(x => x.TravelsIndependently).ToList();
         var warnings = new List<SettlementWarning>();
 
         if (people.Count == 0) warnings.Add(SettlementWarning.NoPeople);
@@ -102,9 +111,14 @@ public static class SettlementCalculator
             // With no participant (leaders only), split among everyone rather than losing the expense.
             var members = group == SplitGroup.Participants && participants.Count > 0 ? participants : people;
             var payer = people.FirstOrDefault(x => x.Id == expense.PayerId);
+            var travellers = people.Where(x => !x.IsIndependentParticipant).ToList();
+            // Participants coming by their own means did not ride in the cars: they only share the leaders' part.
+            var splitByTravel = expense is CarExpense && independents.Count > 0 && participants.Count > 0 && travellers.Count > 0;
 
-            lines.Add(new SettlementLine(expense, amount, members == people ? SplitGroup.Everyone : SplitGroup.Participants,
-                members.Count, payer));
+            lines.Add(splitByTravel
+                ? new SettlementLine(expense, amount, group, travellers.Count, payer, independents.Count)
+                : new SettlementLine(expense, amount, members == people ? SplitGroup.Everyone : SplitGroup.Participants,
+                    members.Count, payer));
 
             if (payer is null)
             {
@@ -115,6 +129,11 @@ public static class SettlementCalculator
             if (members.Count == 0) continue;
 
             paid[payer.Id] += amount;
+            if (splitByTravel)
+            {
+                ShareCarByTravel(amount, group, travellers, participants, share);
+                continue;
+            }
             // Shares are kept unrounded so that balances sum exactly to zero.
             var part = amount / members.Count;
             foreach (var m in members) share[m.Id] += part;
@@ -130,7 +149,37 @@ public static class SettlementCalculator
             Warnings = warnings,
             ParticipantCount = participants.Count,
             LeaderCount = people.Count - participants.Count,
+            IndependentCount = independents.Count,
         };
+    }
+
+    /// <summary>
+    /// Splits a car expense when some participants come by their own means (usage of many sections, art. 8.3):
+    /// the cost is divided per head among the people travelling together (leaders included). Each travelling
+    /// participant pays their head share; the leaders' head shares are split among all participants, including
+    /// those who came by their own means, who therefore only pay that part.
+    /// When leaders share car costs, everyone travelling pays their head share and independent participants pay nothing.
+    /// </summary>
+    /// <param name="amount">The amount of the car expense, in CHF.</param>
+    /// <param name="group">The split group of car costs given by the section parameters.</param>
+    /// <param name="travellers">The people who travelled together (leaders and non-independent participants).</param>
+    /// <param name="participants">All participants (non-leaders), independent ones included.</param>
+    /// <param name="share">The shares being accumulated, by person id; updated in place.</param>
+    private static void ShareCarByTravel(decimal amount, SplitGroup group, List<Person> travellers,
+        List<Person> participants, Dictionary<Guid, decimal> share)
+    {
+        // Shares are kept unrounded so that balances sum exactly to zero.
+        var perHead = amount / travellers.Count;
+        if (group == SplitGroup.Everyone)
+        {
+            foreach (var t in travellers) share[t.Id] += perHead;
+            return;
+        }
+        foreach (var t in travellers.Where(x => !x.IsLeader)) share[t.Id] += perHead;
+        var leadersPart = perHead * travellers.Count(x => x.IsLeader);
+        if (leadersPart == 0) return;
+        var partOfLeaders = leadersPart / participants.Count;
+        foreach (var m in participants) share[m.Id] += partOfLeaders;
     }
 
     /// <summary>Greedy algorithm: the largest debtor pays the largest creditor, and so on (at most n-1 transfers).</summary>

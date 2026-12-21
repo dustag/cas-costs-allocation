@@ -6,14 +6,15 @@ selon l'art. 8 du règlement des courses (« Dispositions financières et défra
 ## Fonctions
 
 - **Courses** : chaque décompte est enregistré (un fichier JSON par course), peut être dupliqué ou supprimé.
-- **Personnes** : saisie libre ou depuis le carnet d'adresses ; cases « Chef » et « Voiture ».
+- **Personnes** : saisie libre ou depuis le carnet d'adresses ; cases « CdC » (chef de course), « Voiture » et « Autonome » (se rend au départ par ses propres moyens).
+  Le bouton « + Saisir une personne » ouvre un formulaire (nom, téléphone, e-mail).
 - **Frais** :
   - voitures : km × indemnité de la section (0.50 CHF/km par défaut) + parking/péage ;
-  - nuitées des chefs, plafonnées par nuit selon la section (art. 8.4) ;
-  - transports publics des chefs, au demi-tarif (art. 8.3) ;
+  - nuitées des CdC, plafonnées par nuit selon la section (art. 8.4) ;
+  - transports publics des CdC, au demi-tarif (art. 8.3) ;
   - guide de montagne ;
   - autres frais, répartis entre les participants ou entre tous.
-- **Sections** : paramètres propres à chaque section (indemnité km, plafond nuitée, arrondi, chefs exonérés ou non).
+- **Sections** : paramètres propres à chaque section (indemnité km, plafond nuitée, arrondi, CdC exonérés ou non).
   Ils sont copiés dans la course, pour que les anciens décomptes ne changent pas si la section est modifiée.
 - **Décompte** : détail, part par personne, remboursements (nombre minimal de virements, arrondis aux 5 ct.).
 - **Envoi** : image du décompte via la feuille de partage (WhatsApp, Messages, e-mail…), e-mail avec image jointe,
@@ -24,10 +25,18 @@ selon l'art. 8 du règlement des courses (« Dispositions financières et défra
 
 ## Règles de calcul
 
-1. Chaque frais est payé par une personne (le conducteur pour une voiture, le chef pour ses frais).
-2. Il est réparti à parts égales entre les **participants** (les chefs sont exonérés, art. 8.3 et 8.4),
+1. Chaque frais est payé par une personne (le conducteur pour une voiture, le CdC pour ses frais).
+2. Il est réparti à parts égales entre les **participants** (les CdC sont exonérés, art. 8.3 et 8.4),
    ou entre **tous** si la section le prévoit (voitures, guide) ou si le frais « autre » est configuré ainsi.
-3. Solde = montant avancé − part due. Les virements vont des débiteurs vers les créanciers.
+3. **Autonome** (usage de nombreuses sections) : un participant qui se rend au départ par ses propres
+   moyens ne paie que sa part des frais de voiture des CdC. Les frais de voiture sont divisés par le nombre de
+   personnes du déplacement (CdC compris) ; chaque participant du déplacement paie sa part, et la part des CdC est
+   répartie entre tous les participants, y compris ceux venus par leurs propres moyens.
+   Exemple : 1 CdC et 5 participants en 2 voitures pour CHF 108.– et 1 participant par ses propres moyens :
+   18.– par personne du déplacement ; les 18.– du CdC sont répartis entre les 6 participants (3.– chacun).
+   Chaque participant du déplacement paie 21.–, celui venu par ses propres moyens 3.–.
+   Les autres frais des CdC (nuitées, transports publics) restent répartis entre tous les participants.
+4. Solde = montant avancé − part due. Les virements vont des débiteurs vers les créanciers.
 
 ## Ajouter un type de frais
 

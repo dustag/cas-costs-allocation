@@ -373,11 +373,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
         var settlement = SettlementCalculator.Compute(_course);
         TotalText = Money.Format(settlement.Total);
-        // All participants owe the same share; Max() just picks it (0 if there is none).
-        var participantShare = settlement.Balances.Where(b => !b.Person.IsLeader).Select(b => b.Share).DefaultIfEmpty(0).Max();
-        PerParticipantText = settlement.ParticipantCount > 0
-            ? T("Course_PerParticipant", Money.Format(Money.Round(participantShare, Parameters.RoundingStep)))
-            : "";
+        PerParticipantText = ParameterTexts.PerParticipant(settlement, Parameters.RoundingStep);
 
         var p = Parameters;
         ParametersText = ParameterTexts.Summary(p);

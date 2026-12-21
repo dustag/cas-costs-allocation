@@ -133,11 +133,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         TotalText = Money.Format(s.Total);
         CountsText = T("Settlement_Counts", s.ParticipantCount, s.LeaderCount);
 
-        // All participants owe the same share; Max() just picks it (0 if there is none).
-        var participantShare = s.Balances.Where(b => !b.Person.IsLeader).Select(b => b.Share).DefaultIfEmpty(0).Max();
-        PerParticipantText = s.ParticipantCount > 0
-            ? T("Course_PerParticipant", Money.Format(Money.Round(participantShare, p.RoundingStep)))
-            : "";
+        PerParticipantText = ParameterTexts.PerParticipant(s, p.RoundingStep);
 
         Lines.Clear();
         foreach (var line in s.Lines)
@@ -194,7 +190,12 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
             _ => null,
         };
         var payer = line.Payer is null ? T("Settlement_NoPayer") : T("Settlement_PaidBy", line.Payer.Name);
-        var split = T(line.Group == SplitGroup.Everyone ? "Settlement_SplitEveryone" : "Settlement_SplitParticipants", line.GroupSize);
+        var split = line.IndependentCount > 0
+            // Car split per head among the people travelling together; those who came by their own means only
+            // pay part of the leaders' share (or nothing when leaders pay their own share).
+            ? T(line.Group == SplitGroup.Everyone ? "Settlement_SplitTravellersEveryone" : "Settlement_SplitTravellers",
+                line.GroupSize, line.IndependentCount)
+            : T(line.Group == SplitGroup.Everyone ? "Settlement_SplitEveryone" : "Settlement_SplitParticipants", line.GroupSize);
         return string.Join(" · ", new[] { calc, payer, split }.Where(x => x is not null));
     }
 

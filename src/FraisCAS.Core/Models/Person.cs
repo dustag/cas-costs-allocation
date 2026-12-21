@@ -17,4 +17,15 @@ public sealed class Person
 
     /// <summary>Gets or sets whether the person is a tour/course leader: leaders do not pay their share of costs split among participants.</summary>
     public bool IsLeader { get; set; }
+
+    /// <summary>
+    /// Gets or sets whether the person goes to the start of the course by their own means instead of
+    /// travelling with the group. Such a participant only pays their part of the leaders' share of the
+    /// car costs (common usage, depends on the section). Ignored for leaders.
+    /// </summary>
+    public bool TravelsIndependently { get; set; }
+
+    /// <summary>Gets whether the person is a participant (not a leader) who travels by their own means.</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool IsIndependentParticipant => !IsLeader && TravelsIndependently;
 }

@@ -20,6 +20,7 @@ public partial class PersonItemViewModel : ObservableObject
         // Backing fields are set directly so that no change callback runs during construction.
         name = person.Name;
         isLeader = person.IsLeader;
+        travelsIndependently = person.IsIndependentParticipant;
     }
 
     /// <summary>Gets the person model.</summary>
@@ -33,6 +34,9 @@ public partial class PersonItemViewModel : ObservableObject
 
     /// <summary>Whether the person's car is used for the course.</summary>
     [ObservableProperty] private bool hasCar;
+
+    /// <summary>Whether the participant goes to the start by their own means (only pays part of the leaders' car share).</summary>
+    [ObservableProperty] private bool travelsIndependently;
 
     /// <summary>Gets the phone number and e-mail, separated by " · " (empty if none).</summary>
     public string? Contact => string.Join(" · ", new[] { Person.Phone, Person.Email }.Where(s => !string.IsNullOrWhiteSpace(s)));
@@ -50,7 +54,21 @@ public partial class PersonItemViewModel : ObservableObject
     partial void OnIsLeaderChanged(bool value)
     {
         Person.IsLeader = value;
+        // "Own means" only applies to participants: a leader always counts as travelling with the group.
+        if (value) TravelsIndependently = false;
         _owner.OnLeaderChanged(this);
+    }
+
+    /// <summary>
+    /// Copies the "own means" flag to the model and updates the totals. A person coming by their own means
+    /// does not drive the group, so their car (if any) is removed.
+    /// </summary>
+    /// <param name="value">The new value of the flag.</param>
+    partial void OnTravelsIndependentlyChanged(bool value)
+    {
+        Person.TravelsIndependently = value;
+        if (value && HasCar) HasCar = false; // removes the car and recalculates
+        else _owner.Recalculate();
     }
 
     /// <summary>True while <see cref="SetHasCarSilently"/> updates the checkbox, to avoid adding or removing a car.</summary>
@@ -60,7 +78,10 @@ public partial class PersonItemViewModel : ObservableObject
     /// <param name="value">The new value of the checkbox.</param>
     partial void OnHasCarChanged(bool value)
     {
-        if (!_silent) _owner.OnHasCarChanged(this, value);
+        if (_silent) return;
+        // A person whose car is used travels with the group.
+        if (value) TravelsIndependently = false;
+        _owner.OnHasCarChanged(this, value);
     }
 
     /// <summary>Toggles the leader flag; bound to the "Leader" label so that it is tappable like the checkbox.</summary>
@@ -70,6 +91,10 @@ public partial class PersonItemViewModel : ObservableObject
     /// <summary>Toggles the car flag; bound to the "Car" label so that it is tappable like the checkbox.</summary>
     [RelayCommand]
     private void ToggleCar() => HasCar = !HasCar;
+
+    /// <summary>Toggles the "own means" flag; bound to its label so that it is tappable like the checkbox.</summary>
+    [RelayCommand]
+    private void ToggleTravelsIndependently() => TravelsIndependently = !TravelsIndependently;
 
     /// <summary>Updates the "car" checkbox without triggering the addition/removal of a car.</summary>
     /// <param name="value">The new value of the checkbox.</param>

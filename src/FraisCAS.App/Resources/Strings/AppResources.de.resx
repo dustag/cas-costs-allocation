@@ -20,8 +20,8 @@
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>z. B. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Bemerkungen</value></data>
   <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Route, Bemerkungen…</value></data>
-  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · Übernachtung Leitung: max. {1} CHF/Nacht</value></data>
-  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · Übernachtung Leitung: ohne Obergrenze</value></data>
+  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · Übernachtung Tourenleitung: max. {1} CHF/Nacht</value></data>
+  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · Übernachtung Tourenleitung: ohne Obergrenze</value></data>
   <data name="Course_PerParticipant" xml:space="preserve"><value>d. h. {0} pro Teilnehmer/in</value></data>
   <data name="Course_ReloadParameters" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="Course_Section" xml:space="preserve"><value>Sektion</value></data>
@@ -55,7 +55,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Expense_SplitAmong" xml:space="preserve"><value>Aufgeteilt auf</value></data>
   <data name="Expenses_Add" xml:space="preserve"><value>+ Kosten hinzufügen</value></data>
   <data name="Expenses_Heading" xml:space="preserve"><value>Weitere Kosten</value></data>
-  <data name="Expenses_Help" xml:space="preserve"><value>Übernachtungen und ÖV der Leitung, Bergführer/in, weitere gemeinsame Kosten.</value></data>
+  <data name="Expenses_Help" xml:space="preserve"><value>Übernachtungen und ÖV der Tourenleitung, Bergführer/in, weitere gemeinsame Kosten.</value></data>
   <data name="Expenses_RemoveConfirm" xml:space="preserve"><value>«{0}» löschen?</value></data>
   <data name="Kind_Car" xml:space="preserve"><value>Auto</value></data>
   <data name="Kind_Guide" xml:space="preserve"><value>Bergführer/in</value></data>
@@ -70,10 +70,10 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>Das Adressbuch ist auf diesem Gerät nicht verfügbar.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Aus Kontakten</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
-  <data name="People_Heading" xml:space="preserve"><value>Teilnehmende und Leitung</value></data>
-  <data name="People_Help" xml:space="preserve"><value>«Leitung» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit) und «Auto» für Personen, deren Auto benutzt wird.</value></data>
-  <data name="People_IsLeader" xml:space="preserve"><value>Leitung</value></data>
-  <data name="People_LeaderChip" xml:space="preserve"><value>LEITUNG</value></data>
+  <data name="People_Heading" xml:space="preserve"><value>Teilnehmende und Tourenleitung</value></data>
+  <data name="People_Help" xml:space="preserve"><value>«TL» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit), «Auto» für Personen, deren Auto benutzt wird, und «Selbständig» für Teilnehmende, die selbst zum Treffpunkt reisen: Sie zahlen nur ihren Anteil an den Autokosten der Tourenleitung.</value></data>
+  <data name="People_IsLeader" xml:space="preserve"><value>TL</value></data>
+  <data name="People_LeaderChip" xml:space="preserve"><value>TL</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Vor- und Nachname</value></data>
   <data name="People_RemoveConfirm" xml:space="preserve"><value>{0} aus der Tour entfernen?</value></data>
   <data name="People_Rename" xml:space="preserve"><value>Person bearbeiten</value></data>
@@ -86,9 +86,9 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Section_DeleteConfirm" xml:space="preserve"><value>Sektion «{0}» löschen? Bestehende Touren behalten ihre Parameter.</value></data>
   <data name="Section_InvalidNumber" xml:space="preserve"><value>Ein Betrag ist ungültig.</value></data>
   <data name="Section_IsDefault" xml:space="preserve"><value>Standardsektion für neue Touren</value></data>
-  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Leitung zahlt ihren Anteil der Autokosten</value></data>
-  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Leitung zahlt ihren Anteil Bergführer/in</value></data>
-  <data name="Section_MaxOvernight" xml:space="preserve"><value>Obergrenze Übernachtung Leitung (CHF/Nacht)</value></data>
+  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Tourenleitung zahlt ihren Anteil der Autokosten</value></data>
+  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Tourenleitung zahlt ihren Anteil Bergführer/in</value></data>
+  <data name="Section_MaxOvernight" xml:space="preserve"><value>Obergrenze Übernachtung Tourenleitung (CHF/Nacht)</value></data>
   <data name="Section_MaxOvernightHelp" xml:space="preserve"><value>Betrag gemäss Jahresprogramm. Leer lassen: keine Obergrenze.</value></data>
   <data name="Section_Name" xml:space="preserve"><value>Name der Sektion</value></data>
   <data name="Section_NamePlaceholder" xml:space="preserve"><value>z. B. Bern</value></data>
@@ -96,7 +96,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Section_RatePerKm" xml:space="preserve"><value>Kilometerentschädigung (CHF/km)</value></data>
   <data name="Section_Rounding" xml:space="preserve"><value>Rundung der Rückzahlungen</value></data>
   <data name="Section_Rules" xml:space="preserve"><value>Aufteilung</value></data>
-  <data name="Section_RulesHelp" xml:space="preserve"><value>Standardmässig (Art. 8.3 und 8.4) werden Reise- und Übernachtungskosten der Leitung auf die Teilnehmenden aufgeteilt.</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Standardmässig (Art. 8.3 und 8.4) werden Reise- und Übernachtungskosten der Tourenleitung auf die Teilnehmenden aufgeteilt.</value></data>
   <data name="Section_Title" xml:space="preserve"><value>Sektion</value></data>
   <data name="Sections_Add" xml:space="preserve"><value>Sektion hinzufügen</value></data>
   <data name="Sections_DefaultChip" xml:space="preserve"><value>STANDARD</value></data>
@@ -104,7 +104,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Sections_Help" xml:space="preserve"><value>Jede Sektion hat eigene Entschädigungsregeln (Jahresprogramm). Sie werden bei der Wahl der Sektion in die Tour übernommen.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sektionen</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
-  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Leitung, Bergführer/in und weitere Kosten.</value></data>
+  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Tourenleitung, Bergführer/in und weitere Kosten.</value></data>
   <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Alle Rechte vorbehalten.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
@@ -136,8 +136,8 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Settlement_Total" xml:space="preserve"><value>Total</value></data>
   <data name="Settlement_TransferLine" xml:space="preserve"><value>{0} → {1}: {2}</value></data>
   <data name="Settlement_Transfers" xml:space="preserve"><value>Rückzahlungen</value></data>
-  <data name="Split_Everyone" xml:space="preserve"><value>Alle (inkl. Leitung)</value></data>
-  <data name="Split_EveryoneLong" xml:space="preserve"><value>Auf alle aufgeteilt, inkl. Leitung</value></data>
+  <data name="Split_Everyone" xml:space="preserve"><value>Alle (inkl. Tourenleitung)</value></data>
+  <data name="Split_EveryoneLong" xml:space="preserve"><value>Auf alle aufgeteilt, inkl. Tourenleitung</value></data>
   <data name="Split_Participants" xml:space="preserve"><value>Nur Teilnehmende</value></data>
   <data name="Split_ParticipantsLong" xml:space="preserve"><value>Auf die Teilnehmenden aufgeteilt</value></data>
   <data name="Tab_Courses" xml:space="preserve"><value>Touren</value></data>
@@ -157,4 +157,9 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Person_Email" xml:space="preserve"><value>E-Mail</value></data>
   <data name="Person_EmailPlaceholder" xml:space="preserve"><value>vorname.name@beispiel.ch</value></data>
   <data name="Person_OptionalHelp" xml:space="preserve"><value>Telefon und E-Mail sind freiwillig.</value></data>
+  <data name="People_OwnMeans" xml:space="preserve"><value>Selbständig</value></data>
+  <data name="Course_PerOwnMeans" xml:space="preserve"><value>also {0} pro Teilnehmende/n (selbständige Anreise)</value></data>
+  <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>also {0} pro Teilnehmende/n, {1} bei selbständiger Anreise</value></data>
+  <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} Mitreisende, Anteil Tourenleitung auch auf {1} selbständig Anreisende verteilt</value></data>
+  <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} Mitreisende, nichts für {1} selbständig Anreisende</value></data>
 </root>

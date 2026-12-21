@@ -71,7 +71,7 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Dai contatti</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
   <data name="People_Heading" xml:space="preserve"><value>Partecipanti e capigita</value></data>
-  <data name="People_Help" xml:space="preserve"><value>Selezionate «Capogita» per i capigita (esonerati secondo il regolamento) e «Auto» per le persone di cui si usa l'auto.</value></data>
+  <data name="People_Help" xml:space="preserve"><value>Selezionate «Capogita» per i capigita (esonerati secondo il regolamento), «Auto» per le persone di cui si usa l'auto e «Autonomo» per i partecipanti che raggiungono il ritrovo con mezzi propri: pagano solo la loro parte delle spese d'auto dei capigita.</value></data>
   <data name="People_IsLeader" xml:space="preserve"><value>Capogita</value></data>
   <data name="People_LeaderChip" xml:space="preserve"><value>CAPOGITA</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Nome e cognome</value></data>
@@ -157,4 +157,9 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Person_Email" xml:space="preserve"><value>E-mail</value></data>
   <data name="Person_EmailPlaceholder" xml:space="preserve"><value>nome.cognome@esempio.ch</value></data>
   <data name="Person_OptionalHelp" xml:space="preserve"><value>Telefono ed e-mail sono facoltativi.</value></data>
+  <data name="People_OwnMeans" xml:space="preserve"><value>Autonomo</value></data>
+  <data name="Course_PerOwnMeans" xml:space="preserve"><value>cioè {0} per partecipante (autonomi)</value></data>
+  <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>cioè {0} per partecipante, {1} per partecipante autonomo</value></data>
+  <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} persone in viaggio, parte dei capigita ripartita anche su {1} partecipante/i autonomo/i</value></data>
+  <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} persone in viaggio, niente per {1} partecipante/i autonomo/i</value></data>
 </root>

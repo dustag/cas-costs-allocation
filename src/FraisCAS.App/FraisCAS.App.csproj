@@ -12,10 +12,10 @@
     <Nullable>enable</Nullable>
     <NeutralLanguage>fr</NeutralLanguage>
 
-    <!-- Les commandes des listes sont liées via RelativeSource (liaisons non compilées). -->
+    <!-- List commands are bound through RelativeSource (non-compiled bindings). -->
     <MauiEnableXamlCBindingWithSourceCompilation>false</MauiEnableXamlCBindingWithSourceCompilation>
 
-    <!-- MVVMTK0045 : champs [ObservableProperty] (compatibilité AOT WinRT), sans incidence ici. -->
+    <!-- MVVMTK0045: [ObservableProperty] fields (WinRT AOT compatibility), irrelevant here. -->
     <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
 
     <ApplicationTitle>Frais CAS</ApplicationTitle>

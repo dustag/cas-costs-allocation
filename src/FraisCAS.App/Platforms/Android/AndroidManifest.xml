@@ -5,7 +5,7 @@
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.READ_CONTACTS" />
 	<queries>
-		<!-- Choix d'un contact -->
+		<!-- Contact picking -->
 		<intent>
 			<action android:name="android.intent.action.PICK" />
 			<data android:mimeType="vnd.android.cursor.dir/contact" />
@@ -20,17 +20,17 @@
 			<action android:name="android.intent.action.SENDTO" />
 			<data android:scheme="smsto" />
 		</intent>
-		<!-- Liens web (wa.me, twint.ch) -->
+		<!-- Web links (wa.me, twint.ch) -->
 		<intent>
 			<action android:name="android.intent.action.VIEW" />
 			<data android:scheme="https" />
 		</intent>
-		<!-- Partage d'image -->
+		<!-- Image sharing -->
 		<intent>
 			<action android:name="android.intent.action.SEND" />
 			<data android:mimeType="image/png" />
 		</intent>
-		<!-- Applications TWINT (générique + banques) -->
+		<!-- TWINT apps (generic + banks) -->
 		<package android:name="ch.twint.payment" />
 		<package android:name="com.whatsapp" />
 	</queries>

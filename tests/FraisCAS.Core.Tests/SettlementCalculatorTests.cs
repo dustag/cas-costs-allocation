@@ -4,8 +4,11 @@ using FraisCAS.Core.Services;
 
 namespace FraisCAS.Core.Tests;
 
+/// <summary>Unit tests for <see cref="SettlementCalculator"/> and <see cref="Money"/>.</summary>
 public class SettlementCalculatorTests
 {
+    /// <summary>Builds a sample course with one leader and three participants, without expenses.</summary>
+    /// <returns>The course, its leader and the three participants A, B and C.</returns>
     private static (Course course, Person leader, Person a, Person b, Person c) Sample()
     {
         var leader = new Person { Name = "Chef", IsLeader = true };
@@ -16,11 +19,12 @@ public class SettlementCalculatorTests
         return (course, leader, a, b, c);
     }
 
+    /// <summary>By default (art. 8.3), car costs are split among participants only.</summary>
     [Fact]
     public void Car_costs_are_split_among_participants_only_by_default()
     {
         var (course, leader, a, b, c) = Sample();
-        // Voiture du chef : 120 km × 0.50 = 60.–, répartis sur 3 participants = 20.– chacun.
+        // Leader's car: 120 km × 0.50 = 60.–, split among 3 participants = 20.– each.
         course.Expenses.Add(new CarExpense { PayerId = leader.Id, Kilometers = 120 });
 
         var s = SettlementCalculator.Compute(course);
@@ -32,6 +36,7 @@ public class SettlementCalculatorTests
         Assert.All(s.Transfers, t => { Assert.Equal(leader, t.To); Assert.Equal(20m, t.Amount); });
     }
 
+    /// <summary>Leaders pay their share of car costs when the section parameter says so.</summary>
     [Fact]
     public void Leaders_share_car_costs_when_section_says_so()
     {
@@ -45,6 +50,7 @@ public class SettlementCalculatorTests
         Assert.Equal(37.5m, s.Balances.Single(x => x.Person == a).Net);
     }
 
+    /// <summary>The overnight price is capped per night (art. 8.4).</summary>
     [Fact]
     public void Overnight_is_capped_per_night()
     {
@@ -57,17 +63,19 @@ public class SettlementCalculatorTests
         Assert.Equal(80m, SettlementCalculator.Compute(course).Total);
     }
 
+    /// <summary>Transfers are rounded to the default step of 5 centimes.</summary>
     [Fact]
     public void Transfers_are_rounded_to_five_centimes()
     {
         var (course, leader, _, _, _) = Sample();
-        course.Expenses.Add(new LeaderPublicTransportExpense { PayerId = leader.Id, Amount = 50m }); // 16.666… chacun
+        course.Expenses.Add(new LeaderPublicTransportExpense { PayerId = leader.Id, Amount = 50m }); // 16.666… each
 
         var s = SettlementCalculator.Compute(course);
 
         Assert.All(s.Transfers, t => Assert.Equal(16.65m, t.Amount));
     }
 
+    /// <summary>Several payers are netted out with at most n-1 transfers.</summary>
     [Fact]
     public void Several_payers_are_netted_with_minimal_transfers()
     {
@@ -75,7 +83,7 @@ public class SettlementCalculatorTests
         course.Expenses.Add(new CarExpense { PayerId = a.Id, Kilometers = 180 });      // 90.–
         course.Expenses.Add(new CarExpense { PayerId = leader.Id, Kilometers = 60 });  // 30.–
         course.Expenses.Add(new GuideExpense { PayerId = b.Id, Amount = 300m });        // 300.–
-        // Total 420.– / 3 participants = 140.– chacun.
+        // Total 420.– / 3 participants = 140.– each.
 
         var s = SettlementCalculator.Compute(course);
 
@@ -88,6 +96,7 @@ public class SettlementCalculatorTests
         Assert.Equal(190m, s.Transfers.Sum(t => t.Amount));
     }
 
+    /// <summary>An expense without payer raises a warning and produces no transfer.</summary>
     [Fact]
     public void Expense_without_payer_is_reported()
     {
@@ -100,6 +109,7 @@ public class SettlementCalculatorTests
         Assert.Empty(s.Transfers);
     }
 
+    /// <summary>A course survives a JSON round trip with its polymorphic expense types.</summary>
     [Fact]
     public void Course_roundtrips_through_json_with_expense_kinds()
     {
@@ -114,6 +124,9 @@ public class SettlementCalculatorTests
         Assert.Equal(SplitGroup.Everyone, Assert.IsType<OtherExpense>(back.Expenses[1]).Split);
     }
 
+    /// <summary><see cref="Money.TryParse"/> accepts Swiss-style inputs.</summary>
+    /// <param name="text">The text entered by the user.</param>
+    /// <param name="expected">The expected value, in invariant culture.</param>
     [Theory]
     [InlineData("12,50", "12.5")]
     [InlineData("1'234.05", "1234.05")]

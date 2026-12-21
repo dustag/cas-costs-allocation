@@ -8,25 +8,51 @@ using static FraisCAS.Localization.LocalizationManager;
 
 namespace FraisCAS.ViewModels;
 
-/// <summary>Paramètres de défraiement d'une section (selon son programme annuel).</summary>
+/// <summary>Expense parameters of a section (according to its annual programme).</summary>
+/// <param name="sections">The section store.</param>
+/// <param name="settings">The settings service, used for the default section.</param>
 public partial class SectionEditViewModel(SectionStore sections, SettingsService settings) : ObservableObject, IQueryAttributable
 {
+    /// <summary>Rounding steps in CHF, in the same order as <see cref="RoundingOptions"/> (0 = no rounding).</summary>
     private static readonly decimal[] RoundingSteps = [0.05m, 0.10m, 0.50m, 1m, 0m];
 
+    /// <summary>The section being edited.</summary>
     private Section _section = new();
 
+    /// <summary>Gets the translated rounding choices, matching <see cref="RoundingSteps"/>.</summary>
     public string[] RoundingOptions { get; } =
         [T("Rounding_005"), T("Rounding_010"), T("Rounding_050"), T("Rounding_1"), T("Rounding_None")];
 
+    /// <summary>Section name.</summary>
     [ObservableProperty] private string name = "";
+
+    /// <summary>Mileage allowance in CHF/km, as entered.</summary>
     [ObservableProperty] private string ratePerKm = "0.50";
+
+    /// <summary>Overnight cap in CHF per night, as entered (empty = no cap).</summary>
     [ObservableProperty] private string maxOvernight = "";
+
+    /// <summary>Whether leaders pay their share of car costs.</summary>
     [ObservableProperty] private bool leadersShareCarCosts;
+
+    /// <summary>Whether leaders pay their share of guide costs.</summary>
     [ObservableProperty] private bool leadersShareGuideCosts;
+
+    /// <summary>Index of the selected rounding step in <see cref="RoundingSteps"/>.</summary>
     [ObservableProperty] private int roundingIndex;
+
+    /// <summary>Whether this section is the default one for new courses.</summary>
     [ObservableProperty] private bool isDefault;
+
+    /// <summary>Whether the section already exists (enables deletion).</summary>
     [ObservableProperty] private bool isExisting;
 
+    /// <summary>
+    /// Receives the Shell navigation parameters: loads the section given by "id", or prepares a new
+    /// section (default if it is the first one).
+    /// </summary>
+    /// <param name="query">The navigation query parameters.</param>
+    /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id)
@@ -47,10 +73,13 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         MaxOvernight = p.MaxOvernightPerNight > 0 ? p.MaxOvernightPerNight.ToString("0.##", CultureInfo.InvariantCulture) : "";
         LeadersShareCarCosts = p.LeadersShareCarCosts;
         LeadersShareGuideCosts = p.LeadersShareGuideCosts;
+        // Unknown step (e.g. edited by hand): fall back to the first option.
         RoundingIndex = Math.Max(0, Array.IndexOf(RoundingSteps, p.RoundingStep));
         if (IsExisting) IsDefault = settings.DefaultSectionId == _section.Id;
     }
 
+    /// <summary>Validates the input, saves the section and goes back.</summary>
+    /// <returns>A task that completes when the section is saved or an alert has been shown.</returns>
     [RelayCommand]
     private async Task SaveAsync()
     {
@@ -66,6 +95,7 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         }
 
         _section.Name = Name.Trim();
+        // A new parameters object: courses keep their own copy, so existing settlements are unaffected.
         _section.Parameters = new CostParameters
         {
             RatePerKm = rate,
@@ -80,6 +110,8 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         await Shell.Current.GoToAsync("..");
     }
 
+    /// <summary>Deletes the section after confirmation and goes back.</summary>
+    /// <returns>A task that completes when the section is deleted or the user cancelled.</returns>
     [RelayCommand]
     private async Task DeleteAsync()
     {

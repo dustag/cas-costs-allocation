@@ -5,11 +5,14 @@ using FraisCAS.Views;
 
 namespace FraisCAS;
 
+/// <summary>Entry point shared by all platforms: configures the MAUI app and its services.</summary>
 public static class MauiProgram
 {
+    /// <summary>Builds the MAUI application: fonts, dependency injection and initial language.</summary>
+    /// <returns>The configured <see cref="MauiApp"/>.</returns>
     public static MauiApp CreateMauiApp()
     {
-        // Journal des plantages : <AppData>/crash.log (aide au diagnostic sur les appareils).
+        // Crash log: <AppData>/crash.log (helps diagnosing issues on devices).
         AppDomain.CurrentDomain.UnhandledException += (_, e) => LogCrash(e.ExceptionObject as Exception);
         TaskScheduler.UnobservedTaskException += (_, e) => LogCrash(e.Exception);
 
@@ -18,7 +21,7 @@ public static class MauiProgram
             .UseMauiApp<App>()
             .ConfigureFonts(fonts =>
             {
-                // Hind : police du site sac-cas.ch (SIL Open Font License)
+                // Hind: font of the sac-cas.ch website (SIL Open Font License)
                 fonts.AddFont("Hind-Regular.ttf", "HindRegular");
                 fonts.AddFont("Hind-Medium.ttf", "HindMedium");
                 fonts.AddFont("Hind-SemiBold.ttf", "HindSemiBold");
@@ -49,10 +52,13 @@ public static class MauiProgram
 
         var app = builder.Build();
 
+        // Apply the saved language before the first page is created.
         LocalizationManager.Instance.SetLanguage(app.Services.GetRequiredService<SettingsService>().Language);
         return app;
     }
 
+    /// <summary>Appends an exception to the crash log in the app data directory.</summary>
+    /// <param name="ex">The exception to log; ignored if null.</param>
     public static void LogCrash(Exception? ex)
     {
         if (ex is null) return;
@@ -62,7 +68,7 @@ public static class MauiProgram
         }
         catch
         {
-            // ne jamais planter en journalisant un plantage
+            // never crash while logging a crash
         }
     }
 }

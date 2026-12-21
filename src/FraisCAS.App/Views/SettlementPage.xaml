@@ -10,11 +10,11 @@
     <ScrollView>
         <VerticalStackLayout Padding="16" Spacing="16">
 
-            <!-- ===== Reçu : cette zone est convertie en image pour l'envoi ===== -->
+            <!-- ===== Receipt: this area is rendered as an image for sending ===== -->
             <Border x:Name="Receipt" BackgroundColor="White" Stroke="{StaticResource SacBorder}" StrokeThickness="1"
                     StrokeShape="RoundRectangle 3" Padding="0">
                 <VerticalStackLayout>
-                    <!-- En-tête rouge -->
+                    <!-- Red header -->
                     <VerticalStackLayout BackgroundColor="{StaticResource SacRed}" Padding="16,14" Spacing="0">
                         <Label Text="{Binding SectionText}" TextColor="White" FontFamily="HindSemiBold" FontSize="13" />
                         <Label Text="{Binding CourseTitle}" TextColor="White" FontFamily="HindBold" FontSize="22" />
@@ -22,7 +22,7 @@
                     </VerticalStackLayout>
 
                     <VerticalStackLayout Padding="16" Spacing="10">
-                        <!-- Frais -->
+                        <!-- Expenses -->
                         <Label Text="{loc:Translate Settlement_Expenses}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lines}" Spacing="6">
                             <BindableLayout.ItemTemplate>
@@ -46,7 +46,7 @@
                         <Label Text="{Binding CountsText}" TextColor="{StaticResource SacTextMuted}" FontSize="13" />
                         <Label Text="{Binding PerParticipantText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" FontSize="15" />
 
-                        <!-- Soldes par personne -->
+                        <!-- Balances per person -->
                         <Label Text="{loc:Translate Settlement_Balances}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" Margin="0,8,0,0" />
                         <Grid ColumnDefinitions="*,70,70,80" ColumnSpacing="4">
                             <Label Text="{loc:Translate Settlement_Person}" FontSize="12" TextColor="{StaticResource SacTextMuted}" />
@@ -82,7 +82,7 @@
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
 
-                        <!-- Virements -->
+                        <!-- Transfers -->
                         <Label Text="{loc:Translate Settlement_Transfers}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}"
                                Margin="0,8,0,0" IsVisible="{Binding HasTransfers}" />
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="4">
@@ -111,7 +111,7 @@
                 </VerticalStackLayout>
             </Border>
 
-            <!-- ===== Envoi ===== -->
+            <!-- ===== Sending ===== -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
                     <Label Text="{loc:Translate Settlement_SendHeading}" Style="{StaticResource SectionTitle}" />

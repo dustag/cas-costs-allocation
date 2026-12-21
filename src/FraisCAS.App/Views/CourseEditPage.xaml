@@ -40,7 +40,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- ===== Personnes ===== -->
+                <!-- ===== People ===== -->
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="{loc:Translate People_Heading}" Style="{StaticResource SectionTitle}" />
@@ -88,7 +88,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- ===== Voitures ===== -->
+                <!-- ===== Cars ===== -->
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="{loc:Translate Cars_Heading}" Style="{StaticResource SectionTitle}" />
@@ -122,7 +122,7 @@
                     </VerticalStackLayout>
                 </Border>
 
-                <!-- ===== Autres frais ===== -->
+                <!-- ===== Other expenses ===== -->
                 <Border Style="{StaticResource Card}">
                     <VerticalStackLayout Spacing="6">
                         <Label Text="{loc:Translate Expenses_Heading}" Style="{StaticResource SectionTitle}" />
@@ -182,7 +182,7 @@
             </VerticalStackLayout>
         </ScrollView>
 
-        <!-- ===== Pied de page : total et décompte ===== -->
+        <!-- ===== Footer: total and settlement ===== -->
         <Border Grid.Row="1" StrokeThickness="0" Padding="16,10"
                 BackgroundColor="{AppThemeBinding Light={StaticResource SacSurface}, Dark={StaticResource DarkSurface}}">
             <Border.Shadow>

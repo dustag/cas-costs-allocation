@@ -6,12 +6,13 @@ using FraisCAS.Localization;
 namespace FraisCAS;
 
 /// <summary>
-/// Auto-test de l'interface (Debug uniquement) : lancé si la variable d'environnement FRAISCAS_SELFTEST
-/// contient un dossier de sortie. Parcourt les pages avec une course d'exemple, enregistre une image de
-/// chaque page et un journal, puis ferme l'app.
+/// UI self-test (Debug only): started when the FRAISCAS_SELFTEST environment variable
+/// contains an output folder. Walks through the pages with a sample course, saves a screenshot of
+/// each page and a log, then closes the app.
 /// </summary>
 internal static class SelfTest
 {
+    /// <summary>Starts the self-test in the background if FRAISCAS_SELFTEST is set; otherwise does nothing.</summary>
     public static void StartIfRequested()
     {
         var outDir = Environment.GetEnvironmentVariable("FRAISCAS_SELFTEST");
@@ -23,6 +24,7 @@ internal static class SelfTest
             void Log(string m) => File.AppendAllText(log, $"[{DateTime.Now:HH:mm:ss}] {m}\n");
             try
             {
+                // Give the shell time to load its first page before navigating.
                 await Task.Delay(3000);
                 await MainThread.InvokeOnMainThreadAsync(() => RunAsync(outDir, Log));
                 Log("SELFTEST OK");
@@ -38,6 +40,14 @@ internal static class SelfTest
         });
     }
 
+    /// <summary>
+    /// Saves a sample course, then for each language (fr, de, it) navigates through every page and
+    /// captures it. Restores the user's language and deletes the sample course at the end.
+    /// Must run on the main thread.
+    /// </summary>
+    /// <param name="outDir">The folder where screenshots are written.</param>
+    /// <param name="log">The callback that appends a line to the self-test log.</param>
+    /// <returns>A task that completes when all pages have been visited.</returns>
     private static async Task RunAsync(string outDir, Action<string> log)
     {
         var services = IPlatformApplication.Current!.Services;
@@ -45,6 +55,7 @@ internal static class SelfTest
         var store = services.GetRequiredService<CourseStore>();
         var sections = services.GetRequiredService<SectionStore>();
 
+        // Captures the current page after letting it render; failures are logged, not thrown.
         async Task Shot(string name)
         {
             await Task.Delay(1500);
@@ -61,6 +72,7 @@ internal static class SelfTest
             }
         }
 
+        // Navigates to a Shell route and logs it.
         async Task Go(string route)
         {
             log("-> " + route);
@@ -92,6 +104,7 @@ internal static class SelfTest
             await Shot($"{lang}-1-courses");
             await Go($"course?id={course.Id}");
             await Shot($"{lang}-2-course");
+            // Also capture the whole scrollable content of the course page, not only the visible part.
             if (Shell.Current.CurrentPage is ContentPage { Content: Grid grid } && grid.Children.OfType<ScrollView>().FirstOrDefault()?.Content is VisualElement full)
             {
                 var path = await share.CaptureAsync(full, "course-full");

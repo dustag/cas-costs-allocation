@@ -9,47 +9,106 @@ using static FraisCAS.Localization.LocalizationManager;
 
 namespace FraisCAS.ViewModels;
 
+/// <summary>An expense line of the settlement, ready for display.</summary>
+/// <param name="Label">The expense label.</param>
+/// <param name="Detail">The computation, payer and split details.</param>
+/// <param name="AmountText">The formatted amount.</param>
 public sealed record LineItem(string Label, string Detail, string AmountText);
 
+/// <summary>A person's balance, ready for display.</summary>
+/// <param name="Name">The person's name.</param>
+/// <param name="IsLeader">Whether the person is a leader.</param>
+/// <param name="PaidText">The formatted amount advanced.</param>
+/// <param name="ShareText">The formatted share, rounded to the section step.</param>
+/// <param name="NetText">The formatted net balance, with a "+" sign when positive.</param>
+/// <param name="Receives">Whether the person receives money.</param>
+/// <param name="Pays">Whether the person must pay.</param>
 public sealed record BalanceItem(string Name, bool IsLeader, string PaidText, string ShareText, string NetText, bool Receives, bool Pays);
 
+/// <summary>A transfer, ready for display.</summary>
+/// <param name="transfer">The computed transfer.</param>
 public sealed class TransferItem(Transfer transfer)
 {
+    /// <summary>Gets the computed transfer.</summary>
     public Transfer Transfer { get; } = transfer;
+
+    /// <summary>Gets the name of the person who pays.</summary>
     public string FromName => Transfer.From.Name;
+
+    /// <summary>Gets the name of the person who receives.</summary>
     public string ToName => Transfer.To.Name;
+
+    /// <summary>Gets the formatted amount.</summary>
     public string AmountText => Money.Format(Transfer.Amount);
+
+    /// <summary>Gets the full sentence "X pays CHF n to Y" in the current language.</summary>
     public string Text => T("Settlement_TransferLine", FromName, ToName, AmountText);
 }
 
-/// <summary>Décompte d'une course : détail des frais, parts, virements et envoi.</summary>
+/// <summary>Settlement of a course: expense details, shares, transfers and sending.</summary>
+/// <param name="courses">The course store.</param>
+/// <param name="share">The service used to capture and send the settlement.</param>
+/// <param name="twint">The service used to open TWINT.</param>
 public partial class SettlementViewModel(CourseStore courses, ShareService share, TwintService twint)
     : ObservableObject, IQueryAttributable
 {
+    /// <summary>The course whose settlement is shown.</summary>
     private Course _course = new();
+
+    /// <summary>The last computed settlement.</summary>
     private Settlement? _settlement;
 
-    /// <summary>Vue « reçu » à transformer en image (fournie par la page).</summary>
+    /// <summary>Gets or sets the "receipt" view to render as an image (provided by the page).</summary>
     public VisualElement? ReceiptView { get; set; }
 
+    /// <summary>Gets the expense lines.</summary>
     public ObservableCollection<LineItem> Lines { get; } = [];
+
+    /// <summary>Gets the balances, leaders first, then by name.</summary>
     public ObservableCollection<BalanceItem> Balances { get; } = [];
+
+    /// <summary>Gets the transfers to make.</summary>
     public ObservableCollection<TransferItem> Transfers { get; } = [];
 
+    /// <summary>Course title (or placeholder).</summary>
     [ObservableProperty] private string courseTitle = "";
+
+    /// <summary>Long date of the course.</summary>
     [ObservableProperty] private string dateText = "";
+
+    /// <summary>Section line.</summary>
     [ObservableProperty] private string sectionText = "";
+
+    /// <summary>Summary of the applied parameters.</summary>
     [ObservableProperty] private string parametersText = "";
+
+    /// <summary>Formatted total.</summary>
     [ObservableProperty] private string totalText = "";
+
+    /// <summary>Number of participants and leaders.</summary>
     [ObservableProperty] private string countsText = "";
+
+    /// <summary>Formatted share of one participant (empty when there is no participant).</summary>
     [ObservableProperty] private string perParticipantText = "";
+
+    /// <summary>Warnings, one per line.</summary>
     [ObservableProperty] private string warningText = "";
+
+    /// <summary>Whether there is at least one warning.</summary>
     [ObservableProperty] private bool hasWarning;
+
+    /// <summary>Whether there is at least one transfer.</summary>
     [ObservableProperty] private bool hasTransfers;
+
+    /// <summary>Whether a capture/sharing operation is running (prevents double taps).</summary>
     [ObservableProperty] private bool isBusy;
 
+    /// <summary>Gets the "generated on" footer with today's date.</summary>
     public string GeneratedText => T("Settlement_Generated", DateTime.Now.ToString("d.M.yyyy", Instance.Culture));
 
+    /// <summary>Receives the Shell navigation parameters and builds the settlement of the course given by "id".</summary>
+    /// <param name="query">The navigation query parameters.</param>
+    /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id)
@@ -60,6 +119,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         }
     }
 
+    /// <summary>Computes the settlement and fills all display properties and collections.</summary>
     private void Build()
     {
         var c = _course;
@@ -74,6 +134,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         TotalText = Money.Format(s.Total);
         CountsText = T("Settlement_Counts", s.ParticipantCount, s.LeaderCount);
 
+        // All participants owe the same share; Max() just picks it (0 if there is none).
         var participantShare = s.Balances.Where(b => !b.Person.IsLeader).Select(b => b.Share).DefaultIfEmpty(0).Max();
         PerParticipantText = s.ParticipantCount > 0
             ? T("Course_PerParticipant", Money.Format(Money.Round(participantShare, p.RoundingStep)))
@@ -86,6 +147,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         Balances.Clear();
         foreach (var b in s.Balances.OrderByDescending(b => b.Person.IsLeader).ThenBy(b => b.Person.Name))
         {
+            // Displayed shares and balances are rounded to the section step, like the transfers.
             var net = Money.Round(b.Net, p.RoundingStep);
             Balances.Add(new BalanceItem(
                 b.Person.Name, b.Person.IsLeader,
@@ -105,6 +167,9 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         OnPropertyChanged(nameof(GeneratedText));
     }
 
+    /// <summary>Builds the label of an expense line: kind and place/route/guide, or the free label.</summary>
+    /// <param name="line">The settlement line.</param>
+    /// <returns>The label to display.</returns>
     private static string LineLabel(SettlementLine line) => line.Expense switch
     {
         CarExpense => T("Expense_CarOf", line.Payer?.Name ?? "?"),
@@ -115,6 +180,10 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         _ => ExpenseItemViewModel.KindName(line.Expense.Kind),
     };
 
+    /// <summary>Builds the detail of an expense line: computation (cars and overnight stays), payer and split.</summary>
+    /// <param name="line">The settlement line.</param>
+    /// <param name="p">The cost parameters of the course.</param>
+    /// <returns>The parts joined with " · ".</returns>
     private static string LineDetail(SettlementLine line, CostParameters p)
     {
         var calc = line.Expense switch
@@ -130,9 +199,11 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         return string.Join(" · ", new[] { calc, payer, split }.Where(x => x is not null));
     }
 
-    /// <summary>Version texte du décompte (WhatsApp, SMS, corps de l'e-mail).</summary>
+    /// <summary>Builds the text version of the settlement (WhatsApp, SMS, e-mail body).</summary>
+    /// <returns>The settlement as plain text; "*…*" makes the title bold in WhatsApp.</returns>
     public string BuildText()
     {
+        // French typography puts a space before a colon.
         var colon = Instance.Culture.TwoLetterISOLanguageName == "fr" ? " : " : ": ";
         var sb = new StringBuilder();
         sb.AppendLine($"*{CourseTitle}* – {DateText}");
@@ -152,8 +223,11 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         return sb.ToString();
     }
 
+    /// <summary>Gets the image file name: prefix, course title and ISO date.</summary>
     private string FileName => $"{T("Settlement_FilePrefix")} {CourseTitle} {_course.Date:yyyy-MM-dd}";
 
+    /// <summary>Renders the receipt view as a PNG; shows an alert if the capture fails.</summary>
+    /// <returns>The path of the image, or null if there is no receipt view or the capture failed.</returns>
     private async Task<string?> CaptureAsync()
     {
         if (ReceiptView is null) return null;
@@ -168,6 +242,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         }
     }
 
+    /// <summary>Shares the settlement as an image through the system share sheet.</summary>
+    /// <returns>A task that completes when the share sheet is closed.</returns>
     [RelayCommand]
     private async Task ShareImageAsync()
     {
@@ -180,6 +256,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         finally { IsBusy = false; }
     }
 
+    /// <summary>Opens an e-mail to all people with an e-mail address, with the text and the image attached.</summary>
+    /// <returns>A task that completes when the composer is opened or an alert has been shown.</returns>
     [RelayCommand]
     private async Task EmailAsync()
     {
@@ -195,6 +273,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         finally { IsBusy = false; }
     }
 
+    /// <summary>Sends the text through WhatsApp, falling back to the share sheet if WhatsApp cannot be opened.</summary>
+    /// <returns>A task that completes when WhatsApp or the share sheet is opened.</returns>
     [RelayCommand]
     private async Task WhatsAppAsync()
     {
@@ -202,6 +282,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
             await share.ShareTextAsync(BuildText(), CourseTitle);
     }
 
+    /// <summary>Sends the text by SMS to all people with a phone number, falling back to the share sheet.</summary>
+    /// <returns>A task that completes when the composer or the share sheet is opened.</returns>
     [RelayCommand]
     private async Task SmsAsync()
     {
@@ -210,11 +292,14 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
             await share.ShareTextAsync(BuildText(), CourseTitle);
     }
 
-    /// <summary>Envoyer (ou demander) le montant d'un virement avec TWINT.</summary>
+    /// <summary>Sends (or requests) the amount of a transfer with TWINT, after explaining the steps.</summary>
+    /// <param name="item">The transfer concerned.</param>
+    /// <returns>A task that completes when TWINT is opened or the user cancelled.</returns>
     [RelayCommand]
     private async Task TwintAsync(TransferItem item)
     {
         var t = item.Transfer;
+        // TWINT cannot be prefilled (no P2P API): show the amount and the phone numbers to use.
         var message = T("Twint_Instructions", item.AmountText, item.FromName, item.ToName)
                       + (string.IsNullOrWhiteSpace(t.To.Phone) ? "" : "\n" + T("Twint_Phone", item.ToName, t.To.Phone))
                       + (string.IsNullOrWhiteSpace(t.From.Phone) ? "" : "\n" + T("Twint_Phone", item.FromName, t.From.Phone));
@@ -226,6 +311,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
             await Dialogs.AlertAsync("TWINT", T("Twint_NotInstalled"));
     }
 
+    /// <summary>Goes back to the course edit page.</summary>
+    /// <returns>A task that completes when the navigation is done.</returns>
     [RelayCommand]
     private Task EditAsync() => Shell.Current.GoToAsync("..");
 }

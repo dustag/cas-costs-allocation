@@ -2,6 +2,12 @@ using FraisCAS.Core.Models;
 
 namespace FraisCAS.Core.Services;
 
+/// <summary>One expense line of a settlement.</summary>
+/// <param name="Expense">The expense.</param>
+/// <param name="Amount">The computed amount in CHF, rounded to the centime.</param>
+/// <param name="Group">The group the expense was actually split among.</param>
+/// <param name="GroupSize">The number of people sharing the expense.</param>
+/// <param name="Payer">The person to reimburse, or null if none was selected.</param>
 public sealed record SettlementLine(
     Expense Expense,
     decimal Amount,
@@ -9,41 +15,69 @@ public sealed record SettlementLine(
     int GroupSize,
     Person? Payer);
 
-/// <summary>Paid = argent avancé ; Share = part due ; Net &gt; 0 : reçoit, Net &lt; 0 : doit payer.</summary>
+/// <summary>Balance of one person: Paid = money advanced; Share = part owed; Net &gt; 0: receives, Net &lt; 0: must pay.</summary>
+/// <param name="Person">The person.</param>
+/// <param name="Paid">The total amount advanced by the person, in CHF.</param>
+/// <param name="Share">The total share owed by the person, in CHF.</param>
 public sealed record PersonBalance(Person Person, decimal Paid, decimal Share)
 {
+    /// <summary>Gets the net balance (Paid − Share): positive if the person receives money, negative if they must pay.</summary>
     public decimal Net => Paid - Share;
 }
 
+/// <summary>A money transfer to make between two people.</summary>
+/// <param name="From">The person who pays.</param>
+/// <param name="To">The person who receives.</param>
+/// <param name="Amount">The amount in CHF, rounded to the section's step.</param>
 public sealed record Transfer(Person From, Person To, decimal Amount);
 
+/// <summary>Issues detected while computing a settlement.</summary>
 public enum SettlementWarning
 {
+    /// <summary>The course has no people.</summary>
     NoPeople,
+    /// <summary>At least one expense has no payer and is therefore left out of the balances.</summary>
     ExpenseWithoutPayer,
+    /// <summary>The course only has leaders, so costs are split among everyone.</summary>
     NoParticipantsOnlyLeaders,
 }
 
+/// <summary>Result of <see cref="SettlementCalculator.Compute(Course)"/>.</summary>
 public sealed class Settlement
 {
+    /// <summary>Gets the expense lines with a positive amount.</summary>
     public required IReadOnlyList<SettlementLine> Lines { get; init; }
+
+    /// <summary>Gets the balance of every person of the course.</summary>
     public required IReadOnlyList<PersonBalance> Balances { get; init; }
+
+    /// <summary>Gets the transfers that settle all balances.</summary>
     public required IReadOnlyList<Transfer> Transfers { get; init; }
+
+    /// <summary>Gets the warnings to show to the user.</summary>
     public required IReadOnlyList<SettlementWarning> Warnings { get; init; }
 
+    /// <summary>Gets the total of all expense lines, in CHF.</summary>
     public decimal Total => Lines.Sum(l => l.Amount);
+
+    /// <summary>Gets the number of participants (non-leaders).</summary>
     public int ParticipantCount { get; init; }
+
+    /// <summary>Gets the number of leaders.</summary>
     public int LeaderCount { get; init; }
 }
 
 /// <summary>
-/// Répartit les frais d'une course selon le règlement (art. 8) :
-/// chaque frais est payé par une personne (PayerId), puis réparti à parts égales entre les
-/// participants (ou entre tous, selon le type et les paramètres de la section).
-/// Les virements à effectuer minimisent le nombre de transactions et sont arrondis au pas de la section.
+/// Splits the expenses of a course according to the tour rules (art. 8):
+/// each expense is paid by one person (PayerId), then split equally among the
+/// participants (or among everyone, depending on the kind and the section parameters).
+/// The resulting transfers minimise the number of transactions and are rounded to the section's step.
 /// </summary>
 public static class SettlementCalculator
 {
+    /// <summary>Computes the settlement of a course.</summary>
+    /// <param name="course">The course with its people, expenses and parameters.</param>
+    /// <returns>The expense lines, balances, transfers and warnings.</returns>
     public static Settlement Compute(Course course)
     {
         var p = course.Parameters;
@@ -60,11 +94,12 @@ public static class SettlementCalculator
 
         foreach (var expense in course.Expenses)
         {
+            // Amounts are rounded to the centime here; rounding to the section step only applies to transfers.
             var amount = Math.Round(expense.ComputeAmount(p), 2, MidpointRounding.AwayFromZero);
             if (amount <= 0) continue;
 
             var group = expense.GetSplitGroup(p);
-            // Sans participant (que des chefs), on répartit entre tous plutôt que de perdre le frais.
+            // With no participant (leaders only), split among everyone rather than losing the expense.
             var members = group == SplitGroup.Participants && participants.Count > 0 ? participants : people;
             var payer = people.FirstOrDefault(x => x.Id == expense.PayerId);
 
@@ -75,11 +110,12 @@ public static class SettlementCalculator
             {
                 if (!warnings.Contains(SettlementWarning.ExpenseWithoutPayer))
                     warnings.Add(SettlementWarning.ExpenseWithoutPayer);
-                continue; // personne à rembourser : n'entre pas dans les soldes
+                continue; // nobody to reimburse: not included in the balances
             }
             if (members.Count == 0) continue;
 
             paid[payer.Id] += amount;
+            // Shares are kept unrounded so that balances sum exactly to zero.
             var part = amount / members.Count;
             foreach (var m in members) share[m.Id] += part;
         }
@@ -97,9 +133,13 @@ public static class SettlementCalculator
         };
     }
 
-    /// <summary>Algorithme glouton : le plus gros débiteur paie le plus gros créancier, etc. (≤ n-1 virements).</summary>
+    /// <summary>Greedy algorithm: the largest debtor pays the largest creditor, and so on (at most n-1 transfers).</summary>
+    /// <param name="balances">The balances of every person.</param>
+    /// <param name="roundingStep">The rounding step applied to each transfer, in CHF (0 = round to the centime).</param>
+    /// <returns>The list of transfers, each with a positive rounded amount.</returns>
     public static IReadOnlyList<Transfer> ComputeTransfers(IEnumerable<PersonBalance> balances, decimal roundingStep)
     {
+        // Half a centime: smaller residues come from dividing amounts and are ignored.
         const decimal epsilon = 0.005m;
         var debtors = balances.Where(b => b.Net < -epsilon)
             .Select(b => (b.Person, Amount: -b.Net)).OrderByDescending(x => x.Amount).ToList();
@@ -111,6 +151,8 @@ public static class SettlementCalculator
         while (i < debtors.Count && j < creditors.Count)
         {
             var amount = Math.Min(debtors[i].Amount, creditors[j].Amount);
+            // Only the displayed transfer is rounded; the remaining balances use the exact amount
+            // so that rounding errors do not accumulate from one transfer to the next.
             var rounded = Money.Round(amount, roundingStep);
             if (rounded > 0) transfers.Add(new Transfer(debtors[i].Person, creditors[j].Person, rounded));
 

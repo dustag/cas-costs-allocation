@@ -3,11 +3,15 @@ using Microsoft.Maui.ApplicationModel.Communication;
 
 namespace FraisCAS.Services;
 
+/// <summary>Picks a person from the device address book.</summary>
 public sealed class ContactPickerService
 {
-    /// <summary>Ouvre le carnet d'adresses ; null si annulé ou refusé.</summary>
+    /// <summary>Opens the address book and converts the chosen contact into a <see cref="Person"/>.</summary>
+    /// <returns>The chosen person (name, first phone number and e-mail), or null if the user cancelled.</returns>
+    /// <exception cref="PermissionException">Thrown on Android/iOS when the contacts permission is denied.</exception>
     public async Task<Person?> PickAsync()
     {
+        // Only mobile platforms require the runtime contacts permission.
         if (DeviceInfo.Platform == DevicePlatform.Android || DeviceInfo.Platform == DevicePlatform.iOS)
         {
             var status = await Permissions.CheckStatusAsync<Permissions.ContactsRead>();
@@ -20,6 +24,7 @@ public sealed class ContactPickerService
         var contact = await Contacts.Default.PickContactAsync();
         if (contact is null) return null;
 
+        // Some contacts have no display name: rebuild it from given and family names.
         var name = !string.IsNullOrWhiteSpace(contact.DisplayName)
             ? contact.DisplayName
             : $"{contact.GivenName} {contact.FamilyName}".Trim();

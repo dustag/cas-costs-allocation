@@ -80,6 +80,16 @@ public partial class PersonItemViewModel : ObservableObject
         _silent = false;
     }
 
+    /// <summary>Replaces the phone number and e-mail, as entered in the person form.</summary>
+    /// <param name="phone">The new phone number, or null for none.</param>
+    /// <param name="email">The new e-mail address, or null for none.</param>
+    internal void SetContact(string? phone, string? email)
+    {
+        Person.Phone = phone;
+        Person.Email = email;
+        OnPropertyChanged(nameof(Contact));
+    }
+
     /// <summary>
     /// Fills in the phone number and e-mail that are still empty, e.g. for a person typed by hand
     /// and later picked from the address book. Values already entered are never overwritten.

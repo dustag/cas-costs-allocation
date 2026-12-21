@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Core.Models;
 using FraisCAS.Core.Services;
 using FraisCAS.Services;
+using FraisCAS.Views;
 using static FraisCAS.Localization.LocalizationManager;
 
 namespace FraisCAS.ViewModels;
@@ -83,9 +84,16 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id))
-            await LoadAsync(id);
+        if (!query.TryGetValue("id", out var raw) || !Guid.TryParse(raw?.ToString(), out var id)) return;
+        // Shell calls this again with the same query when the page reappears (e.g. after the modal person
+        // form is closed). Reloading would rebuild the lists from disk and drop edits made on the old items.
+        if (_loadedId == id) return;
+        _loadedId = id;
+        await LoadAsync(id);
     }
+
+    /// <summary>Identifier of the course already loaded in this view model, or null before the first load.</summary>
+    private Guid? _loadedId;
 
     /// <summary>Loads a course (or starts a new one with this identifier) and fills the collections.</summary>
     /// <param name="id">The course identifier.</param>
@@ -163,13 +171,13 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
     // ----- People -----
 
-    /// <summary>Asks for a name and adds a person.</summary>
-    /// <returns>A task that completes when the dialog is closed.</returns>
+    /// <summary>Opens the person form (name, phone, e-mail) and adds the person entered.</summary>
+    /// <returns>A task that completes when the form is closed.</returns>
     [RelayCommand]
     private async Task AddPersonAsync()
     {
-        var name = await Dialogs.PromptAsync(T("People_Add"), T("People_NamePrompt"));
-        if (name is not null) AddPerson(new Person { Name = name });
+        var form = await PersonEditPage.ShowAsync(T("People_Add"));
+        if (form is not null) AddPerson(new Person { Name = form.Name, Phone = form.Phone, Email = form.Email });
     }
 
     /// <summary>Adds a person picked from the address book, unless a person with the same name already exists.</summary>
@@ -229,14 +237,17 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
-    /// <summary>Asks for a new name for a person.</summary>
-    /// <param name="person">The person to rename.</param>
-    /// <returns>A task that completes when the dialog is closed.</returns>
+    /// <summary>Opens the person form to change a person's name, phone and e-mail.</summary>
+    /// <param name="person">The person to edit.</param>
+    /// <returns>A task that completes when the form is closed.</returns>
     [RelayCommand]
     private async Task EditPersonAsync(PersonItemViewModel person)
     {
-        var name = await Dialogs.PromptAsync(T("People_Rename"), T("People_NamePrompt"), person.Name);
-        if (name is not null) person.Name = name;
+        var form = await PersonEditPage.ShowAsync(T("People_Rename"), person.Name, person.Person.Phone, person.Person.Email);
+        if (form is null) return;
+        person.Name = form.Name;
+        person.SetContact(form.Phone, form.Email);
+        ScheduleSave();
     }
 
     /// <summary>

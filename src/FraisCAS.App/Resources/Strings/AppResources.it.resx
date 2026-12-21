@@ -76,7 +76,7 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="People_LeaderChip" xml:space="preserve"><value>CAPOGITA</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Nome e cognome</value></data>
   <data name="People_RemoveConfirm" xml:space="preserve"><value>Rimuovere {0} dalla gita?</value></data>
-  <data name="People_Rename" xml:space="preserve"><value>Modifica il nome</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Modifica persona</value></data>
   <data name="Rounding_005" xml:space="preserve"><value>Ai 5 centesimi</value></data>
   <data name="Rounding_010" xml:space="preserve"><value>Ai 10 centesimi</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Ai 50 centesimi</value></data>
@@ -152,4 +152,8 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Alcune spese non hanno un pagatore: non sono incluse nei rimborsi.</value></data>
   <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Ci sono solo capigita: le spese sono ripartite tra tutti.</value></data>
   <data name="Warning_NoPeople" xml:space="preserve"><value>Nessuna persona è stata inserita.</value></data>
+  <data name="Person_Phone" xml:space="preserve"><value>Telefono</value></data>
+  <data name="Person_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Person_EmailPlaceholder" xml:space="preserve"><value>nome.cognome@esempio.ch</value></data>
+  <data name="Person_OptionalHelp" xml:space="preserve"><value>Telefono ed e-mail sono facoltativi.</value></data>
 </root>

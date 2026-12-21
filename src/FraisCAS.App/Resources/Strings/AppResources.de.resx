@@ -76,7 +76,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="People_LeaderChip" xml:space="preserve"><value>LEITUNG</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Vor- und Nachname</value></data>
   <data name="People_RemoveConfirm" xml:space="preserve"><value>{0} aus der Tour entfernen?</value></data>
-  <data name="People_Rename" xml:space="preserve"><value>Name ändern</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Person bearbeiten</value></data>
   <data name="Rounding_005" xml:space="preserve"><value>Auf 5 Rappen</value></data>
   <data name="Rounding_010" xml:space="preserve"><value>Auf 10 Rappen</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Auf 50 Rappen</value></data>
@@ -152,4 +152,8 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Einige Kosten haben keine/n Zahler/in: Sie sind in den Rückzahlungen nicht enthalten.</value></data>
   <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Es gibt nur Tourenleiter/innen: Die Kosten werden auf alle aufgeteilt.</value></data>
   <data name="Warning_NoPeople" xml:space="preserve"><value>Es wurden keine Personen erfasst.</value></data>
+  <data name="Person_Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Person_Email" xml:space="preserve"><value>E-Mail</value></data>
+  <data name="Person_EmailPlaceholder" xml:space="preserve"><value>vorname.name@beispiel.ch</value></data>
+  <data name="Person_OptionalHelp" xml:space="preserve"><value>Telefon und E-Mail sind freiwillig.</value></data>
 </root>

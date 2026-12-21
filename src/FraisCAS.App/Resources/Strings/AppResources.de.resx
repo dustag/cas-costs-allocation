@@ -65,6 +65,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="People_Add" xml:space="preserve"><value>Person hinzufügen</value></data>
   <data name="People_AddManual" xml:space="preserve"><value>+ Name eingeben</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} ist bereits in der Liste.</value></data>
+  <data name="People_ContactCompleted" xml:space="preserve"><value>Kontaktdaten von {0} ergänzt.</value></data>
   <data name="People_ContactsDenied" xml:space="preserve"><value>Der Zugriff auf die Kontakte wurde verweigert. Sie können ihn in den Telefoneinstellungen erlauben.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>Das Adressbuch ist auf diesem Gerät nicht verfügbar.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Aus Kontakten</value></data>

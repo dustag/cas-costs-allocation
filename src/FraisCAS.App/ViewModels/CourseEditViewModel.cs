@@ -181,9 +181,20 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             var person = await contacts.PickAsync();
             if (person is null) return;
-            if (People.Any(p => string.Equals(p.Name, person.Name, StringComparison.CurrentCultureIgnoreCase)))
+            var existing = People.FirstOrDefault(p => string.Equals(p.Name, person.Name, StringComparison.CurrentCultureIgnoreCase));
+            if (existing is not null)
             {
-                await Dialogs.AlertAsync(T("People_Add"), T("People_AlreadyThere", person.Name));
+                // Same name already in the course (typically typed by hand): complete its missing phone/e-mail
+                // instead of adding a duplicate. Leader/car flags and existing values are left untouched.
+                if (existing.CompleteContact(person.Phone, person.Email))
+                {
+                    ScheduleSave();
+                    await Dialogs.AlertAsync(T("People_Add"), T("People_ContactCompleted", existing.Name));
+                }
+                else
+                {
+                    await Dialogs.AlertAsync(T("People_Add"), T("People_AlreadyThere", person.Name));
+                }
                 return;
             }
             AddPerson(person);

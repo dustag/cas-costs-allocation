@@ -80,6 +80,30 @@ public partial class PersonItemViewModel : ObservableObject
         _silent = false;
     }
 
+    /// <summary>
+    /// Fills in the phone number and e-mail that are still empty, e.g. for a person typed by hand
+    /// and later picked from the address book. Values already entered are never overwritten.
+    /// </summary>
+    /// <param name="phone">Phone number from the contact, or null.</param>
+    /// <param name="email">E-mail address from the contact, or null.</param>
+    /// <returns><c>true</c> if at least one field was filled in.</returns>
+    internal bool CompleteContact(string? phone, string? email)
+    {
+        var changed = false;
+        if (string.IsNullOrWhiteSpace(Person.Phone) && !string.IsNullOrWhiteSpace(phone))
+        {
+            Person.Phone = phone;
+            changed = true;
+        }
+        if (string.IsNullOrWhiteSpace(Person.Email) && !string.IsNullOrWhiteSpace(email))
+        {
+            Person.Email = email;
+            changed = true;
+        }
+        if (changed) OnPropertyChanged(nameof(Contact));
+        return changed;
+    }
+
     /// <summary>Returns the text shown in pickers.</summary>
     /// <returns>The person's name.</returns>
     public override string ToString() => Name;

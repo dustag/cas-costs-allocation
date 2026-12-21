@@ -89,10 +89,11 @@
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
 
-                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+                        <!-- Stacked rather than side by side: the labels are too long for half the width on phones (de/it/fr). -->
+                        <VerticalStackLayout Spacing="8" Margin="0,8,0,0">
                             <Button Text="{loc:Translate People_AddManual}" Style="{StaticResource SecondaryButton}" Command="{Binding AddPersonCommand}" />
-                            <Button Grid.Column="1" Text="{loc:Translate People_FromContacts}" Style="{StaticResource SecondaryButton}" Command="{Binding AddFromContactsCommand}" />
-                        </Grid>
+                            <Button Text="{loc:Translate People_FromContacts}" Style="{StaticResource SecondaryButton}" Command="{Binding AddFromContactsCommand}" />
+                        </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>
 

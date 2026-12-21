@@ -63,7 +63,7 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>Transport public chef (demi-tarif)</value></data>
   <data name="Kind_Other" xml:space="preserve"><value>Autre frais</value></data>
   <data name="People_Add" xml:space="preserve"><value>Ajouter une personne</value></data>
-  <data name="People_AddManual" xml:space="preserve"><value>+ Saisir un nom</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Saisir une personne</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} est déjà dans la liste.</value></data>
   <data name="People_ContactCompleted" xml:space="preserve"><value>Coordonnées de {0} complétées.</value></data>
   <data name="People_ContactsDenied" xml:space="preserve"><value>L'accès aux contacts a été refusé. Vous pouvez l'autoriser dans les réglages du téléphone.</value></data>

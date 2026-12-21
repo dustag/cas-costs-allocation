@@ -63,7 +63,7 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>Trasporto pubblico capogita (metà prezzo)</value></data>
   <data name="Kind_Other" xml:space="preserve"><value>Altra spesa</value></data>
   <data name="People_Add" xml:space="preserve"><value>Aggiungi una persona</value></data>
-  <data name="People_AddManual" xml:space="preserve"><value>+ Inserire un nome</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Inserire una persona</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} è già nell'elenco.</value></data>
   <data name="People_ContactCompleted" xml:space="preserve"><value>Recapiti di {0} completati.</value></data>
   <data name="People_ContactsDenied" xml:space="preserve"><value>L'accesso ai contatti è stato negato. Potete autorizzarlo nelle impostazioni del telefono.</value></data>

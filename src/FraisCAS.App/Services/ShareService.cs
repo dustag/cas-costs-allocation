@@ -14,13 +14,40 @@ public sealed class ShareService
     /// <exception cref="InvalidOperationException">Thrown when the platform cannot capture the view.</exception>
     public async Task<string> CaptureAsync(VisualElement view, string fileName)
     {
-        var shot = await view.CaptureAsync() ?? throw new InvalidOperationException("Capture impossible");
         var safe = string.Concat(fileName.Select(c => Path.GetInvalidFileNameChars().Contains(c) ? '_' : c));
         var path = Path.Combine(FileSystem.CacheDirectory, $"{safe}.png");
         await using var file = File.Create(path);
+#if ANDROID
+        // MAUI's CaptureAsync uses PixelCopy on Android, which copies the visible screen area:
+        // the parts of a long receipt below the fold are lost and the tab bar is drawn over it.
+        // Drawing the native view into a bitmap renders its whole laid-out height instead.
+        if (view.Handler?.PlatformView is Android.Views.View native && native.Width > 0 && native.Height > 0)
+        {
+            await RenderAndroidViewAsync(native, file);
+            return path;
+        }
+#endif
+        var shot = await view.CaptureAsync() ?? throw new InvalidOperationException("Capture impossible");
         await shot.CopyToAsync(file, ScreenshotFormat.Png, 100);
         return path;
     }
+
+#if ANDROID
+    /// <summary>Draws a native Android view, including its off-screen part, into a PNG stream.</summary>
+    /// <param name="native">The laid-out native view to render.</param>
+    /// <param name="output">The stream receiving the PNG data.</param>
+    /// <returns>A task that completes when the PNG has been written.</returns>
+    private static async Task RenderAndroidViewAsync(Android.Views.View native, Stream output)
+    {
+        using var bitmap = Android.Graphics.Bitmap.CreateBitmap(native.Width, native.Height, Android.Graphics.Bitmap.Config.Argb8888!)!;
+        using (var canvas = new Android.Graphics.Canvas(bitmap))
+        {
+            canvas.DrawColor(Android.Graphics.Color.White); // the receipt is meant to be read on a white background
+            native.Draw(canvas);
+        }
+        await bitmap.CompressAsync(Android.Graphics.Bitmap.CompressFormat.Png!, 100, output);
+    }
+#endif
 
     /// <summary>Opens the system share sheet with a PNG image.</summary>
     /// <param name="path">The path of the PNG file.</param>

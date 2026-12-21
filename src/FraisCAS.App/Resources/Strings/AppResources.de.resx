@@ -21,6 +21,7 @@
   <data name="Course_Notes" xml:space="preserve"><value>Bemerkungen</value></data>
   <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Route, Bemerkungen…</value></data>
   <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · Übernachtung Leitung: max. {1} CHF/Nacht</value></data>
+  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · Übernachtung Leitung: ohne Obergrenze</value></data>
   <data name="Course_PerParticipant" xml:space="preserve"><value>d. h. {0} pro Teilnehmer/in</value></data>
   <data name="Course_ReloadParameters" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="Course_Section" xml:space="preserve"><value>Sektion</value></data>

@@ -129,8 +129,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         CourseTitle = string.IsNullOrWhiteSpace(c.Title) ? T("Course_Untitled") : c.Title;
         DateText = c.Date.ToString("D", Instance.Culture);
         SectionText = T("Settlement_Section", c.SectionName);
-        ParametersText = T("Course_ParametersSummary", Money.FormatNumber(p.RatePerKm),
-            p.MaxOvernightPerNight > 0 ? Money.FormatNumber(p.MaxOvernightPerNight) : T("Common_NoLimit"));
+        ParametersText = ParameterTexts.Summary(p);
         TotalText = Money.Format(s.Total);
         CountsText = T("Settlement_Counts", s.ParticipantCount, s.LeaderCount);
 

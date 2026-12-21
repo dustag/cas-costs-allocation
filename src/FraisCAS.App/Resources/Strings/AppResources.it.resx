@@ -21,6 +21,7 @@
   <data name="Course_Notes" xml:space="preserve"><value>Osservazioni</value></data>
   <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Itinerario, osservazioni…</value></data>
   <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · pernottamento capogita: max {1} CHF/notte</value></data>
+  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · pernottamento capogita: senza limite</value></data>
   <data name="Course_PerParticipant" xml:space="preserve"><value>ossia {0} per partecipante</value></data>
   <data name="Course_ReloadParameters" xml:space="preserve"><value>Aggiorna</value></data>
   <data name="Course_Section" xml:space="preserve"><value>Sezione</value></data>

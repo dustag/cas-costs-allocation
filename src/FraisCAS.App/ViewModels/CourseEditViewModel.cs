@@ -343,8 +343,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
             : "";
 
         var p = Parameters;
-        ParametersText = T("Course_ParametersSummary", Money.FormatNumber(p.RatePerKm),
-            p.MaxOvernightPerNight > 0 ? Money.FormatNumber(p.MaxOvernightPerNight) : T("Common_NoLimit"));
+        ParametersText = ParameterTexts.Summary(p);
 
         HasPeople = People.Count > 0;
         HasCars = Cars.Count > 0;

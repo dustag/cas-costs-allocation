@@ -23,8 +23,7 @@ public sealed class SectionSummary(Section section, bool isDefault)
     public bool IsDefault { get; } = isDefault;
 
     /// <summary>Gets the summary of the parameters (rate per km, overnight cap).</summary>
-    public string Summary => T("Course_ParametersSummary", Money.FormatNumber(Section.Parameters.RatePerKm),
-        Section.Parameters.MaxOvernightPerNight > 0 ? Money.FormatNumber(Section.Parameters.MaxOvernightPerNight) : T("Common_NoLimit"));
+    public string Summary => ParameterTexts.Summary(Section.Parameters);
 }
 
 /// <summary>List of the user's sections.</summary>

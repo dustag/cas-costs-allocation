@@ -23,6 +23,13 @@ public sealed class CostParameters
     /// <summary>Gets or sets whether leaders also pay their share of guide costs.</summary>
     public bool LeadersShareGuideCosts { get; set; }
 
+    /// <summary>
+    /// Gets or sets whether autonomous participants (going to the start by their own means) pay their part of the
+    /// leaders' share of car costs. true (default, usage of many sections): they only pay that part.
+    /// false: they pay no car costs at all, and the leaders' share is split among the travelling participants.
+    /// </summary>
+    public bool AutonomousShareLeadersCarCosts { get; set; } = true;
+
     /// <summary>Gets or sets the rounding step of amounts to transfer, in CHF (0.05 = 5 centimes). 0 means no rounding.</summary>
     public decimal RoundingStep { get; set; } = 0.05m;
 

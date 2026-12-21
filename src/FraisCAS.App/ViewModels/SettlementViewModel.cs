@@ -193,7 +193,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         var split = line.IndependentCount > 0
             // Car split per head among the people travelling together; those who came by their own means only
             // pay part of the leaders' share (or nothing when leaders pay their own share).
-            ? T(line.Group == SplitGroup.Everyone ? "Settlement_SplitTravellersEveryone" : "Settlement_SplitTravellers",
+            ? T(line.Group == SplitGroup.Everyone || !p.AutonomousShareLeadersCarCosts
+                    ? "Settlement_SplitTravellersEveryone" : "Settlement_SplitTravellers",
                 line.GroupSize, line.IndependentCount)
             : T(line.Group == SplitGroup.Everyone ? "Settlement_SplitEveryone" : "Settlement_SplitParticipants", line.GroupSize);
         return string.Join(" · ", new[] { calc, payer, split }.Where(x => x is not null));

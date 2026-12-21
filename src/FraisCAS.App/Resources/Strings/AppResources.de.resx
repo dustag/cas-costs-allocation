@@ -71,7 +71,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Aus Kontakten</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
   <data name="People_Heading" xml:space="preserve"><value>Teilnehmende und Tourenleitung</value></data>
-  <data name="People_Help" xml:space="preserve"><value>«TL» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit), «Auto» für Personen, deren Auto benutzt wird, und «Selbständig» für Teilnehmende, die selbst zum Treffpunkt reisen: Sie zahlen nur ihren Anteil an den Autokosten der Tourenleitung.</value></data>
+  <data name="People_Help" xml:space="preserve"><value>«TL» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit), «Auto» für Personen, deren Auto benutzt wird, und «Selbständig» für Teilnehmende, die selbst zum Treffpunkt reisen: Je nach Sektion zahlen sie nur ihren Anteil an den Autokosten der Tourenleitung oder nichts.</value></data>
   <data name="People_IsLeader" xml:space="preserve"><value>TL</value></data>
   <data name="People_LeaderChip" xml:space="preserve"><value>TL</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Vor- und Nachname</value></data>
@@ -162,4 +162,5 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>also {0} pro Teilnehmende/n, {1} bei selbständiger Anreise</value></data>
   <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} Mitreisende, Anteil Tourenleitung auch auf {1} selbständig Anreisende verteilt</value></data>
   <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} Mitreisende, nichts für {1} selbständig Anreisende</value></data>
+  <data name="Section_AutonomousShareLeadersCar" xml:space="preserve"><value>Selbständig Anreisende zahlen ihren Anteil an den Autokosten der Tourenleitung</value></data>
 </root>

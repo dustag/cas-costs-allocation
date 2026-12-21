@@ -112,8 +112,11 @@ public static class SettlementCalculator
             var members = group == SplitGroup.Participants && participants.Count > 0 ? participants : people;
             var payer = people.FirstOrDefault(x => x.Id == expense.PayerId);
             var travellers = people.Where(x => !x.IsIndependentParticipant).ToList();
-            // Participants coming by their own means did not ride in the cars: they only share the leaders' part.
-            var splitByTravel = expense is CarExpense && independents.Count > 0 && participants.Count > 0 && travellers.Count > 0;
+            // Participants coming by their own means did not ride in the cars: they only share the leaders' part,
+            // or nothing depending on the section. If they pay nothing and no participant travelled, the normal
+            // split applies so that the leaders' car costs are still paid by the participants.
+            var splitByTravel = expense is CarExpense && independents.Count > 0 && participants.Count > 0 && travellers.Count > 0
+                && (p.AutonomousShareLeadersCarCosts || travellers.Count(x => !x.IsLeader) > 0);
 
             lines.Add(splitByTravel
                 ? new SettlementLine(expense, amount, group, travellers.Count, payer, independents.Count)
@@ -131,7 +134,9 @@ public static class SettlementCalculator
             paid[payer.Id] += amount;
             if (splitByTravel)
             {
-                ShareCarByTravel(amount, group, travellers, participants, share);
+                // The leaders' share goes to all participants, or only to the travelling ones (section parameter).
+                var leaderShareMembers = p.AutonomousShareLeadersCarCosts ? participants : travellers.Where(x => !x.IsLeader).ToList();
+                ShareCarByTravel(amount, group, travellers, leaderShareMembers, share);
                 continue;
             }
             // Shares are kept unrounded so that balances sum exactly to zero.
@@ -156,17 +161,17 @@ public static class SettlementCalculator
     /// <summary>
     /// Splits a car expense when some participants come by their own means (usage of many sections, art. 8.3):
     /// the cost is divided per head among the people travelling together (leaders included). Each travelling
-    /// participant pays their head share; the leaders' head shares are split among all participants, including
-    /// those who came by their own means, who therefore only pay that part.
+    /// participant pays their head share; the leaders' head shares are split among <paramref name="leaderShareMembers"/>:
+    /// all participants (autonomous ones then only pay that part) or only the travelling ones (they pay nothing).
     /// When leaders share car costs, everyone travelling pays their head share and independent participants pay nothing.
     /// </summary>
     /// <param name="amount">The amount of the car expense, in CHF.</param>
     /// <param name="group">The split group of car costs given by the section parameters.</param>
     /// <param name="travellers">The people who travelled together (leaders and non-independent participants).</param>
-    /// <param name="participants">All participants (non-leaders), independent ones included.</param>
+    /// <param name="leaderShareMembers">The participants who share the leaders' head shares; never empty.</param>
     /// <param name="share">The shares being accumulated, by person id; updated in place.</param>
     private static void ShareCarByTravel(decimal amount, SplitGroup group, List<Person> travellers,
-        List<Person> participants, Dictionary<Guid, decimal> share)
+        List<Person> leaderShareMembers, Dictionary<Guid, decimal> share)
     {
         // Shares are kept unrounded so that balances sum exactly to zero.
         var perHead = amount / travellers.Count;
@@ -178,8 +183,8 @@ public static class SettlementCalculator
         foreach (var t in travellers.Where(x => !x.IsLeader)) share[t.Id] += perHead;
         var leadersPart = perHead * travellers.Count(x => x.IsLeader);
         if (leadersPart == 0) return;
-        var partOfLeaders = leadersPart / participants.Count;
-        foreach (var m in participants) share[m.Id] += partOfLeaders;
+        var partOfLeaders = leadersPart / leaderShareMembers.Count;
+        foreach (var m in leaderShareMembers) share[m.Id] += partOfLeaders;
     }
 
     /// <summary>Greedy algorithm: the largest debtor pays the largest creditor, and so on (at most n-1 transfers).</summary>

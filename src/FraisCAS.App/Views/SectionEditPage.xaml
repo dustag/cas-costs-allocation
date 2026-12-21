@@ -40,6 +40,10 @@
                         <Switch Grid.Column="1" IsToggled="{Binding LeadersShareGuideCosts}" />
                     </Grid>
                     <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{loc:Translate Section_AutonomousShareLeadersCar}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding AutonomousShareLeadersCarCosts}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
                         <Label Text="{loc:Translate Section_IsDefault}" VerticalOptions="Center" />
                         <Switch Grid.Column="1" IsToggled="{Binding IsDefault}" />
                     </Grid>

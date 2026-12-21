@@ -14,7 +14,7 @@ selon l'art. 8 du règlement des courses (« Dispositions financières et défra
   - transports publics des CdC, au demi-tarif (art. 8.3) ;
   - guide de montagne ;
   - autres frais, répartis entre les participants ou entre tous.
-- **Sections** : paramètres propres à chaque section (indemnité km, plafond nuitée, arrondi, CdC exonérés ou non).
+- **Sections** : paramètres propres à chaque section (indemnité km, plafond nuitée, arrondi, CdC exonérés ou non, part des autonomes).
   Ils sont copiés dans la course, pour que les anciens décomptes ne changent pas si la section est modifiée.
 - **Décompte** : détail, part par personne, remboursements (nombre minimal de virements, arrondis aux 5 ct.).
 - **Envoi** : image du décompte via la feuille de partage (WhatsApp, Messages, e-mail…), e-mail avec image jointe,
@@ -36,6 +36,8 @@ selon l'art. 8 du règlement des courses (« Dispositions financières et défra
    18.– par personne du déplacement ; les 18.– du CdC sont répartis entre les 6 participants (3.– chacun).
    Chaque participant du déplacement paie 21.–, celui venu par ses propres moyens 3.–.
    Les autres frais des CdC (nuitées, transports publics) restent répartis entre tous les participants.
+   Réglage de section « Les autonomes paient leur part des voitures des CdC » (activé par défaut) : désactivé,
+   les autonomes ne paient rien pour les voitures et la part des CdC est répartie entre les participants du déplacement.
 4. Solde = montant avancé − part due. Les virements vont des débiteurs vers les créanciers.
 
 ## Ajouter un type de frais

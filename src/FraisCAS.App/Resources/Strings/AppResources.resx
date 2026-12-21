@@ -71,7 +71,7 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Depuis les contacts</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Voiture</value></data>
   <data name="People_Heading" xml:space="preserve"><value>Participants et CdC</value></data>
-  <data name="People_Help" xml:space="preserve"><value>Cochez « CdC » pour les chefs de course (exonérés selon le règlement), « Voiture » pour les personnes dont la voiture est utilisée et « Autonome » pour les participants qui se rendent au départ par leurs propres moyens : ils ne paient que leur part des frais de voiture des CdC.</value></data>
+  <data name="People_Help" xml:space="preserve"><value>Cochez « CdC » pour les chefs de course (exonérés selon le règlement), « Voiture » pour les personnes dont la voiture est utilisée et « Autonome » pour les participants qui se rendent au départ par leurs propres moyens : selon la section, ils ne paient que leur part des frais de voiture des CdC, ou rien.</value></data>
   <data name="People_IsLeader" xml:space="preserve"><value>CdC</value></data>
   <data name="People_LeaderChip" xml:space="preserve"><value>CdC</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Nom et prénom</value></data>
@@ -162,4 +162,5 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>soit {0} par participant, {1} par participant autonome</value></data>
   <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} personnes du déplacement, part CdC répartie aussi sur {1} participant(s) autonome(s)</value></data>
   <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} personnes du déplacement, rien pour {1} participant(s) autonome(s)</value></data>
+  <data name="Section_AutonomousShareLeadersCar" xml:space="preserve"><value>Les autonomes paient leur part des voitures des CdC</value></data>
 </root>

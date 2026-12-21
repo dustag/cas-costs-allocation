@@ -213,4 +213,36 @@ public class SettlementCalculatorTests
         Assert.All(new[] { a, b, c }, p => Assert.Equal(20m, s.Balances.Single(x => x.Person == p).Share));
         Assert.Equal(0, s.Lines.Single().IndependentCount);
     }
+
+    /// <summary>
+    /// When the section says autonomous participants pay no car costs, the leader's head share (18.–) is split
+    /// among the 5 travelling participants only: 18.– + 3.60 each, nothing for the autonomous participant.
+    /// </summary>
+    [Fact]
+    public void Autonomous_participant_pays_no_car_costs_when_section_says_so()
+    {
+        var (course, leader, travelling, independent) = OwnMeansSample();
+        course.Parameters.AutonomousShareLeadersCarCosts = false;
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.Equal(0m, s.Balances.Single(x => x.Person == leader).Share);
+        Assert.All(travelling, p => Assert.Equal(21.6m, s.Balances.Single(x => x.Person == p).Share));
+        Assert.Equal(0m, s.Balances.Single(x => x.Person == independent).Share);
+        Assert.Equal(0m, s.Balances.Sum(b => b.Net));
+    }
+
+    /// <summary>If every participant is autonomous and they pay no car costs, the leader's car is still paid by the participants.</summary>
+    [Fact]
+    public void Leader_car_is_still_paid_when_all_participants_are_autonomous()
+    {
+        var (course, leader, a, b, c) = Sample();
+        course.Parameters.AutonomousShareLeadersCarCosts = false;
+        foreach (var x in new[] { a, b, c }) x.TravelsIndependently = true;
+        course.Expenses.Add(new CarExpense { PayerId = leader.Id, Kilometers = 120 }); // 60.–
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.All(new[] { a, b, c }, p => Assert.Equal(20m, s.Balances.Single(x => x.Person == p).Share));
+    }
 }

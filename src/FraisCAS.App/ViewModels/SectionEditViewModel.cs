@@ -38,6 +38,9 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
     /// <summary>Whether leaders pay their share of guide costs.</summary>
     [ObservableProperty] private bool leadersShareGuideCosts;
 
+    /// <summary>Whether autonomous participants pay their part of the leaders' share of car costs.</summary>
+    [ObservableProperty] private bool autonomousShareLeadersCarCosts;
+
     /// <summary>Index of the selected rounding step in <see cref="RoundingSteps"/>.</summary>
     [ObservableProperty] private int roundingIndex;
 
@@ -73,6 +76,7 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         MaxOvernight = p.MaxOvernightPerNight > 0 ? p.MaxOvernightPerNight.ToString("0.##", CultureInfo.InvariantCulture) : "";
         LeadersShareCarCosts = p.LeadersShareCarCosts;
         LeadersShareGuideCosts = p.LeadersShareGuideCosts;
+        AutonomousShareLeadersCarCosts = p.AutonomousShareLeadersCarCosts;
         // Unknown step (e.g. edited by hand): fall back to the first option.
         RoundingIndex = Math.Max(0, Array.IndexOf(RoundingSteps, p.RoundingStep));
         if (IsExisting) IsDefault = settings.DefaultSectionId == _section.Id;
@@ -102,6 +106,7 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
             MaxOvernightPerNight = max,
             LeadersShareCarCosts = LeadersShareCarCosts,
             LeadersShareGuideCosts = LeadersShareGuideCosts,
+            AutonomousShareLeadersCarCosts = AutonomousShareLeadersCarCosts,
             RoundingStep = RoundingSteps[Math.Clamp(RoundingIndex, 0, RoundingSteps.Length - 1)],
         };
         await sections.SaveAsync(_section);

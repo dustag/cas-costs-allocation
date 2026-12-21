@@ -20,6 +20,15 @@ public partial class CourseEditPage : ContentPage
     protected override async void OnDisappearing()
     {
         base.OnDisappearing();
-        await _vm.SaveAsync(); // auto-save when leaving the page (async void: lifecycle override)
+        try
+        {
+            await _vm.SaveAsync(); // auto-save when leaving the page
+        }
+        catch (Exception ex)
+        {
+            // async void lifecycle override: an exception here would close the app. The course was
+            // already auto-saved after the last change, so logging is enough.
+            MauiProgram.LogCrash(ex);
+        }
     }
 }

@@ -89,7 +89,14 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         // form is closed). Reloading would rebuild the lists from disk and drop edits made on the old items.
         if (_loadedId == id) return;
         _loadedId = id;
-        await LoadAsync(id);
+        try
+        {
+            await LoadAsync(id);
+        }
+        catch (Exception ex)
+        {
+            MauiProgram.LogCrash(ex); // async void: a storage error must not close the app
+        }
     }
 
     /// <summary>Identifier of the course already loaded in this view model, or null before the first load.</summary>

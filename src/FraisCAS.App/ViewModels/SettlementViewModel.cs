@@ -111,11 +111,18 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
     /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id)
-            && await courses.GetAsync(id) is { } course)
+        try
         {
-            _course = course;
-            Build();
+            if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id)
+                && await courses.GetAsync(id) is { } course)
+            {
+                _course = course;
+                Build();
+            }
+        }
+        catch (Exception ex)
+        {
+            MauiProgram.LogCrash(ex); // async void: a storage error must not close the app
         }
     }
 

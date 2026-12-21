@@ -19,6 +19,8 @@
     <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
 
     <ApplicationTitle>Frais CAS</ApplicationTitle>
+    <Authors>Antoine Gardiol</Authors>
+    <Copyright>© 2026 Antoine Gardiol</Copyright>
     <ApplicationId>ch.fraiscas.app</ApplicationId>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>

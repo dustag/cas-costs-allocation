@@ -23,6 +23,7 @@
                     <BoxView Style="{StaticResource RedRule}" />
                     <Label Text="{loc:Translate Settings_AboutText}" />
                     <Label Text="{loc:Translate Settings_Disclaimer}" Style="{StaticResource Muted}" />
+                    <Label Text="{loc:Translate Settings_Copyright}" FontFamily="HindSemiBold" Margin="0,6,0,0" />
                     <Label Text="{Binding Version}" Style="{StaticResource Muted}" />
                 </VerticalStackLayout>
             </Border>

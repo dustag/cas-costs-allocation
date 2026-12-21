@@ -105,7 +105,8 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sezioni</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Informazioni</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcola la ripartizione delle spese di gita: auto, pernottamenti e trasporti dei capigita, guida e altre spese.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, non pubblicata dal Club Alpino Svizzero. Verificate le regole della vostra sezione.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, né pubblicata né sostenuta dal Club Alpino Svizzero CAS o dalle sue sezioni. Gli importi sono calcolati a titolo indicativo in base ai parametri inseriti: verificateli, così come il regolamento della vostra sezione, prima di comunicarli. L’app è fornita «così com’è», senza alcuna garanzia; l’autore declina ogni responsabilità per errori di calcolo, pagamenti effettuati o perdite di dati. TWINT è un marchio di TWINT SA, che non è associata a questa app. I vostri dati restano sul vostro dispositivo.</value></data>
+  <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tutti i diritti riservati.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Lingua</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Lingua del telefono</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>

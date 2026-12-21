@@ -105,7 +105,8 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sektionen</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Leitung, Bergführer/in und weitere Kosten.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, nicht vom Schweizer Alpen-Club herausgegeben. Prüfen Sie die Regeln Ihrer Sektion.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät.</value></data>
+  <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Alle Rechte vorbehalten.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Sprache des Telefons</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>

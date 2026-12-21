@@ -7,16 +7,17 @@ namespace FraisCAS;
 
 /// <summary>
 /// UI self-test (Debug only): started when the FRAISCAS_SELFTEST environment variable
-/// contains an output folder. Walks through the pages with a sample course, saves a screenshot of
+/// contains an output folder, or when a file named <c>selftest.request</c> exists in the app data
+/// folder (needed on Android, where environment variables cannot be passed to the app). Walks through the pages with a sample course, saves a screenshot of
 /// each page and a log, then closes the app.
 /// </summary>
 internal static class SelfTest
 {
-    /// <summary>Starts the self-test in the background if FRAISCAS_SELFTEST is set; otherwise does nothing.</summary>
+    /// <summary>Starts the self-test in the background if it was requested; otherwise does nothing.</summary>
     public static void StartIfRequested()
     {
-        var outDir = Environment.GetEnvironmentVariable("FRAISCAS_SELFTEST");
-        if (string.IsNullOrEmpty(outDir)) return;
+        var outDir = GetRequestedOutputFolder();
+        if (outDir is null) return;
         Directory.CreateDirectory(outDir);
         _ = Task.Run(async () =>
         {
@@ -35,9 +36,29 @@ internal static class SelfTest
             }
             finally
             {
-                MainThread.BeginInvokeOnMainThread(() => Application.Current?.Quit());
+                MainThread.BeginInvokeOnMainThread(() =>
+                {
+                    // Quitting is not supported on every platform; the test result is already logged.
+                    try { Application.Current?.Quit(); } catch (Exception) { }
+                });
             }
         });
+    }
+
+    /// <summary>Determines whether a self-test was requested and where its output goes.</summary>
+    /// <returns>
+    /// The output folder from FRAISCAS_SELFTEST; otherwise <c>&lt;AppData&gt;/selftest</c> if the
+    /// one-shot <c>selftest.request</c> file exists (it is deleted); otherwise null.
+    /// </returns>
+    private static string? GetRequestedOutputFolder()
+    {
+        var fromEnvironment = Environment.GetEnvironmentVariable("FRAISCAS_SELFTEST");
+        if (!string.IsNullOrEmpty(fromEnvironment)) return fromEnvironment;
+
+        var request = Path.Combine(FileSystem.AppDataDirectory, "selftest.request");
+        if (!File.Exists(request)) return null;
+        File.Delete(request); // one-shot: the next normal launch must not rerun the test
+        return Path.Combine(FileSystem.AppDataDirectory, "selftest");
     }
 
     /// <summary>

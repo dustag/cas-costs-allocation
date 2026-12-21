@@ -64,6 +64,15 @@ Si la variable d'environnement `FRAISCAS_SELFTEST` contient un dossier, l'app (c
 d'exemple, parcourt toutes les pages en français, allemand et italien, enregistre une image de chaque page et du
 décompte, écrit `selftest.log`, supprime la course d'exemple puis se ferme. Code : `src/FraisCAS.App/SelfTest.cs`.
 
+Sur Android (pas de variable d'environnement possible), créer le fichier déclencheur puis lancer l'app ;
+les résultats sont dans `files/selftest` :
+
+```bash
+adb shell run-as ch.fraiscas.app touch files/selftest.request
+adb shell monkey -p ch.fraiscas.app -c android.intent.category.LAUNCHER 1
+adb shell run-as ch.fraiscas.app cat files/selftest/selftest.log
+```
+
 Les plantages sont journalisés dans `crash.log`, dans le dossier de données de l'app.
 
 ## Limites connues

@@ -21,6 +21,15 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>True while the course is being loaded, to ignore change callbacks triggered by the initial values.</summary>
     private bool _loading;
 
+    /// <summary>Serializes saves so that two writes never race on the same file.</summary>
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
+
+    /// <summary>Cancels the pending delayed save when a newer change arrives.</summary>
+    private CancellationTokenSource? _pendingSave;
+
+    /// <summary>Delay before an automatic save, so that typing produces one write instead of one per key.</summary>
+    private static readonly TimeSpan AutoSaveDelay = TimeSpan.FromMilliseconds(600);
+
     /// <summary>Gets all people of the course.</summary>
     public ObservableCollection<PersonItemViewModel> People { get; } = [];
 
@@ -121,15 +130,15 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
     /// <summary>Copies the new title to the model.</summary>
     /// <param name="value">The new title.</param>
-    partial void OnTitleChanged(string value) => _course.Title = value;
+    partial void OnTitleChanged(string value) { _course.Title = value; ScheduleSave(); }
 
     /// <summary>Copies the new date to the model (today if the picker is cleared).</summary>
     /// <param name="value">The new date.</param>
-    partial void OnDateChanged(DateTime? value) => _course.Date = value ?? DateTime.Today;
+    partial void OnDateChanged(DateTime? value) { _course.Date = value ?? DateTime.Today; ScheduleSave(); }
 
     /// <summary>Copies the new notes to the model.</summary>
     /// <param name="value">The new notes.</param>
-    partial void OnNotesChanged(string value) => _course.Notes = value;
+    partial void OnNotesChanged(string value) { _course.Notes = value; ScheduleSave(); }
 
     /// <summary>
     /// Applies the parameters of a newly chosen section. Selecting the same section again (or the
@@ -349,6 +358,32 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         HasCars = Cars.Count > 0;
         HasOtherExpenses = OtherExpenses.Count > 0;
         foreach (var e in Cars.Concat(OtherExpenses)) e.Refresh();
+
+        // Every change goes through here: persist it, since mobile apps can be killed without
+        // ever leaving the page (saving only in OnDisappearing lost data).
+        ScheduleSave();
+    }
+
+    /// <summary>Saves the course shortly after the last change (debounced), ignoring errors of a cancelled save.</summary>
+    private async void ScheduleSave()
+    {
+        if (_loading) return;
+        _pendingSave?.Cancel();
+        var cts = _pendingSave = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(AutoSaveDelay, cts.Token);
+            await SaveAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer change rescheduled the save.
+        }
+        catch (Exception ex)
+        {
+            // async void: never let a storage error crash the app; it is retried on the next change.
+            MauiProgram.LogCrash(ex);
+        }
     }
 
     /// <summary>Saves the course (ignored while loading).</summary>
@@ -357,9 +392,17 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     public async Task SaveAsync()
     {
         if (_loading) return;
-        // Save order: cars, then other expenses, as on screen.
-        _course.Expenses = Cars.Concat(OtherExpenses).Select(e => e.Expense).ToList();
-        await courses.SaveAsync(_course);
+        await _saveLock.WaitAsync();
+        try
+        {
+            // Save order: cars, then other expenses, as on screen.
+            _course.Expenses = Cars.Concat(OtherExpenses).Select(e => e.Expense).ToList();
+            await courses.SaveAsync(_course);
+        }
+        finally
+        {
+            _saveLock.Release();
+        }
     }
 
     /// <summary>Saves the course and navigates to its settlement.</summary>

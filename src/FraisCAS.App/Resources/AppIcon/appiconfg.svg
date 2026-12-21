@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="456" height="456" viewBox="0 0 456 456" xmlns="http://www.w3.org/2000/svg">
+  <!-- Montagne stylisée et pièce : dessin original -->
+  <path d="M96 318 L188 170 L222 222 L262 156 L360 318 Z" fill="#FFFFFF"/>
+  <circle cx="318" cy="306" r="46" fill="#FFFFFF" stroke="#E30613" stroke-width="10"/>
+  <circle cx="318" cy="306" r="22" fill="none" stroke="#E30613" stroke-width="8"/>
+</svg>

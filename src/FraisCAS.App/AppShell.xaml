@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell x:Class="FraisCAS.AppShell"
+       xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:loc="clr-namespace:FraisCAS.Localization"
+       xmlns:views="clr-namespace:FraisCAS.Views"
+       Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent Title="{loc:Translate Tab_Courses}"
+                      Icon="tab_courses.png"
+                      Route="courses"
+                      ContentTemplate="{DataTemplate views:CoursesPage}" />
+        <ShellContent Title="{loc:Translate Tab_Sections}"
+                      Icon="tab_sections.png"
+                      Route="sections"
+                      ContentTemplate="{DataTemplate views:SectionsPage}" />
+        <ShellContent Title="{loc:Translate Tab_Settings}"
+                      Icon="tab_settings.png"
+                      Route="settings"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+</Shell>

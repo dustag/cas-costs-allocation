@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cars_Empty" xml:space="preserve"><value>Selezionate «Auto» per una persona per aggiungere la sua auto.</value></data>
+  <data name="Cars_Extras" xml:space="preserve"><value>Parcheggio, pedaggio (CHF)</value></data>
+  <data name="Cars_Heading" xml:space="preserve"><value>Auto</value></data>
+  <data name="Cars_Km" xml:space="preserve"><value>Distanza (km)</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="Common_NoLimit" xml:space="preserve"><value>senza limite</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Salva</value></data>
+  <data name="Course_ChooseSection" xml:space="preserve"><value>Scegliere la sezione</value></data>
+  <data name="Course_Date" xml:space="preserve"><value>Data</value></data>
+  <data name="Course_InfoHeading" xml:space="preserve"><value>Gita / corso</value></data>
+  <data name="Course_Name" xml:space="preserve"><value>Nome della gita</value></data>
+  <data name="Course_NamePlaceholder" xml:space="preserve"><value>p. es. Dent de Vaulion</value></data>
+  <data name="Course_Notes" xml:space="preserve"><value>Osservazioni</value></data>
+  <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Itinerario, osservazioni…</value></data>
+  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · pernottamento capogita: max {1} CHF/notte</value></data>
+  <data name="Course_PerParticipant" xml:space="preserve"><value>ossia {0} per partecipante</value></data>
+  <data name="Course_ReloadParameters" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="Course_Section" xml:space="preserve"><value>Sezione</value></data>
+  <data name="Course_ShowSettlement" xml:space="preserve"><value>Conteggio</value></data>
+  <data name="Course_Title" xml:space="preserve"><value>Gita</value></data>
+  <data name="Course_Untitled" xml:space="preserve"><value>Gita senza titolo</value></data>
+  <data name="Courses_CopyOf" xml:space="preserve"><value>{0} (copia)</value></data>
+  <data name="Courses_DeleteConfirm" xml:space="preserve"><value>Eliminare la gita «{0}» e il suo conteggio?</value></data>
+  <data name="Courses_Duplicate" xml:space="preserve"><value>Duplica</value></data>
+  <data name="Courses_Empty" xml:space="preserve"><value>Nessuna gita per ora.
+Toccate «Nuova gita» per iniziare un conteggio.</value></data>
+  <data name="Courses_Heading" xml:space="preserve"><value>Le mie gite</value></data>
+  <data name="Courses_New" xml:space="preserve"><value>Nuova gita</value></data>
+  <data name="Courses_ShowSettlement" xml:space="preserve"><value>Mostra il conteggio</value></data>
+  <data name="Courses_Subtitle" xml:space="preserve"><value>Sezione {0} · {1} pers.</value></data>
+  <data name="Courses_Title" xml:space="preserve"><value>Conteggi</value></data>
+  <data name="Expense_AmountChf" xml:space="preserve"><value>Importo (CHF)</value></data>
+  <data name="Expense_Capped" xml:space="preserve"><value>(limitato a {0}/notte)</value></data>
+  <data name="Expense_CarDetail" xml:space="preserve"><value>{0} km × {1}</value></data>
+  <data name="Expense_CarOf" xml:space="preserve"><value>Auto di {0}</value></data>
+  <data name="Expense_GuidePlaceholder" xml:space="preserve"><value>Nome della guida</value></data>
+  <data name="Expense_LabelPlaceholder" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="Expense_Leader" xml:space="preserve"><value>Capogita</value></data>
+  <data name="Expense_Nights" xml:space="preserve"><value>Notti</value></data>
+  <data name="Expense_NoPayerWarning" xml:space="preserve"><value>Indicate chi ha pagato questa spesa.</value></data>
+  <data name="Expense_OvernightDetail" xml:space="preserve"><value>{0} notte/i × {1}</value></data>
+  <data name="Expense_PaidBy" xml:space="preserve"><value>Pagato da</value></data>
+  <data name="Expense_PlacePlaceholder" xml:space="preserve"><value>Capanna / alloggio</value></data>
+  <data name="Expense_PricePerNight" xml:space="preserve"><value>Prezzo per notte (CHF)</value></data>
+  <data name="Expense_RoutePlaceholder" xml:space="preserve"><value>Tratta, p. es. Bellinzona – Airolo</value></data>
+  <data name="Expense_SplitAmong" xml:space="preserve"><value>Ripartito tra</value></data>
+  <data name="Expenses_Add" xml:space="preserve"><value>+ Aggiungi una spesa</value></data>
+  <data name="Expenses_Heading" xml:space="preserve"><value>Altre spese</value></data>
+  <data name="Expenses_Help" xml:space="preserve"><value>Pernottamenti e trasporti pubblici dei capigita, guida, altre spese comuni.</value></data>
+  <data name="Expenses_RemoveConfirm" xml:space="preserve"><value>Eliminare «{0}»?</value></data>
+  <data name="Kind_Car" xml:space="preserve"><value>Auto</value></data>
+  <data name="Kind_Guide" xml:space="preserve"><value>Guida alpina</value></data>
+  <data name="Kind_LeaderOvernight" xml:space="preserve"><value>Pernottamento capogita</value></data>
+  <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>Trasporto pubblico capogita (metà prezzo)</value></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Altra spesa</value></data>
+  <data name="People_Add" xml:space="preserve"><value>Aggiungi una persona</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Inserire un nome</value></data>
+  <data name="People_AlreadyThere" xml:space="preserve"><value>{0} è già nell'elenco.</value></data>
+  <data name="People_ContactsDenied" xml:space="preserve"><value>L'accesso ai contatti è stato negato. Potete autorizzarlo nelle impostazioni del telefono.</value></data>
+  <data name="People_ContactsUnavailable" xml:space="preserve"><value>La rubrica non è disponibile su questo dispositivo.</value></data>
+  <data name="People_FromContacts" xml:space="preserve"><value>+ Dai contatti</value></data>
+  <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
+  <data name="People_Heading" xml:space="preserve"><value>Partecipanti e capigita</value></data>
+  <data name="People_Help" xml:space="preserve"><value>Selezionate «Capogita» per i capigita (esonerati secondo il regolamento) e «Auto» per le persone di cui si usa l'auto.</value></data>
+  <data name="People_IsLeader" xml:space="preserve"><value>Capogita</value></data>
+  <data name="People_LeaderChip" xml:space="preserve"><value>CAPOGITA</value></data>
+  <data name="People_NamePrompt" xml:space="preserve"><value>Nome e cognome</value></data>
+  <data name="People_RemoveConfirm" xml:space="preserve"><value>Rimuovere {0} dalla gita?</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Modifica il nome</value></data>
+  <data name="Rounding_005" xml:space="preserve"><value>Ai 5 centesimi</value></data>
+  <data name="Rounding_010" xml:space="preserve"><value>Ai 10 centesimi</value></data>
+  <data name="Rounding_050" xml:space="preserve"><value>Ai 50 centesimi</value></data>
+  <data name="Rounding_1" xml:space="preserve"><value>Al franco</value></data>
+  <data name="Rounding_None" xml:space="preserve"><value>Al centesimo (nessun arrotondamento)</value></data>
+  <data name="Section_Delete" xml:space="preserve"><value>Elimina la sezione</value></data>
+  <data name="Section_DeleteConfirm" xml:space="preserve"><value>Eliminare la sezione «{0}»? Le gite esistenti mantengono i loro parametri.</value></data>
+  <data name="Section_InvalidNumber" xml:space="preserve"><value>Un importo non è valido.</value></data>
+  <data name="Section_IsDefault" xml:space="preserve"><value>Sezione predefinita per le nuove gite</value></data>
+  <data name="Section_LeadersShareCar" xml:space="preserve"><value>I capigita pagano la loro parte delle auto</value></data>
+  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>I capigita pagano la loro parte della guida</value></data>
+  <data name="Section_MaxOvernight" xml:space="preserve"><value>Limite pernottamento capigita (CHF/notte)</value></data>
+  <data name="Section_MaxOvernightHelp" xml:space="preserve"><value>Importo indicato nel programma annuale. Lasciare vuoto: nessun limite.</value></data>
+  <data name="Section_Name" xml:space="preserve"><value>Nome della sezione</value></data>
+  <data name="Section_NamePlaceholder" xml:space="preserve"><value>p. es. Ticino</value></data>
+  <data name="Section_NameRequired" xml:space="preserve"><value>Indicate il nome della sezione.</value></data>
+  <data name="Section_RatePerKm" xml:space="preserve"><value>Indennità chilometrica (CHF/km)</value></data>
+  <data name="Section_Rounding" xml:space="preserve"><value>Arrotondamento dei rimborsi</value></data>
+  <data name="Section_Rules" xml:space="preserve"><value>Ripartizione</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Di norma (art. 8.3 e 8.4) le spese di viaggio e pernottamento dei capigita sono ripartite tra i partecipanti.</value></data>
+  <data name="Section_Title" xml:space="preserve"><value>Sezione</value></data>
+  <data name="Sections_Add" xml:space="preserve"><value>Aggiungi una sezione</value></data>
+  <data name="Sections_DefaultChip" xml:space="preserve"><value>PREDEFINITA</value></data>
+  <data name="Sections_Heading" xml:space="preserve"><value>Le mie sezioni</value></data>
+  <data name="Sections_Help" xml:space="preserve"><value>Ogni sezione ha le proprie regole di rimborso (programma annuale). Sono copiate nella gita al momento della scelta della sezione.</value></data>
+  <data name="Sections_Title" xml:space="preserve"><value>Sezioni</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>Informazioni</value></data>
+  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcola la ripartizione delle spese di gita: auto, pernottamenti e trasporti dei capigita, guida e altre spese.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, non pubblicata dal Club Alpino Svizzero. Verificate le regole della vostra sezione.</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Lingua</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>Lingua del telefono</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="Settlement_Balances" xml:space="preserve"><value>Per persona</value></data>
+  <data name="Settlement_CaptureFailed" xml:space="preserve"><value>Non è stato possibile creare l'immagine del conteggio.</value></data>
+  <data name="Settlement_Counts" xml:space="preserve"><value>{0} partecipante/i · {1} capogita/e</value></data>
+  <data name="Settlement_Edit" xml:space="preserve"><value>Modifica la gita</value></data>
+  <data name="Settlement_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Settlement_EmailUnavailable" xml:space="preserve"><value>Nessuna app e-mail è configurata su questo dispositivo.</value></data>
+  <data name="Settlement_Expenses" xml:space="preserve"><value>Spese</value></data>
+  <data name="Settlement_FilePrefix" xml:space="preserve"><value>Conteggio</value></data>
+  <data name="Settlement_Footer" xml:space="preserve"><value>Vi preghiamo di saldare la vostra parte presto (TWINT o bonifico). Grazie!</value></data>
+  <data name="Settlement_Generated" xml:space="preserve"><value>Allestito il {0} con Frais CAS</value></data>
+  <data name="Settlement_Net" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Settlement_NoPayer" xml:space="preserve"><value>pagatore non indicato</value></data>
+  <data name="Settlement_Paid" xml:space="preserve"><value>Anticipato</value></data>
+  <data name="Settlement_PaidBy" xml:space="preserve"><value>pagato da {0}</value></data>
+  <data name="Settlement_Person" xml:space="preserve"><value>Nome</value></data>
+  <data name="Settlement_Section" xml:space="preserve"><value>Sezione {0}</value></data>
+  <data name="Settlement_SendHeading" xml:space="preserve"><value>Inviare il conteggio</value></data>
+  <data name="Settlement_Share" xml:space="preserve"><value>Condividi l'immagine del conteggio</value></data>
+  <data name="Settlement_ShareColumn" xml:space="preserve"><value>Quota</value></data>
+  <data name="Settlement_ShareHelp" xml:space="preserve"><value>Apre la condivisione del telefono: WhatsApp, Messaggi, e-mail… I pulsanti sotto inviano il conteggio come testo (e-mail: con l'immagine allegata).</value></data>
+  <data name="Settlement_SplitEveryone" xml:space="preserve"><value>÷ {0} persona/e</value></data>
+  <data name="Settlement_SplitParticipants" xml:space="preserve"><value>÷ {0} partecipante/i</value></data>
+  <data name="Settlement_Title" xml:space="preserve"><value>Conteggio</value></data>
+  <data name="Settlement_Total" xml:space="preserve"><value>Totale</value></data>
+  <data name="Settlement_TransferLine" xml:space="preserve"><value>{0} → {1}: {2}</value></data>
+  <data name="Settlement_Transfers" xml:space="preserve"><value>Rimborsi</value></data>
+  <data name="Split_Everyone" xml:space="preserve"><value>Tutti (capigita compresi)</value></data>
+  <data name="Split_EveryoneLong" xml:space="preserve"><value>Ripartito tra tutti, capigita compresi</value></data>
+  <data name="Split_Participants" xml:space="preserve"><value>Solo i partecipanti</value></data>
+  <data name="Split_ParticipantsLong" xml:space="preserve"><value>Ripartito tra i partecipanti</value></data>
+  <data name="Tab_Courses" xml:space="preserve"><value>Gite</value></data>
+  <data name="Tab_Sections" xml:space="preserve"><value>Sezioni</value></data>
+  <data name="Tab_Settings" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="Twint_Heading" xml:space="preserve"><value>Pagare con TWINT</value></data>
+  <data name="Twint_Help" xml:space="preserve"><value>TWINT non permette ad altre app di preparare un pagamento tra privati. L'importo viene copiato e TWINT si apre: scegliete «Inviare» o «Richiedere», poi la persona.</value></data>
+  <data name="Twint_Instructions" xml:space="preserve"><value>Importo {0} copiato.
+In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}).</value></data>
+  <data name="Twint_NotInstalled" xml:space="preserve"><value>Non è stato possibile aprire l'app TWINT. L'importo è negli appunti.</value></data>
+  <data name="Twint_Open" xml:space="preserve"><value>Apri TWINT</value></data>
+  <data name="Twint_Phone" xml:space="preserve"><value>Tel. {0}: {1}</value></data>
+  <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Alcune spese non hanno un pagatore: non sono incluse nei rimborsi.</value></data>
+  <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Ci sono solo capigita: le spese sono ripartite tra tutti.</value></data>
+  <data name="Warning_NoPeople" xml:space="preserve"><value>Nessuna persona è stata inserita.</value></data>
+</root>

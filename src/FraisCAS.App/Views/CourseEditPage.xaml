@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:FraisCAS.Localization"
+             xmlns:vm="clr-namespace:FraisCAS.ViewModels"
+             x:Class="FraisCAS.Views.CourseEditPage"
+             x:DataType="vm:CourseEditViewModel"
+             Title="{loc:Translate Course_Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{loc:Translate Common_Save}" Command="{Binding SaveCommand}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="16">
+
+                <!-- ===== Course ===== -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{loc:Translate Course_InfoHeading}" Style="{StaticResource SectionTitle}" />
+                        <BoxView Style="{StaticResource RedRule}" Margin="0,0,0,6" />
+
+                        <Label Text="{loc:Translate Course_Name}" Style="{StaticResource FieldLabel}" />
+                        <Entry Text="{Binding Title}" Placeholder="{loc:Translate Course_NamePlaceholder}" />
+
+                        <Label Text="{loc:Translate Course_Date}" Style="{StaticResource FieldLabel}" />
+                        <DatePicker Date="{Binding Date}" Format="dd.MM.yyyy" />
+
+                        <Label Text="{loc:Translate Course_Section}" Style="{StaticResource FieldLabel}" />
+                        <Picker ItemsSource="{Binding Sections}" SelectedItem="{Binding SelectedSection}" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="{Binding ParametersText}" Style="{StaticResource Muted}" VerticalOptions="Center" />
+                            <Button Grid.Column="1" Text="{loc:Translate Course_ReloadParameters}" Style="{StaticResource LinkButton}"
+                                    Command="{Binding ReloadSectionParametersCommand}" />
+                        </Grid>
+
+                        <Label Text="{loc:Translate Course_Notes}" Style="{StaticResource FieldLabel}" />
+                        <Editor Text="{Binding Notes}" AutoSize="TextChanges" Placeholder="{loc:Translate Course_NotesPlaceholder}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== Personnes ===== -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{loc:Translate People_Heading}" Style="{StaticResource SectionTitle}" />
+                        <BoxView Style="{StaticResource RedRule}" />
+                        <Label Text="{loc:Translate People_Help}" Style="{StaticResource Muted}" Margin="0,0,0,6" />
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding People}" Spacing="0">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:PersonItemViewModel">
+                                    <VerticalStackLayout>
+                                        <Grid ColumnDefinitions="*,Auto" Padding="0,6,0,0">
+                                            <VerticalStackLayout VerticalOptions="Center">
+                                                <VerticalStackLayout.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CourseEditViewModel}}, Path=EditPersonCommand}"
+                                                                          CommandParameter="{Binding .}" />
+                                                </VerticalStackLayout.GestureRecognizers>
+                                                <HorizontalStackLayout Spacing="8">
+                                                    <Label Text="{Binding Name}" FontFamily="HindSemiBold" FontSize="16" VerticalOptions="Center" />
+                                                    <Border Style="{StaticResource Chip}" IsVisible="{Binding IsLeader}">
+                                                        <Label Text="{loc:Translate People_LeaderChip}" TextColor="White" FontSize="11" FontFamily="HindSemiBold" />
+                                                    </Border>
+                                                </HorizontalStackLayout>
+                                                <Label Text="{Binding Contact}" Style="{StaticResource Muted}" />
+                                            </VerticalStackLayout>
+                                            <Button Grid.Column="1" Text="✕" Style="{StaticResource IconButton}"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CourseEditViewModel}}, Path=RemovePersonCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+                                        <HorizontalStackLayout Spacing="4" Margin="-8,0,0,0">
+                                            <CheckBox IsChecked="{Binding IsLeader}" MinimumWidthRequest="0" WidthRequest="40" />
+                                            <Label Text="{loc:Translate People_IsLeader}" VerticalOptions="Center" Margin="0,0,16,0" />
+                                            <CheckBox IsChecked="{Binding HasCar}" MinimumWidthRequest="0" WidthRequest="40" />
+                                            <Label Text="{loc:Translate People_HasCar}" VerticalOptions="Center" />
+                                        </HorizontalStackLayout>
+                                        <BoxView Style="{StaticResource Separator}" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,8,0,0">
+                            <Button Text="{loc:Translate People_AddManual}" Style="{StaticResource SecondaryButton}" Command="{Binding AddPersonCommand}" />
+                            <Button Grid.Column="1" Text="{loc:Translate People_FromContacts}" Style="{StaticResource SecondaryButton}" Command="{Binding AddFromContactsCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== Voitures ===== -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{loc:Translate Cars_Heading}" Style="{StaticResource SectionTitle}" />
+                        <BoxView Style="{StaticResource RedRule}" />
+                        <Label Text="{loc:Translate Cars_Empty}" Style="{StaticResource Muted}" IsVisible="{Binding HasCars, Converter={StaticResource InvertedBool}}" />
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Cars}" Spacing="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ExpenseItemViewModel">
+                                    <VerticalStackLayout Spacing="4" Padding="0,6,0,0">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Title}" FontFamily="HindSemiBold" FontSize="16" />
+                                            <Label Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource Amount}" />
+                                        </Grid>
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                                            <VerticalStackLayout>
+                                                <Label Text="{loc:Translate Cars_Km}" Style="{StaticResource FieldLabel}" />
+                                                <Entry Text="{Binding Kilometers}" Keyboard="Numeric" Placeholder="0" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1">
+                                                <Label Text="{loc:Translate Cars_Extras}" Style="{StaticResource FieldLabel}" />
+                                                <Entry Text="{Binding Extras}" Keyboard="Numeric" Placeholder="0.00" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                        <Label Text="{Binding Detail}" Style="{StaticResource Muted}" />
+                                        <BoxView Style="{StaticResource Separator}" Margin="0,4,0,0" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== Autres frais ===== -->
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{loc:Translate Expenses_Heading}" Style="{StaticResource SectionTitle}" />
+                        <BoxView Style="{StaticResource RedRule}" />
+                        <Label Text="{loc:Translate Expenses_Help}" Style="{StaticResource Muted}" />
+
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding OtherExpenses}" Spacing="8">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ExpenseItemViewModel">
+                                    <VerticalStackLayout Spacing="4" Padding="0,6,0,0">
+                                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="4">
+                                            <Label Text="{Binding Title}" FontFamily="HindSemiBold" FontSize="16" VerticalOptions="Center" />
+                                            <Label Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource Amount}" VerticalOptions="Center" />
+                                            <Button Grid.Column="2" Text="✕" Style="{StaticResource IconButton}"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CourseEditViewModel}}, Path=RemoveExpenseCommand}"
+                                                    CommandParameter="{Binding .}" />
+                                        </Grid>
+
+                                        <Label Text="{Binding PayerLabel}" Style="{StaticResource FieldLabel}" />
+                                        <Picker ItemsSource="{Binding PayerCandidates}" SelectedItem="{Binding Payer}" />
+
+                                        <Entry Text="{Binding Label}" Placeholder="{Binding LabelPlaceholder}" />
+
+                                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding IsOvernight}">
+                                            <VerticalStackLayout>
+                                                <Label Text="{loc:Translate Expense_Nights}" Style="{StaticResource FieldLabel}" />
+                                                <Entry Text="{Binding Nights}" Keyboard="Numeric" Placeholder="1" />
+                                            </VerticalStackLayout>
+                                            <VerticalStackLayout Grid.Column="1">
+                                                <Label Text="{loc:Translate Expense_PricePerNight}" Style="{StaticResource FieldLabel}" />
+                                                <Entry Text="{Binding PricePerNight}" Keyboard="Numeric" Placeholder="0.00" />
+                                            </VerticalStackLayout>
+                                        </Grid>
+
+                                        <VerticalStackLayout IsVisible="{Binding HasAmount}">
+                                            <Label Text="{loc:Translate Expense_AmountChf}" Style="{StaticResource FieldLabel}" />
+                                            <Entry Text="{Binding Amount}" Keyboard="Numeric" Placeholder="0.00" />
+                                        </VerticalStackLayout>
+
+                                        <VerticalStackLayout IsVisible="{Binding IsOther}">
+                                            <Label Text="{loc:Translate Expense_SplitAmong}" Style="{StaticResource FieldLabel}" />
+                                            <Picker ItemsSource="{Binding SplitOptions}" SelectedIndex="{Binding SplitIndex}" />
+                                        </VerticalStackLayout>
+
+                                        <Label Text="{Binding Detail}" Style="{StaticResource Muted}" />
+                                        <Label Text="{loc:Translate Expense_NoPayerWarning}" TextColor="{StaticResource SacRed}" FontSize="13"
+                                               IsVisible="{Binding HasWarning}" />
+                                        <BoxView Style="{StaticResource Separator}" Margin="0,4,0,0" />
+                                    </VerticalStackLayout>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+
+                        <Button Text="{loc:Translate Expenses_Add}" Style="{StaticResource SecondaryButton}" Command="{Binding AddExpenseCommand}" Margin="0,8,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ===== Pied de page : total et décompte ===== -->
+        <Border Grid.Row="1" StrokeThickness="0" Padding="16,10"
+                BackgroundColor="{AppThemeBinding Light={StaticResource SacSurface}, Dark={StaticResource DarkSurface}}">
+            <Border.Shadow>
+                <Shadow Brush="Black" Opacity="0.12" Radius="8" Offset="0,-2" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout VerticalOptions="Center">
+                    <Label FontFamily="HindBold" FontSize="18">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{loc:Translate Settlement_Total}" />
+                                <Span Text=" " />
+                                <Span Text="{Binding TotalText}" TextColor="{StaticResource SacRed}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <Label Text="{Binding PerParticipantText}" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1" Text="{loc:Translate Course_ShowSettlement}" Command="{Binding ShowSettlementCommand}" />
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

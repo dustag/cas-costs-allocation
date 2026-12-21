@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:FraisCAS.Localization"
+             xmlns:vm="clr-namespace:FraisCAS.ViewModels"
+             x:Class="FraisCAS.Views.CoursesPage"
+             x:DataType="vm:CoursesViewModel"
+             Title="{loc:Translate Courses_Title}">
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Courses}" SelectionMode="None" Margin="0,8,0,0">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="16,8,16,8" Spacing="4">
+                    <Label Text="{loc:Translate Courses_Heading}" Style="{StaticResource PageTitle}" />
+                    <BoxView Style="{StaticResource RedRule}" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.EmptyView>
+                <VerticalStackLayout Padding="32" Spacing="12" VerticalOptions="Center">
+                    <Label Text="{loc:Translate Courses_Empty}" HorizontalTextAlignment="Center" Style="{StaticResource Muted}" FontSize="15" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:CourseSummary">
+                    <Border Style="{StaticResource Card}" Margin="16,6" Padding="0">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CoursesViewModel}}, Path=OpenCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="4,*,Auto,Auto" ColumnSpacing="12">
+                            <BoxView Color="{StaticResource SacRed}" />
+                            <VerticalStackLayout Grid.Column="1" Padding="0,12" Spacing="2">
+                                <Label Text="{Binding Title}" FontFamily="HindSemiBold" FontSize="17" LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding DateText}" Style="{StaticResource Muted}" />
+                                <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="{Binding TotalText}" Style="{StaticResource Amount}" VerticalOptions="Center" />
+                            <Button Grid.Column="3" Text="⋮" Style="{StaticResource IconButton}" VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CoursesViewModel}}, Path=MoreCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <BoxView HeightRequest="16" Color="Transparent" />
+            </CollectionView.Footer>
+        </CollectionView>
+
+        <Button Grid.Row="1" Text="{loc:Translate Courses_New}" Command="{Binding AddCommand}" Margin="16" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:FraisCAS.Localization"
+             xmlns:vm="clr-namespace:FraisCAS.ViewModels"
+             x:Class="FraisCAS.Views.SectionsPage"
+             x:DataType="vm:SectionsViewModel"
+             Title="{loc:Translate Sections_Title}">
+
+    <Grid RowDefinitions="*,Auto">
+        <CollectionView ItemsSource="{Binding Sections}" SelectionMode="None" Margin="0,8,0,0">
+            <CollectionView.Header>
+                <VerticalStackLayout Padding="16,8" Spacing="4">
+                    <Label Text="{loc:Translate Sections_Heading}" Style="{StaticResource PageTitle}" />
+                    <BoxView Style="{StaticResource RedRule}" />
+                    <Label Text="{loc:Translate Sections_Help}" Style="{StaticResource Muted}" Margin="0,6,0,0" />
+                </VerticalStackLayout>
+            </CollectionView.Header>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:SectionSummary">
+                    <Border Style="{StaticResource Card}" Margin="16,6">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SectionsViewModel}}, Path=OpenCommand}"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="2">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{Binding Name}" FontFamily="HindSemiBold" FontSize="17" VerticalOptions="Center" />
+                                <Border Style="{StaticResource Chip}" IsVisible="{Binding IsDefault}">
+                                    <Label Text="{loc:Translate Sections_DefaultChip}" TextColor="White" FontSize="11" FontFamily="HindSemiBold" />
+                                </Border>
+                            </HorizontalStackLayout>
+                            <Label Text="{Binding Summary}" Style="{StaticResource Muted}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Grid.Row="1" Text="{loc:Translate Sections_Add}" Command="{Binding AddCommand}" Margin="16" />
+    </Grid>
+</ContentPage>

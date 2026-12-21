@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FraisCAS.Core/FraisCAS.Core.csproj" />
+    <Project Path="src/FraisCAS.App/FraisCAS.App.csproj">
+      <Deploy />
+    </Project>
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FraisCAS.Core.Tests/FraisCAS.Core.Tests.csproj" />
+  </Folder>
+</Solution>

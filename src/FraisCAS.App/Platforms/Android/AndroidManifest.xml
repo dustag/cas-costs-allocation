@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round" android:supportsRtl="true" android:label="Frais CAS"></application>
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.READ_CONTACTS" />
+	<queries>
+		<!-- Choix d'un contact -->
+		<intent>
+			<action android:name="android.intent.action.PICK" />
+			<data android:mimeType="vnd.android.cursor.dir/contact" />
+		</intent>
+		<!-- E-mail -->
+		<intent>
+			<action android:name="android.intent.action.SENDTO" />
+			<data android:scheme="mailto" />
+		</intent>
+		<!-- SMS -->
+		<intent>
+			<action android:name="android.intent.action.SENDTO" />
+			<data android:scheme="smsto" />
+		</intent>
+		<!-- Liens web (wa.me, twint.ch) -->
+		<intent>
+			<action android:name="android.intent.action.VIEW" />
+			<data android:scheme="https" />
+		</intent>
+		<!-- Partage d'image -->
+		<intent>
+			<action android:name="android.intent.action.SEND" />
+			<data android:mimeType="image/png" />
+		</intent>
+		<!-- Applications TWINT (générique + banques) -->
+		<package android:name="ch.twint.payment" />
+		<package android:name="com.whatsapp" />
+	</queries>
+</manifest>

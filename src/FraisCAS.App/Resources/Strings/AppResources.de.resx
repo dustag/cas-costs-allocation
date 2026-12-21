@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cars_Empty" xml:space="preserve"><value>Kreuzen Sie bei einer Person «Auto» an, um ihr Auto hinzuzufügen.</value></data>
+  <data name="Cars_Extras" xml:space="preserve"><value>Parkplatz, Maut (CHF)</value></data>
+  <data name="Cars_Heading" xml:space="preserve"><value>Autos</value></data>
+  <data name="Cars_Km" xml:space="preserve"><value>Distanz (km)</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="Common_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Common_NoLimit" xml:space="preserve"><value>ohne Obergrenze</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Course_ChooseSection" xml:space="preserve"><value>Sektion wählen</value></data>
+  <data name="Course_Date" xml:space="preserve"><value>Datum</value></data>
+  <data name="Course_InfoHeading" xml:space="preserve"><value>Tour / Kurs</value></data>
+  <data name="Course_Name" xml:space="preserve"><value>Name der Tour</value></data>
+  <data name="Course_NamePlaceholder" xml:space="preserve"><value>z. B. Dent de Vaulion</value></data>
+  <data name="Course_Notes" xml:space="preserve"><value>Bemerkungen</value></data>
+  <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Route, Bemerkungen…</value></data>
+  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · Übernachtung Leitung: max. {1} CHF/Nacht</value></data>
+  <data name="Course_PerParticipant" xml:space="preserve"><value>d. h. {0} pro Teilnehmer/in</value></data>
+  <data name="Course_ReloadParameters" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="Course_Section" xml:space="preserve"><value>Sektion</value></data>
+  <data name="Course_ShowSettlement" xml:space="preserve"><value>Abrechnung</value></data>
+  <data name="Course_Title" xml:space="preserve"><value>Tour</value></data>
+  <data name="Course_Untitled" xml:space="preserve"><value>Tour ohne Titel</value></data>
+  <data name="Courses_CopyOf" xml:space="preserve"><value>{0} (Kopie)</value></data>
+  <data name="Courses_DeleteConfirm" xml:space="preserve"><value>Tour «{0}» und ihre Abrechnung löschen?</value></data>
+  <data name="Courses_Duplicate" xml:space="preserve"><value>Duplizieren</value></data>
+  <data name="Courses_Empty" xml:space="preserve"><value>Noch keine Touren.
+Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
+  <data name="Courses_Heading" xml:space="preserve"><value>Meine Touren</value></data>
+  <data name="Courses_New" xml:space="preserve"><value>Neue Tour</value></data>
+  <data name="Courses_ShowSettlement" xml:space="preserve"><value>Abrechnung anzeigen</value></data>
+  <data name="Courses_Subtitle" xml:space="preserve"><value>Sektion {0} · {1} Pers.</value></data>
+  <data name="Courses_Title" xml:space="preserve"><value>Abrechnungen</value></data>
+  <data name="Expense_AmountChf" xml:space="preserve"><value>Betrag (CHF)</value></data>
+  <data name="Expense_Capped" xml:space="preserve"><value>(begrenzt auf {0}/Nacht)</value></data>
+  <data name="Expense_CarDetail" xml:space="preserve"><value>{0} km × {1}</value></data>
+  <data name="Expense_CarOf" xml:space="preserve"><value>Auto von {0}</value></data>
+  <data name="Expense_GuidePlaceholder" xml:space="preserve"><value>Name Bergführer/in</value></data>
+  <data name="Expense_LabelPlaceholder" xml:space="preserve"><value>Beschreibung</value></data>
+  <data name="Expense_Leader" xml:space="preserve"><value>Tourenleiter/in</value></data>
+  <data name="Expense_Nights" xml:space="preserve"><value>Nächte</value></data>
+  <data name="Expense_NoPayerWarning" xml:space="preserve"><value>Geben Sie an, wer diese Kosten bezahlt hat.</value></data>
+  <data name="Expense_OvernightDetail" xml:space="preserve"><value>{0} Nacht/Nächte × {1}</value></data>
+  <data name="Expense_PaidBy" xml:space="preserve"><value>Bezahlt von</value></data>
+  <data name="Expense_PlacePlaceholder" xml:space="preserve"><value>Hütte / Unterkunft</value></data>
+  <data name="Expense_PricePerNight" xml:space="preserve"><value>Preis pro Nacht (CHF)</value></data>
+  <data name="Expense_RoutePlaceholder" xml:space="preserve"><value>Strecke, z. B. Bern – Zermatt</value></data>
+  <data name="Expense_SplitAmong" xml:space="preserve"><value>Aufgeteilt auf</value></data>
+  <data name="Expenses_Add" xml:space="preserve"><value>+ Kosten hinzufügen</value></data>
+  <data name="Expenses_Heading" xml:space="preserve"><value>Weitere Kosten</value></data>
+  <data name="Expenses_Help" xml:space="preserve"><value>Übernachtungen und ÖV der Leitung, Bergführer/in, weitere gemeinsame Kosten.</value></data>
+  <data name="Expenses_RemoveConfirm" xml:space="preserve"><value>«{0}» löschen?</value></data>
+  <data name="Kind_Car" xml:space="preserve"><value>Auto</value></data>
+  <data name="Kind_Guide" xml:space="preserve"><value>Bergführer/in</value></data>
+  <data name="Kind_LeaderOvernight" xml:space="preserve"><value>Übernachtung Tourenleitung</value></data>
+  <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>ÖV Tourenleitung (Halbtax)</value></data>
+  <data name="Kind_Other" xml:space="preserve"><value>Andere Kosten</value></data>
+  <data name="People_Add" xml:space="preserve"><value>Person hinzufügen</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Name eingeben</value></data>
+  <data name="People_AlreadyThere" xml:space="preserve"><value>{0} ist bereits in der Liste.</value></data>
+  <data name="People_ContactsDenied" xml:space="preserve"><value>Der Zugriff auf die Kontakte wurde verweigert. Sie können ihn in den Telefoneinstellungen erlauben.</value></data>
+  <data name="People_ContactsUnavailable" xml:space="preserve"><value>Das Adressbuch ist auf diesem Gerät nicht verfügbar.</value></data>
+  <data name="People_FromContacts" xml:space="preserve"><value>+ Aus Kontakten</value></data>
+  <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
+  <data name="People_Heading" xml:space="preserve"><value>Teilnehmende und Leitung</value></data>
+  <data name="People_Help" xml:space="preserve"><value>«Leitung» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit) und «Auto» für Personen, deren Auto benutzt wird.</value></data>
+  <data name="People_IsLeader" xml:space="preserve"><value>Leitung</value></data>
+  <data name="People_LeaderChip" xml:space="preserve"><value>LEITUNG</value></data>
+  <data name="People_NamePrompt" xml:space="preserve"><value>Vor- und Nachname</value></data>
+  <data name="People_RemoveConfirm" xml:space="preserve"><value>{0} aus der Tour entfernen?</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Name ändern</value></data>
+  <data name="Rounding_005" xml:space="preserve"><value>Auf 5 Rappen</value></data>
+  <data name="Rounding_010" xml:space="preserve"><value>Auf 10 Rappen</value></data>
+  <data name="Rounding_050" xml:space="preserve"><value>Auf 50 Rappen</value></data>
+  <data name="Rounding_1" xml:space="preserve"><value>Auf ganze Franken</value></data>
+  <data name="Rounding_None" xml:space="preserve"><value>Auf den Rappen (keine Rundung)</value></data>
+  <data name="Section_Delete" xml:space="preserve"><value>Sektion löschen</value></data>
+  <data name="Section_DeleteConfirm" xml:space="preserve"><value>Sektion «{0}» löschen? Bestehende Touren behalten ihre Parameter.</value></data>
+  <data name="Section_InvalidNumber" xml:space="preserve"><value>Ein Betrag ist ungültig.</value></data>
+  <data name="Section_IsDefault" xml:space="preserve"><value>Standardsektion für neue Touren</value></data>
+  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Leitung zahlt ihren Anteil der Autokosten</value></data>
+  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Leitung zahlt ihren Anteil Bergführer/in</value></data>
+  <data name="Section_MaxOvernight" xml:space="preserve"><value>Obergrenze Übernachtung Leitung (CHF/Nacht)</value></data>
+  <data name="Section_MaxOvernightHelp" xml:space="preserve"><value>Betrag gemäss Jahresprogramm. Leer lassen: keine Obergrenze.</value></data>
+  <data name="Section_Name" xml:space="preserve"><value>Name der Sektion</value></data>
+  <data name="Section_NamePlaceholder" xml:space="preserve"><value>z. B. Bern</value></data>
+  <data name="Section_NameRequired" xml:space="preserve"><value>Bitte den Namen der Sektion angeben.</value></data>
+  <data name="Section_RatePerKm" xml:space="preserve"><value>Kilometerentschädigung (CHF/km)</value></data>
+  <data name="Section_Rounding" xml:space="preserve"><value>Rundung der Rückzahlungen</value></data>
+  <data name="Section_Rules" xml:space="preserve"><value>Aufteilung</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Standardmässig (Art. 8.3 und 8.4) werden Reise- und Übernachtungskosten der Leitung auf die Teilnehmenden aufgeteilt.</value></data>
+  <data name="Section_Title" xml:space="preserve"><value>Sektion</value></data>
+  <data name="Sections_Add" xml:space="preserve"><value>Sektion hinzufügen</value></data>
+  <data name="Sections_DefaultChip" xml:space="preserve"><value>STANDARD</value></data>
+  <data name="Sections_Heading" xml:space="preserve"><value>Meine Sektionen</value></data>
+  <data name="Sections_Help" xml:space="preserve"><value>Jede Sektion hat eigene Entschädigungsregeln (Jahresprogramm). Sie werden bei der Wahl der Sektion in die Tour übernommen.</value></data>
+  <data name="Sections_Title" xml:space="preserve"><value>Sektionen</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
+  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Leitung, Bergführer/in und weitere Kosten.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, nicht vom Schweizer Alpen-Club herausgegeben. Prüfen Sie die Regeln Ihrer Sektion.</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
+  <data name="Settings_LanguageSystem" xml:space="preserve"><value>Sprache des Telefons</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Settlement_Balances" xml:space="preserve"><value>Pro Person</value></data>
+  <data name="Settlement_CaptureFailed" xml:space="preserve"><value>Das Abrechnungsbild konnte nicht erstellt werden.</value></data>
+  <data name="Settlement_Counts" xml:space="preserve"><value>{0} Teilnehmende · {1} Tourenleiter/innen</value></data>
+  <data name="Settlement_Edit" xml:space="preserve"><value>Tour bearbeiten</value></data>
+  <data name="Settlement_Email" xml:space="preserve"><value>E-Mail</value></data>
+  <data name="Settlement_EmailUnavailable" xml:space="preserve"><value>Auf diesem Gerät ist keine E-Mail-App eingerichtet.</value></data>
+  <data name="Settlement_Expenses" xml:space="preserve"><value>Kosten</value></data>
+  <data name="Settlement_FilePrefix" xml:space="preserve"><value>Abrechnung</value></data>
+  <data name="Settlement_Footer" xml:space="preserve"><value>Bitte begleicht euren Anteil bald (TWINT oder Überweisung). Danke!</value></data>
+  <data name="Settlement_Generated" xml:space="preserve"><value>Erstellt am {0} mit Frais CAS</value></data>
+  <data name="Settlement_Net" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Settlement_NoPayer" xml:space="preserve"><value>Zahler/in fehlt</value></data>
+  <data name="Settlement_Paid" xml:space="preserve"><value>Bezahlt</value></data>
+  <data name="Settlement_PaidBy" xml:space="preserve"><value>bezahlt von {0}</value></data>
+  <data name="Settlement_Person" xml:space="preserve"><value>Name</value></data>
+  <data name="Settlement_Section" xml:space="preserve"><value>Sektion {0}</value></data>
+  <data name="Settlement_SendHeading" xml:space="preserve"><value>Abrechnung senden</value></data>
+  <data name="Settlement_Share" xml:space="preserve"><value>Abrechnungsbild teilen</value></data>
+  <data name="Settlement_ShareColumn" xml:space="preserve"><value>Anteil</value></data>
+  <data name="Settlement_ShareHelp" xml:space="preserve"><value>Öffnet das Teilen-Menü: WhatsApp, Nachrichten, E-Mail… Die Schaltflächen unten senden die Abrechnung als Text (E-Mail: mit Bild im Anhang).</value></data>
+  <data name="Settlement_SplitEveryone" xml:space="preserve"><value>÷ {0} Personen</value></data>
+  <data name="Settlement_SplitParticipants" xml:space="preserve"><value>÷ {0} Teilnehmende</value></data>
+  <data name="Settlement_Title" xml:space="preserve"><value>Abrechnung</value></data>
+  <data name="Settlement_Total" xml:space="preserve"><value>Total</value></data>
+  <data name="Settlement_TransferLine" xml:space="preserve"><value>{0} → {1}: {2}</value></data>
+  <data name="Settlement_Transfers" xml:space="preserve"><value>Rückzahlungen</value></data>
+  <data name="Split_Everyone" xml:space="preserve"><value>Alle (inkl. Leitung)</value></data>
+  <data name="Split_EveryoneLong" xml:space="preserve"><value>Auf alle aufgeteilt, inkl. Leitung</value></data>
+  <data name="Split_Participants" xml:space="preserve"><value>Nur Teilnehmende</value></data>
+  <data name="Split_ParticipantsLong" xml:space="preserve"><value>Auf die Teilnehmenden aufgeteilt</value></data>
+  <data name="Tab_Courses" xml:space="preserve"><value>Touren</value></data>
+  <data name="Tab_Sections" xml:space="preserve"><value>Sektionen</value></data>
+  <data name="Tab_Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Twint_Heading" xml:space="preserve"><value>Mit TWINT bezahlen</value></data>
+  <data name="Twint_Help" xml:space="preserve"><value>TWINT erlaubt anderen Apps nicht, eine Zahlung zwischen Privatpersonen vorzubereiten. Der Betrag wird kopiert und TWINT geöffnet: «Senden» oder «Anfordern» wählen, dann die Person.</value></data>
+  <data name="Twint_Instructions" xml:space="preserve"><value>Betrag {0} kopiert.
+In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</value></data>
+  <data name="Twint_NotInstalled" xml:space="preserve"><value>Die TWINT-App konnte nicht geöffnet werden. Der Betrag ist in der Zwischenablage.</value></data>
+  <data name="Twint_Open" xml:space="preserve"><value>TWINT öffnen</value></data>
+  <data name="Twint_Phone" xml:space="preserve"><value>Tel. {0}: {1}</value></data>
+  <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Einige Kosten haben keine/n Zahler/in: Sie sind in den Rückzahlungen nicht enthalten.</value></data>
+  <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Es gibt nur Tourenleiter/innen: Die Kosten werden auf alle aufgeteilt.</value></data>
+  <data name="Warning_NoPeople" xml:space="preserve"><value>Es wurden keine Personen erfasst.</value></data>
+</root>

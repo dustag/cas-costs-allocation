@@ -24,7 +24,8 @@ public sealed class ContactPickerService
         Contact? contact;
         try
         {
-            contact = await Contacts.Default.PickContactAsync();
+            // Fully qualified: on iOS, "Contacts" also names Apple's Contacts framework namespace.
+            contact = await Microsoft.Maui.ApplicationModel.Communication.Contacts.Default.PickContactAsync();
         }
         catch (OperationCanceledException)
         {

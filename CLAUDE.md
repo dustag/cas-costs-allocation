@@ -15,3 +15,9 @@
 
 - Commit messages are in English and start with a conventional type:
   `feat:`, `fix:`, `chore:`, `refactor:`, `test:`, `docs:`, `style:`, `perf:`, `build:`, `ci:`.
+
+## Branches
+
+- Work is done on `ag/dev`; `master` only receives merges from it.
+- Fast-forward merges into `master` are forbidden: always merge with `git merge --no-ff`, so that every
+  merge into `master` is a merge commit.

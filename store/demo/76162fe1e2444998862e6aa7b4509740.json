@@ -1,0 +1,83 @@
+{
+  "Id": "76162fe1-e244-4998-862e-6aa7b4509740",
+  "Title": "Le Chasseron en raquettes",
+  "Date": "2026-12-12T00:00:00",
+  "Notes": null,
+  "SectionId": "3e99c85f-6180-4771-9e05-0a3481568b40",
+  "SectionName": "Yverdon",
+  "Parameters": {
+    "RatePerKm": 0.5,
+    "MaxOvernightPerNight": 0,
+    "LeadersShareCarCosts": false,
+    "LeadersShareGuideCosts": false,
+    "AutonomousShareLeadersCarCosts": true,
+    "RoundingStep": 0.05,
+    "SectionReimbursesLeaders": false,
+    "ContributionPerDay": 5,
+    "CascoPerPerson": 0,
+    "OvernightFlatRate": 70,
+    "MaxOvernightPerPerson": 350
+  },
+  "Days": 1,
+  "ParticipantContribution": true,
+  "People": [
+    {
+      "Id": "c1ba4fc6-9e8c-4b9e-aeb0-b8757cd89c96",
+      "Name": "Marc",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": true,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "f8585b18-13ee-47b2-b4ba-4e2f2b78c222",
+      "Name": "Anne",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "69451f2c-36d4-4a1a-8d1d-6fddaa26b12d",
+      "Name": "Paul",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "294e82da-fe79-4626-9f38-6dbe7b6514d1",
+      "Name": "Inès",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "8c87ca97-78b1-4773-89a4-e3f809814918",
+      "Name": "Hugo",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    }
+  ],
+  "Expenses": [
+    {
+      "kind": "car",
+      "Kilometers": 64,
+      "Extras": 0,
+      "Id": "6022579e-f823-4ac5-ae2d-d276e8d372e9",
+      "PayerId": "c1ba4fc6-9e8c-4b9e-aeb0-b8757cd89c96"
+    },
+    {
+      "kind": "car",
+      "Kilometers": 64,
+      "Extras": 0,
+      "Id": "042db553-e463-433c-a412-256fa93d29ca",
+      "PayerId": "69451f2c-36d4-4a1a-8d1d-6fddaa26b12d"
+    }
+  ],
+  "CreatedAt": "2026-12-12T17:00:00",
+  "UpdatedAt": "2026-12-12T17:00:00"
+}

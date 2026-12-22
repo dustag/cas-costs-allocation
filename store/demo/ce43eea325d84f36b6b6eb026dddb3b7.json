@@ -1,0 +1,130 @@
+{
+  "Id": "ce43eea3-25d8-4f36-b6b6-eb026dddb3b7",
+  "Title": "Pigne d'Arolla",
+  "Date": "2026-07-10T00:00:00",
+  "Notes": null,
+  "SectionId": "3e99c85f-6180-4771-9e05-0a3481568b40",
+  "SectionName": "Yverdon",
+  "Parameters": {
+    "RatePerKm": 0.5,
+    "MaxOvernightPerNight": 0,
+    "LeadersShareCarCosts": false,
+    "LeadersShareGuideCosts": false,
+    "AutonomousShareLeadersCarCosts": true,
+    "RoundingStep": 0.05,
+    "SectionReimbursesLeaders": false,
+    "ContributionPerDay": 5,
+    "CascoPerPerson": 0,
+    "OvernightFlatRate": 70,
+    "MaxOvernightPerPerson": 350
+  },
+  "Days": 2,
+  "ParticipantContribution": true,
+  "People": [
+    {
+      "Id": "ef656d6d-dc31-41da-a9f2-b018cb906a0e",
+      "Name": "Nadia",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": true,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "6aa9c2f6-386a-4b2c-94e7-b5ca6b19855c",
+      "Name": "Marc",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": true,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "71f61585-327a-4f33-b561-3c7a99105a92",
+      "Name": "Julie",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "196439f6-c992-45b1-b921-9ff8d0a7d61d",
+      "Name": "Thomas",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "ca205c1d-9b8b-4e55-b327-2f533052c931",
+      "Name": "Sophie",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "d3fed007-78c7-43ed-87bc-c2cd18432757",
+      "Name": "Luca",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "0dd39c74-5e02-45ca-804f-e54a01d33045",
+      "Name": "Claire",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "ab041da4-9105-4c5c-8df6-638c6f23bceb",
+      "Name": "Pierre",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": true
+    }
+  ],
+  "Expenses": [
+    {
+      "kind": "car",
+      "Kilometers": 312,
+      "Extras": 24,
+      "Id": "055f5851-01a0-45df-b078-e46f883d0262",
+      "PayerId": "6aa9c2f6-386a-4b2c-94e7-b5ca6b19855c"
+    },
+    {
+      "kind": "car",
+      "Kilometers": 312,
+      "Extras": 24,
+      "Id": "1792d89d-90d2-47c9-91af-3d3158571641",
+      "PayerId": "71f61585-327a-4f33-b561-3c7a99105a92"
+    },
+    {
+      "kind": "leaderOvernight",
+      "Nights": 1,
+      "PricePerNight": 78,
+      "Place": "Cabane des Vignettes",
+      "Id": "81ee4225-7911-45b9-a89a-ffef7356cb3b",
+      "PayerId": "ef656d6d-dc31-41da-a9f2-b018cb906a0e"
+    },
+    {
+      "kind": "leaderOvernight",
+      "Nights": 1,
+      "PricePerNight": 78,
+      "Place": "Cabane des Vignettes",
+      "Id": "41a6fca9-227e-42b2-9b25-f1174069834a",
+      "PayerId": "6aa9c2f6-386a-4b2c-94e7-b5ca6b19855c"
+    },
+    {
+      "kind": "guide",
+      "Amount": 480,
+      "GuideName": "",
+      "Id": "9bfc49d8-a10a-42f7-9f38-981c233b512c",
+      "PayerId": "ef656d6d-dc31-41da-a9f2-b018cb906a0e"
+    }
+  ],
+  "CreatedAt": "2026-07-12T18:00:00",
+  "UpdatedAt": "2026-07-12T18:00:00"
+}

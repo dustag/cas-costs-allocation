@@ -2,7 +2,7 @@
 # - test:    unit tests of the cost calculator (FraisCAS.Core).
 # - windows: unpackaged, self-contained Windows build (artifact: a folder with FraisCAS.App.exe).
 # - android: release APK signed with the debug key (artifact: an APK to sideload).
-# - ios:     simulator build, no Apple account or signing needed. It only checks that the iOS app compiles.
+# - ios:     compiles the iOS code on Windows (no Mac, no Apple account); not a full iOS build yet.
 name: Build
 
 on:
@@ -92,30 +92,23 @@ jobs:
           name: FraisCAS-android
           path: publish/android/*-Signed.apk
 
+  # Compiles the iOS code (C# only) without a Mac. A full iOS build needs the iOS SDK of Xcode 27.3,
+  # which the hosted macOS runners do not have yet. Once they do, run on macOS and replace the two
+  # steps below with: dotnet build ... -f net11.0-ios -p:AppTargetFramework=net11.0-ios
   ios:
     needs: test
-    runs-on: macos-26
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
-      # The iOS SDK of .NET 11 needs a recent Xcode: select the newest one installed on the runner.
-      - name: Select Xcode
-        run: |
-          ls -d /Applications/Xcode*.app
-          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
-          echo "Using $XCODE"
-          sudo xcode-select -s "$XCODE/Contents/Developer"
-          xcodebuild -version
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Install the MAUI workload
         run: dotnet workload install maui-ios
-      # A Debug build targets the simulator, which needs no signing.
-      # The iOS SDK of .NET 11 expects Xcode 27, which the hosted runners do not have yet: the version
-      # check is skipped so the build runs with the newest Xcode 26, and only the framework SDKs are linked
-      # so that the APIs missing from the older SDK are trimmed away (error MT180 otherwise).
-      # Remove both properties once Xcode 27.3 is on the runners.
-      - name: Build for the simulator
+      # Restore separately: "build -restore -t:Compile" restores FraisCAS.Core for the wrong framework.
+      - name: Restore
+        run: dotnet restore ${{ env.PROJECT }} -p:AppTargetFramework=net11.0-ios
+      - name: Compile
         run: >
-          dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-ios -p:AppTargetFramework=net11.0-ios
-          -p:ValidateXcodeVersion=false -p:MtouchLink=SdkOnly
+          dotnet build ${{ env.PROJECT }} --no-restore -c Debug -f net11.0-ios
+          -p:AppTargetFramework=net11.0-ios -t:Compile

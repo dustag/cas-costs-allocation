@@ -3,6 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+    <!-- CI builds a single platform per job (-p:AppTargetFramework=...): restoring the others would need their
+         workloads. A dedicated property is used because a global TargetFrameworks would also reach FraisCAS.Core. -->
+    <TargetFrameworks Condition="'$(AppTargetFramework)' != ''">$(AppTargetFramework)</TargetFrameworks>
 
     <OutputType>Exe</OutputType>
     <RootNamespace>FraisCAS</RootNamespace>

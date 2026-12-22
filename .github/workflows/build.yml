@@ -48,7 +48,7 @@ jobs:
       - name: Publish
         run: >
           dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-windows10.0.19041.0
-          -p:TargetFrameworks=net11.0-windows10.0.19041.0
+          -p:AppTargetFramework=net11.0-windows10.0.19041.0
           -p:WindowsPackageType=None -p:RuntimeIdentifierOverride=win-x64
           -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
           -o publish/windows
@@ -73,18 +73,18 @@ jobs:
         run: dotnet workload install maui-android
       # The runner image ships an Android SDK; this adds the platform and build tools this
       # .NET version needs, if they are missing.
-      # TargetFrameworks is narrowed in every job: restoring the other platforms would need their
-      # workloads (the iOS packs cannot even be installed on Linux).
+      # Each job restores only its own platform (AppTargetFramework, see the csproj): the other
+      # platforms would need their workloads (the iOS packs cannot even be installed on Linux).
       - name: Install Android dependencies
         run: >
-          dotnet build ${{ env.PROJECT }} -f net11.0-android -p:TargetFrameworks=net11.0-android
+          dotnet build ${{ env.PROJECT }} -f net11.0-android -p:AppTargetFramework=net11.0-android
           -t:InstallAndroidDependencies
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
       # Without a configured keystore, the release APK is signed with the debug key: fine for
       # sideloading, not for the Play Store.
       - name: Publish
         run: >
-          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android -p:TargetFrameworks=net11.0-android
+          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android -p:AppTargetFramework=net11.0-android
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AndroidPackageFormats=apk
           -o publish/android
       - uses: actions/upload-artifact@v5
@@ -111,5 +111,9 @@ jobs:
       - name: Install the MAUI workload
         run: dotnet workload install maui-ios
       # A Debug build targets the simulator, which needs no signing.
+      # The iOS SDK of .NET 11 expects Xcode 27, which the hosted runners do not have yet: the version
+      # check is skipped so the build runs with the newest Xcode 26. Remove it once Xcode 27 is there.
       - name: Build for the simulator
-        run: dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-ios -p:TargetFrameworks=net11.0-ios
+        run: >
+          dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-ios -p:AppTargetFramework=net11.0-ios
+          -p:ValidateXcodeVersion=false

@@ -112,8 +112,10 @@ jobs:
         run: dotnet workload install maui-ios
       # A Debug build targets the simulator, which needs no signing.
       # The iOS SDK of .NET 11 expects Xcode 27, which the hosted runners do not have yet: the version
-      # check is skipped so the build runs with the newest Xcode 26. Remove it once Xcode 27 is there.
+      # check is skipped so the build runs with the newest Xcode 26, and only the framework SDKs are linked
+      # so that the APIs missing from the older SDK are trimmed away (error MT180 otherwise).
+      # Remove both properties once Xcode 27.3 is on the runners.
       - name: Build for the simulator
         run: >
           dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-ios -p:AppTargetFramework=net11.0-ios
-          -p:ValidateXcodeVersion=false
+          -p:ValidateXcodeVersion=false -p:MtouchLink=SdkOnly

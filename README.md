@@ -79,9 +79,9 @@ Sur Android (pas de variable d'environnement possible), créer le fichier décle
 les résultats sont dans `files/selftest` :
 
 ```bash
-adb shell run-as ch.fraiscas.app touch files/selftest.request
-adb shell monkey -p ch.fraiscas.app -c android.intent.category.LAUNCHER 1
-adb shell run-as ch.fraiscas.app cat files/selftest/selftest.log
+adb shell run-as ch.dustag.cascostsallocation touch files/selftest.request
+adb shell monkey -p ch.dustag.cascostsallocation -c android.intent.category.LAUNCHER 1
+adb shell run-as ch.dustag.cascostsallocation cat files/selftest/selftest.log
 ```
 
 Les plantages sont journalisés dans `crash.log`, dans le dossier de données de l'app.

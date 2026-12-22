@@ -21,7 +21,8 @@
     <ApplicationTitle>Frais CAS</ApplicationTitle>
     <Authors>Antoine Gardiol</Authors>
     <Copyright>© 2026 Antoine Gardiol</Copyright>
-    <ApplicationId>ch.fraiscas.app</ApplicationId>
+    <!-- No separator inside the last segment: Android rejects '-' and iOS rejects '_' in application ids. -->
+    <ApplicationId>ch.dustag.cascostsallocation</ApplicationId>
     <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 

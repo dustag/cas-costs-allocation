@@ -106,7 +106,10 @@
                         <!-- Stacked rather than side by side: the labels are too long for half the width on phones (de/it/fr). -->
                         <VerticalStackLayout Spacing="8" Margin="0,8,0,0">
                             <Button Text="{loc:Translate People_AddManual}" Style="{StaticResource SecondaryButton}" Command="{Binding AddPersonCommand}" />
-                            <Button Text="{loc:Translate People_FromContacts}" Style="{StaticResource SecondaryButton}" Command="{Binding AddFromContactsCommand}" />
+                            <!-- Hidden on Windows: the MAUI contact picker needs package identity (MSIX), and the
+                                 Windows contact store it reads is empty on most Windows 11 machines anyway. -->
+                            <Button Text="{loc:Translate People_FromContacts}" Style="{StaticResource SecondaryButton}" Command="{Binding AddFromContactsCommand}"
+                                    IsVisible="{OnPlatform Default=True, WinUI=False}" />
                         </VerticalStackLayout>
                     </VerticalStackLayout>
                 </Border>

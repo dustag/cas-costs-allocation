@@ -113,4 +113,5 @@ Crashes are logged to `crash.log`, in the app's data folder.
 - On Windows, the settlement image may only contain the visible part of the screen if the page scrolls
   (to be checked).
 - The overnight cap is not prefilled: enter the amount from your section's annual programme.
-- On Windows (unpackaged build), the address book is not available: « Depuis les contacts » shows a message.
+- On Windows, the « Depuis les contacts » button is hidden: the MAUI contact picker needs an MSIX package, and the
+  Windows contact store is empty on most Windows 11 machines.

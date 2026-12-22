@@ -1,0 +1,121 @@
+{
+  "Id": "56310b2b-c070-4421-8c57-db262d4e5e4d",
+  "Title": "Traversée du Weissmies",
+  "Date": "2026-08-21T00:00:00",
+  "Notes": null,
+  "SectionId": "7a9407c8-07b6-43f8-9d01-39fb59dca800",
+  "SectionName": "Neuchâtel",
+  "Parameters": {
+    "RatePerKm": 0.5,
+    "MaxOvernightPerNight": 0,
+    "LeadersShareCarCosts": false,
+    "LeadersShareGuideCosts": false,
+    "AutonomousShareLeadersCarCosts": true,
+    "RoundingStep": 0.05,
+    "SectionReimbursesLeaders": true,
+    "ContributionPerDay": 5,
+    "CascoPerPerson": 1,
+    "OvernightFlatRate": 70,
+    "MaxOvernightPerPerson": 350
+  },
+  "Days": 2,
+  "ParticipantContribution": true,
+  "People": [
+    {
+      "Id": "c7f16b37-8a03-4b0a-b76c-f7eb135e5d84",
+      "Name": "Lea",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": true,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "11be26b5-868e-44cc-8d15-258e3937b008",
+      "Name": "Yann",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": true,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "bce389ad-b04d-4211-834f-a5d25728f0ec",
+      "Name": "Emma",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "31a96eae-96a4-43c7-95a3-7998791f75be",
+      "Name": "David",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "1b28aaf1-7da6-44dd-8ee2-0d900616ad4a",
+      "Name": "Laura",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    },
+    {
+      "Id": "23b4bb68-49e7-47a1-b28a-e5dd5e7d1a06",
+      "Name": "Noah",
+      "Phone": null,
+      "Email": null,
+      "IsLeader": false,
+      "TravelsIndependently": false
+    }
+  ],
+  "Expenses": [
+    {
+      "kind": "car",
+      "Kilometers": 420,
+      "Extras": 0,
+      "Id": "78cf6ebe-2cda-465b-bdd0-e3788bb447c4",
+      "PayerId": "c7f16b37-8a03-4b0a-b76c-f7eb135e5d84"
+    },
+    {
+      "kind": "leaderPublicTransport",
+      "Amount": 68.4,
+      "Route": "Neuchâtel – Saas-Grund",
+      "Id": "4d2a7177-9fea-4d9b-9a81-b7fb7875e342",
+      "PayerId": "11be26b5-868e-44cc-8d15-258e3937b008"
+    },
+    {
+      "kind": "leaderLift",
+      "Amount": 21,
+      "Place": "Saas-Grund – Kreuzboden",
+      "Id": "8007feda-a03c-4b45-afa3-2e055a74684e",
+      "PayerId": "c7f16b37-8a03-4b0a-b76c-f7eb135e5d84"
+    },
+    {
+      "kind": "leaderLift",
+      "Amount": 21,
+      "Place": "Saas-Grund – Kreuzboden",
+      "Id": "d4202a35-faf6-42f9-b4fe-798de302c53e",
+      "PayerId": "11be26b5-868e-44cc-8d15-258e3937b008"
+    },
+    {
+      "kind": "leaderOvernight",
+      "Nights": 1,
+      "PricePerNight": 0,
+      "Place": "Weissmieshütte",
+      "Id": "e2cadb29-051e-4041-8690-1180e00037bf",
+      "PayerId": "c7f16b37-8a03-4b0a-b76c-f7eb135e5d84"
+    },
+    {
+      "kind": "leaderOvernight",
+      "Nights": 1,
+      "PricePerNight": 0,
+      "Place": "Weissmieshütte",
+      "Id": "68ee0d8f-312a-43ff-9cd7-1717e7003066",
+      "PayerId": "11be26b5-868e-44cc-8d15-258e3937b008"
+    }
+  ],
+  "CreatedAt": "2026-08-23T19:00:00",
+  "UpdatedAt": "2026-08-23T19:00:00"
+}

@@ -138,6 +138,23 @@ Then add four repository secrets (Settings › Secrets and variables › Actions
 Each upload to Google Play needs a higher build number: increase `ApplicationVersion` in
 `src/FraisCAS.App/FraisCAS.App.csproj`.
 
+## Privacy
+
+The app collects no data: see [PRIVACY.md](PRIVACY.md) (French, German, Italian, English), which is also the privacy
+policy URL of the Play Store listing.
+
+## Google Play listing
+
+`store/` holds what the Play Console needs:
+
+- `play-store-listing.csv`: title, short and full description in French, German and Italian;
+- `icon-512.png` (app icon) and `feature-graphic-<language>.png` (1024 x 500);
+- `screenshots/<language>/`: phone screenshots, 1080 x 2160.
+
+The screenshots are taken by `store/screenshots.sh` with the fictional demo courses of `store/demo`, on an
+emulator running a Debug build of the app (the script replaces the app data). Run it locally, or on GitHub:
+Actions › Screenshots › Run workflow; the screenshots are in the `FraisCAS-screenshots` artifact.
+
 ## UI self-test (Debug)
 
 If the `FRAISCAS_SELFTEST` environment variable contains a folder, the app (Debug build) creates a sample tour,

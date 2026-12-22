@@ -1,0 +1,67 @@
+# Takes the Google Play screenshots (fr, de, it) on an Android emulator, with the demo courses of
+# store/demo. Run it by hand (Actions > Screenshots > Run workflow) before updating the store listing:
+# it takes a while, so it does not run on every push.
+# Artifact: FraisCAS-screenshots, one folder per language (1080 x 2160 PNG).
+name: Screenshots
+
+on:
+  workflow_dispatch:
+
+env:
+  DOTNET_VERSION: '11.0.x'
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PROJECT: src/FraisCAS.App/FraisCAS.App.csproj
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install the MAUI workload
+        run: dotnet workload install maui-android
+      - name: Install Android dependencies
+        run: >
+          dotnet build ${{ env.PROJECT }} -f net11.0-android -p:AppTargetFramework=net11.0-android
+          -t:InstallAndroidDependencies
+          -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
+      # A Debug build, because the script copies the demo data with "run-as", which only works with
+      # debuggable apps. The assemblies are embedded so that the APK runs on its own (no fast deployment).
+      - name: Build the debug APK
+        run: |
+          dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-android -p:AppTargetFramework=net11.0-android \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:EmbedAssembliesIntoApk=true -p:AndroidPackageFormats=apk
+          # Directory.Build.props moves bin/ out of the repository (~/.local/share/FraisCAS/build on Linux).
+          apk=$(find "$HOME/.local/share/FraisCAS/build" src -name 'ch.dustag.cascostsallocation-Signed.apk' -path '*Debug*' | head -1)
+          echo "APK: $apk"
+          cp "$apk" "$RUNNER_TEMP/app.apk"
+      # Hardware acceleration for the emulator on the Linux runners.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Take the screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          # The emulator is slower than a local one: wait longer after each tap.
+          script: |
+            adb install -r "$RUNNER_TEMP/app.apk"
+            WAIT=4 bash store/screenshots.sh fr de it
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FraisCAS-screenshots
+          path: store/screenshots/

@@ -149,7 +149,7 @@ policy URL of the Play Store listing.
 
 - `play-store-listing.csv`: title, short and full description in French, German and Italian;
 - `icon-512.png` (app icon) and `feature-graphic-<language>.png` (1024 x 500);
-- `screenshots/<language>/`: phone screenshots, 1080 x 2160.
+- `screenshots/<language>/`: phone screenshots, 1080 x 2160, generated and not versioned (see below).
 
 The screenshots are taken by `store/screenshots.sh` with the fictional demo courses of `store/demo`, on an
 emulator running a Debug build of the app (the script replaces the app data). Run it locally, or on GitHub:

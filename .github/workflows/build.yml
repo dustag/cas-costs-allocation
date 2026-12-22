@@ -48,6 +48,7 @@ jobs:
       - name: Publish
         run: >
           dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-windows10.0.19041.0
+          -p:TargetFrameworks=net11.0-windows10.0.19041.0
           -p:WindowsPackageType=None -p:RuntimeIdentifierOverride=win-x64
           -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
           -o publish/windows
@@ -72,15 +73,18 @@ jobs:
         run: dotnet workload install maui-android
       # The runner image ships an Android SDK; this adds the platform and build tools this
       # .NET version needs, if they are missing.
+      # TargetFrameworks is narrowed in every job: restoring the other platforms would need their
+      # workloads (the iOS packs cannot even be installed on Linux).
       - name: Install Android dependencies
         run: >
-          dotnet build ${{ env.PROJECT }} -f net11.0-android -t:InstallAndroidDependencies
+          dotnet build ${{ env.PROJECT }} -f net11.0-android -p:TargetFrameworks=net11.0-android
+          -t:InstallAndroidDependencies
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
       # Without a configured keystore, the release APK is signed with the debug key: fine for
       # sideloading, not for the Play Store.
       - name: Publish
         run: >
-          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android
+          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android -p:TargetFrameworks=net11.0-android
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AndroidPackageFormats=apk
           -o publish/android
       - uses: actions/upload-artifact@v5
@@ -93,10 +97,11 @@ jobs:
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v5
-      # The iOS SDK of .NET 11 needs Xcode 27: select the newest one installed on the runner.
+      # The iOS SDK of .NET 11 needs a recent Xcode: select the newest one installed on the runner.
       - name: Select Xcode
         run: |
-          XCODE=$(ls -d /Applications/Xcode_27*.app | sort -V | tail -1)
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           echo "Using $XCODE"
           sudo xcode-select -s "$XCODE/Contents/Developer"
           xcodebuild -version
@@ -107,4 +112,4 @@ jobs:
         run: dotnet workload install maui-ios
       # A Debug build targets the simulator, which needs no signing.
       - name: Build for the simulator
-        run: dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-ios
+        run: dotnet build ${{ env.PROJECT }} -c Debug -f net11.0-ios -p:TargetFrameworks=net11.0-ios

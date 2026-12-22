@@ -85,7 +85,7 @@ iOS needs a Mac with Xcode, locally; without a Mac, GitHub Actions builds it (se
   (unzip and run `FraisCAS.App.exe`);
 - **android**: release APK signed with the debug key, published as the `FraisCAS-android` artifact
   (to sideload, not for the Play Store);
-- **ios**: simulator build on a macOS runner with Xcode 27. It only checks that the app compiles: installing on
+- **ios**: simulator build on a macOS runner with the newest Xcode installed. It only checks that the app compiles: installing on
   an iPhone (TestFlight) needs an Apple Developer account, a certificate and a provisioning profile.
 
 ## UI self-test (Debug)

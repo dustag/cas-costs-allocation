@@ -20,7 +20,8 @@
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>ex. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Remarques</value></data>
   <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Itinéraire, remarques…</value></data>
-  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · nuitée chef : {1} CHF/nuit max.</value></data>
+  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · nuitée CdC : {1} CHF/nuit max.</value></data>
+  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · nuitée CdC : sans plafond</value></data>
   <data name="Course_PerParticipant" xml:space="preserve"><value>soit {0} par participant</value></data>
   <data name="Course_ReloadParameters" xml:space="preserve"><value>Actualiser</value></data>
   <data name="Course_Section" xml:space="preserve"><value>Section</value></data>
@@ -54,27 +55,28 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Expense_SplitAmong" xml:space="preserve"><value>Réparti entre</value></data>
   <data name="Expenses_Add" xml:space="preserve"><value>+ Ajouter un frais</value></data>
   <data name="Expenses_Heading" xml:space="preserve"><value>Autres frais</value></data>
-  <data name="Expenses_Help" xml:space="preserve"><value>Nuitées et transports publics des chefs, guide, autres frais communs.</value></data>
+  <data name="Expenses_Help" xml:space="preserve"><value>Nuitées et transports publics des CdC, guide, autres frais communs.</value></data>
   <data name="Expenses_RemoveConfirm" xml:space="preserve"><value>Supprimer « {0} » ?</value></data>
   <data name="Kind_Car" xml:space="preserve"><value>Voiture</value></data>
   <data name="Kind_Guide" xml:space="preserve"><value>Guide de montagne</value></data>
-  <data name="Kind_LeaderOvernight" xml:space="preserve"><value>Nuitée chef de course</value></data>
-  <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>Transport public chef (demi-tarif)</value></data>
+  <data name="Kind_LeaderOvernight" xml:space="preserve"><value>Nuitée CdC</value></data>
+  <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>Transport public CdC (demi-tarif)</value></data>
   <data name="Kind_Other" xml:space="preserve"><value>Autre frais</value></data>
   <data name="People_Add" xml:space="preserve"><value>Ajouter une personne</value></data>
-  <data name="People_AddManual" xml:space="preserve"><value>+ Saisir un nom</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Saisir une personne</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} est déjà dans la liste.</value></data>
+  <data name="People_ContactCompleted" xml:space="preserve"><value>Coordonnées de {0} complétées.</value></data>
   <data name="People_ContactsDenied" xml:space="preserve"><value>L'accès aux contacts a été refusé. Vous pouvez l'autoriser dans les réglages du téléphone.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>Le carnet d'adresses n'est pas disponible sur cet appareil.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Depuis les contacts</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Voiture</value></data>
-  <data name="People_Heading" xml:space="preserve"><value>Participants et chefs</value></data>
-  <data name="People_Help" xml:space="preserve"><value>Cochez « Chef » pour les chefs de course (exonérés selon le règlement) et « Voiture » pour les personnes dont la voiture est utilisée.</value></data>
-  <data name="People_IsLeader" xml:space="preserve"><value>Chef</value></data>
-  <data name="People_LeaderChip" xml:space="preserve"><value>CHEF</value></data>
+  <data name="People_Heading" xml:space="preserve"><value>Participants et CdC</value></data>
+  <data name="People_Help" xml:space="preserve"><value>Cochez « CdC » pour les chefs de course (exonérés selon le règlement), « Voiture » pour les personnes dont la voiture est utilisée et « Autonome » pour les participants qui se rendent au départ par leurs propres moyens : selon la section, ils ne paient que leur part des frais de voiture des CdC, ou rien.</value></data>
+  <data name="People_IsLeader" xml:space="preserve"><value>CdC</value></data>
+  <data name="People_LeaderChip" xml:space="preserve"><value>CdC</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Nom et prénom</value></data>
   <data name="People_RemoveConfirm" xml:space="preserve"><value>Retirer {0} de la course ?</value></data>
-  <data name="People_Rename" xml:space="preserve"><value>Modifier le nom</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Modifier la personne</value></data>
   <data name="Rounding_005" xml:space="preserve"><value>Aux 5 centimes</value></data>
   <data name="Rounding_010" xml:space="preserve"><value>Aux 10 centimes</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Aux 50 centimes</value></data>
@@ -84,9 +86,9 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Section_DeleteConfirm" xml:space="preserve"><value>Supprimer la section « {0} » ? Les courses existantes gardent leurs paramètres.</value></data>
   <data name="Section_InvalidNumber" xml:space="preserve"><value>Un montant n'est pas valide.</value></data>
   <data name="Section_IsDefault" xml:space="preserve"><value>Section par défaut pour les nouvelles courses</value></data>
-  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Les chefs paient leur part des voitures</value></data>
-  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Les chefs paient leur part du guide</value></data>
-  <data name="Section_MaxOvernight" xml:space="preserve"><value>Plafond nuitée des chefs (CHF/nuit)</value></data>
+  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Les CdC paient leur part des voitures</value></data>
+  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Les CdC paient leur part du guide</value></data>
+  <data name="Section_MaxOvernight" xml:space="preserve"><value>Plafond nuitée des CdC (CHF/nuit)</value></data>
   <data name="Section_MaxOvernightHelp" xml:space="preserve"><value>Montant indiqué dans le programme annuel. Laisser vide : pas de plafond.</value></data>
   <data name="Section_Name" xml:space="preserve"><value>Nom de la section</value></data>
   <data name="Section_NamePlaceholder" xml:space="preserve"><value>ex. Yverdon</value></data>
@@ -94,7 +96,7 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Section_RatePerKm" xml:space="preserve"><value>Indemnité kilométrique (CHF/km)</value></data>
   <data name="Section_Rounding" xml:space="preserve"><value>Arrondi des remboursements</value></data>
   <data name="Section_Rules" xml:space="preserve"><value>Répartition</value></data>
-  <data name="Section_RulesHelp" xml:space="preserve"><value>Par défaut (art. 8.3 et 8.4), les frais de déplacement et de nuitée des chefs sont répartis entre les participants.</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Par défaut, les frais de déplacement et de nuitée des CdC sont répartis entre les participants.</value></data>
   <data name="Section_Title" xml:space="preserve"><value>Section</value></data>
   <data name="Sections_Add" xml:space="preserve"><value>Ajouter une section</value></data>
   <data name="Sections_DefaultChip" xml:space="preserve"><value>PAR DÉFAUT</value></data>
@@ -102,14 +104,20 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Sections_Help" xml:space="preserve"><value>Chaque section a ses propres règles de défraiement (programme annuel des courses). Elles sont copiées dans la course au moment du choix de la section.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sections</value></data>
   <data name="Settings_About" xml:space="preserve"><value>À propos</value></data>
-  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcule la répartition des frais de course : voitures, nuitées et transports des chefs, guide et autres frais.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, non publiée par le Club Alpin Suisse. Vérifiez les règles de votre section.</value></data>
+  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcule la répartition des frais de course : voitures, nuitées et transports des CdC, guide et autres frais.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, ni publiée ni soutenue par le Club Alpin Suisse CAS ou ses sections. Les montants sont calculés à titre indicatif d’après les paramètres saisis : vérifiez-les, ainsi que le règlement de votre section, avant de les communiquer. L’application est fournie « en l’état », sans aucune garantie ; l’auteur décline toute responsabilité pour les erreurs de calcul, les paiements effectués ou les pertes de données. TWINT est une marque de TWINT SA, qui n’est pas associée à cette application. Vos données restent sur votre appareil.</value></data>
+  <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tous droits réservés.</value></data>
+  <data name="Settings_Feedback" xml:space="preserve"><value>Commentaires</value></data>
+  <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problème, une erreur de calcul ou le règlement de votre section à intégrer ? Ouvrez un ticket sur GitHub (compte gratuit requis).</value></data>
+  <data name="Settings_ReportBug" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="Settings_RequestFeature" xml:space="preserve"><value>Demander une adaptation</value></data>
+  <data name="Settings_SourceCode" xml:space="preserve"><value>Code source sur GitHub</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du téléphone</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Réglages</value></data>
   <data name="Settlement_Balances" xml:space="preserve"><value>Par personne</value></data>
   <data name="Settlement_CaptureFailed" xml:space="preserve"><value>L'image du décompte n'a pas pu être créée.</value></data>
-  <data name="Settlement_Counts" xml:space="preserve"><value>{0} participant(s) · {1} chef(s) de course</value></data>
+  <data name="Settlement_Counts" xml:space="preserve"><value>{0} participant(s) · {1} CdC</value></data>
   <data name="Settlement_Edit" xml:space="preserve"><value>Modifier la course</value></data>
   <data name="Settlement_Email" xml:space="preserve"><value>E-mail</value></data>
   <data name="Settlement_EmailUnavailable" xml:space="preserve"><value>Aucune application d'e-mail n'est configurée sur cet appareil.</value></data>
@@ -133,8 +141,8 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Settlement_Total" xml:space="preserve"><value>Total</value></data>
   <data name="Settlement_TransferLine" xml:space="preserve"><value>{0} → {1} : {2}</value></data>
   <data name="Settlement_Transfers" xml:space="preserve"><value>Remboursements</value></data>
-  <data name="Split_Everyone" xml:space="preserve"><value>Tous (chefs compris)</value></data>
-  <data name="Split_EveryoneLong" xml:space="preserve"><value>Réparti entre tous, chefs compris</value></data>
+  <data name="Split_Everyone" xml:space="preserve"><value>Tous (CdC compris)</value></data>
+  <data name="Split_EveryoneLong" xml:space="preserve"><value>Réparti entre tous, CdC compris</value></data>
   <data name="Split_Participants" xml:space="preserve"><value>Participants seulement</value></data>
   <data name="Split_ParticipantsLong" xml:space="preserve"><value>Réparti entre les participants</value></data>
   <data name="Tab_Courses" xml:space="preserve"><value>Courses</value></data>
@@ -148,6 +156,50 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Twint_Open" xml:space="preserve"><value>Ouvrir TWINT</value></data>
   <data name="Twint_Phone" xml:space="preserve"><value>Tél. {0} : {1}</value></data>
   <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Certains frais n'ont pas de payeur : ils ne sont pas inclus dans les remboursements.</value></data>
-  <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Il n'y a que des chefs de course : les frais sont répartis entre tous.</value></data>
+  <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Il n'y a que des CdC : les frais sont répartis entre tous.</value></data>
   <data name="Warning_NoPeople" xml:space="preserve"><value>Aucune personne n'a été saisie.</value></data>
+  <data name="Person_Phone" xml:space="preserve"><value>Téléphone</value></data>
+  <data name="Person_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Person_EmailPlaceholder" xml:space="preserve"><value>prenom.nom@exemple.ch</value></data>
+  <data name="Person_OptionalHelp" xml:space="preserve"><value>Le téléphone et l’e-mail sont facultatifs.</value></data>
+  <data name="People_OwnMeans" xml:space="preserve"><value>Autonome</value></data>
+  <data name="Course_PerOwnMeans" xml:space="preserve"><value>soit {0} par participant (autonomes)</value></data>
+  <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>soit {0} par participant, {1} par participant autonome</value></data>
+  <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} personnes du déplacement, part CdC répartie aussi sur {1} participant(s) autonome(s)</value></data>
+  <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} personnes du déplacement, rien pour {1} participant(s) autonome(s)</value></data>
+  <data name="Section_AutonomousShareLeadersCar" xml:space="preserve"><value>Les autonomes paient leur part des voitures des CdC</value></data>
+  <data name="Kind_LeaderLift" xml:space="preserve"><value>Remontées mécaniques CdC (demi-tarif)</value></data>
+  <data name="Kind_Contribution" xml:space="preserve"><value>Contribution aux courses</value></data>
+  <data name="Kind_Casco" xml:space="preserve"><value>Casco (dégâts aux véhicules)</value></data>
+  <data name="Expense_LiftPlaceholder" xml:space="preserve"><value>Remontée, ex. Saas-Fee – Felskinn</value></data>
+  <data name="Expense_OvernightFlatDetail" xml:space="preserve"><value>{0} nuit(s) × {1} (forfait)</value></data>
+  <data name="Split_SectionReimburses" xml:space="preserve"><value>Remboursé au CdC par la section</value></data>
+  <data name="Section_Reimbursement" xml:space="preserve"><value>Défraiement des CdC</value></data>
+  <data name="Section_ReimbursesLeaders" xml:space="preserve"><value>Les frais des CdC sont remboursés par la section</value></data>
+  <data name="Section_ReimbursesHelp" xml:space="preserve"><value>Ex. section neuchâteloise. Les participants ne paient pas les frais des CdC : ils versent une contribution fixe au CdC principal, qui demande le remboursement à la section (décompte DropTour). Les voitures sont réparties entre toutes les personnes du déplacement, CdC compris.</value></data>
+  <data name="Section_ContributionPerDay" xml:space="preserve"><value>Contribution par participant et par jour (CHF)</value></data>
+  <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco par personne en voiture (CHF)</value></data>
+  <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Forfait par nuitée des CdC (CHF)</value></data>
+  <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum des nuitées par CdC et par course (CHF)</value></data>
+  <data name="Course_Days" xml:space="preserve"><value>Nombre de jours</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Course technique : contribution de {0} par participant et par jour</value></data>
+  <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · CdC défrayés par la section (nuitée {1}, contribution {2}/jour)</value></data>
+  <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} jour(s) × {2} participant(s)</value></data>
+  <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} personne(s) en voiture</value></data>
+  <data name="Claim_Heading" xml:space="preserve"><value>Décompte CdC pour la section (DropTour)</value></data>
+  <data name="Claim_Train" xml:space="preserve"><value>Train / bus (demi-tarif)</value></data>
+  <data name="Claim_Lifts" xml:space="preserve"><value>Remontées mécaniques (demi-tarif)</value></data>
+  <data name="Claim_Car" xml:space="preserve"><value>Voiture (part des CdC)</value></data>
+  <data name="Claim_Overnight" xml:space="preserve"><value>Hébergement</value></data>
+  <data name="Claim_OvernightCapped" xml:space="preserve"><value>limité à {0} par personne</value></data>
+  <data name="Claim_Casco" xml:space="preserve"><value>Casco encaissé</value></data>
+  <data name="Claim_Contributions" xml:space="preserve"><value>Déduction : contribution des participants</value></data>
+  <data name="Claim_Total" xml:space="preserve"><value>Total du décompte</value></data>
+  <data name="Claim_SectionPays" xml:space="preserve"><value>La section rembourse {1} à {0}.</value></data>
+  <data name="Claim_LeaderPays" xml:space="preserve"><value>{0} verse {1} à la section (mention « Contribution aux courses, {2} »).</value></data>
+  <data name="Claim_Payout" xml:space="preserve"><value>{0} verse {2} à {1} pour ses frais de CdC.</value></data>
+  <data name="Section_OtherSettings" xml:space="preserve"><value>Autres réglages</value></data>
+  <data name="Section_CascoHelp" xml:space="preserve"><value>Fonds « Dégâts aux véhicules » payé par chaque personne montée en voiture, CdC compris, et encaissé par le CdC pour la section. Vide : pas de Casco.</value></data>
+  <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
+  <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} verse {1} de Casco à la section.</value></data>
 </root>

@@ -20,7 +20,8 @@
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>z. B. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Bemerkungen</value></data>
   <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Route, Bemerkungen…</value></data>
-  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · Übernachtung Leitung: max. {1} CHF/Nacht</value></data>
+  <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · Übernachtung Tourenleitung: max. {1} CHF/Nacht</value></data>
+  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · Übernachtung Tourenleitung: ohne Obergrenze</value></data>
   <data name="Course_PerParticipant" xml:space="preserve"><value>d. h. {0} pro Teilnehmer/in</value></data>
   <data name="Course_ReloadParameters" xml:space="preserve"><value>Aktualisieren</value></data>
   <data name="Course_Section" xml:space="preserve"><value>Sektion</value></data>
@@ -54,7 +55,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Expense_SplitAmong" xml:space="preserve"><value>Aufgeteilt auf</value></data>
   <data name="Expenses_Add" xml:space="preserve"><value>+ Kosten hinzufügen</value></data>
   <data name="Expenses_Heading" xml:space="preserve"><value>Weitere Kosten</value></data>
-  <data name="Expenses_Help" xml:space="preserve"><value>Übernachtungen und ÖV der Leitung, Bergführer/in, weitere gemeinsame Kosten.</value></data>
+  <data name="Expenses_Help" xml:space="preserve"><value>Übernachtungen und ÖV der Tourenleitung, Bergführer/in, weitere gemeinsame Kosten.</value></data>
   <data name="Expenses_RemoveConfirm" xml:space="preserve"><value>«{0}» löschen?</value></data>
   <data name="Kind_Car" xml:space="preserve"><value>Auto</value></data>
   <data name="Kind_Guide" xml:space="preserve"><value>Bergführer/in</value></data>
@@ -62,19 +63,20 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>ÖV Tourenleitung (Halbtax)</value></data>
   <data name="Kind_Other" xml:space="preserve"><value>Andere Kosten</value></data>
   <data name="People_Add" xml:space="preserve"><value>Person hinzufügen</value></data>
-  <data name="People_AddManual" xml:space="preserve"><value>+ Name eingeben</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Person erfassen</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} ist bereits in der Liste.</value></data>
+  <data name="People_ContactCompleted" xml:space="preserve"><value>Kontaktdaten von {0} ergänzt.</value></data>
   <data name="People_ContactsDenied" xml:space="preserve"><value>Der Zugriff auf die Kontakte wurde verweigert. Sie können ihn in den Telefoneinstellungen erlauben.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>Das Adressbuch ist auf diesem Gerät nicht verfügbar.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Aus Kontakten</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
-  <data name="People_Heading" xml:space="preserve"><value>Teilnehmende und Leitung</value></data>
-  <data name="People_Help" xml:space="preserve"><value>«Leitung» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit) und «Auto» für Personen, deren Auto benutzt wird.</value></data>
-  <data name="People_IsLeader" xml:space="preserve"><value>Leitung</value></data>
-  <data name="People_LeaderChip" xml:space="preserve"><value>LEITUNG</value></data>
+  <data name="People_Heading" xml:space="preserve"><value>Teilnehmende und Tourenleitung</value></data>
+  <data name="People_Help" xml:space="preserve"><value>«TL» für Tourenleiter/innen ankreuzen (gemäss Reglement befreit), «Auto» für Personen, deren Auto benutzt wird, und «Selbständig» für Teilnehmende, die selbst zum Treffpunkt reisen: Je nach Sektion zahlen sie nur ihren Anteil an den Autokosten der Tourenleitung oder nichts.</value></data>
+  <data name="People_IsLeader" xml:space="preserve"><value>TL</value></data>
+  <data name="People_LeaderChip" xml:space="preserve"><value>TL</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Vor- und Nachname</value></data>
   <data name="People_RemoveConfirm" xml:space="preserve"><value>{0} aus der Tour entfernen?</value></data>
-  <data name="People_Rename" xml:space="preserve"><value>Name ändern</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Person bearbeiten</value></data>
   <data name="Rounding_005" xml:space="preserve"><value>Auf 5 Rappen</value></data>
   <data name="Rounding_010" xml:space="preserve"><value>Auf 10 Rappen</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Auf 50 Rappen</value></data>
@@ -84,9 +86,9 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Section_DeleteConfirm" xml:space="preserve"><value>Sektion «{0}» löschen? Bestehende Touren behalten ihre Parameter.</value></data>
   <data name="Section_InvalidNumber" xml:space="preserve"><value>Ein Betrag ist ungültig.</value></data>
   <data name="Section_IsDefault" xml:space="preserve"><value>Standardsektion für neue Touren</value></data>
-  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Leitung zahlt ihren Anteil der Autokosten</value></data>
-  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Leitung zahlt ihren Anteil Bergführer/in</value></data>
-  <data name="Section_MaxOvernight" xml:space="preserve"><value>Obergrenze Übernachtung Leitung (CHF/Nacht)</value></data>
+  <data name="Section_LeadersShareCar" xml:space="preserve"><value>Tourenleitung zahlt ihren Anteil der Autokosten</value></data>
+  <data name="Section_LeadersShareGuide" xml:space="preserve"><value>Tourenleitung zahlt ihren Anteil Bergführer/in</value></data>
+  <data name="Section_MaxOvernight" xml:space="preserve"><value>Obergrenze Übernachtung Tourenleitung (CHF/Nacht)</value></data>
   <data name="Section_MaxOvernightHelp" xml:space="preserve"><value>Betrag gemäss Jahresprogramm. Leer lassen: keine Obergrenze.</value></data>
   <data name="Section_Name" xml:space="preserve"><value>Name der Sektion</value></data>
   <data name="Section_NamePlaceholder" xml:space="preserve"><value>z. B. Bern</value></data>
@@ -94,7 +96,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Section_RatePerKm" xml:space="preserve"><value>Kilometerentschädigung (CHF/km)</value></data>
   <data name="Section_Rounding" xml:space="preserve"><value>Rundung der Rückzahlungen</value></data>
   <data name="Section_Rules" xml:space="preserve"><value>Aufteilung</value></data>
-  <data name="Section_RulesHelp" xml:space="preserve"><value>Standardmässig (Art. 8.3 und 8.4) werden Reise- und Übernachtungskosten der Leitung auf die Teilnehmenden aufgeteilt.</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Standardmässig werden Reise- und Übernachtungskosten der Tourenleitung auf die Teilnehmenden aufgeteilt.</value></data>
   <data name="Section_Title" xml:space="preserve"><value>Sektion</value></data>
   <data name="Sections_Add" xml:space="preserve"><value>Sektion hinzufügen</value></data>
   <data name="Sections_DefaultChip" xml:space="preserve"><value>STANDARD</value></data>
@@ -102,8 +104,14 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Sections_Help" xml:space="preserve"><value>Jede Sektion hat eigene Entschädigungsregeln (Jahresprogramm). Sie werden bei der Wahl der Sektion in die Tour übernommen.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sektionen</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
-  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Leitung, Bergführer/in und weitere Kosten.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, nicht vom Schweizer Alpen-Club herausgegeben. Prüfen Sie die Regeln Ihrer Sektion.</value></data>
+  <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Tourenleitung, Bergführer/in und weitere Kosten.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät.</value></data>
+  <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Alle Rechte vorbehalten.</value></data>
+  <data name="Settings_Feedback" xml:space="preserve"><value>Rückmeldungen</value></data>
+  <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Ein Problem, ein Rechenfehler oder das Reglement Ihrer Sektion, das übernommen werden soll? Eröffnen Sie ein Ticket auf GitHub (kostenloses Konto erforderlich).</value></data>
+  <data name="Settings_ReportBug" xml:space="preserve"><value>Problem melden</value></data>
+  <data name="Settings_RequestFeature" xml:space="preserve"><value>Anpassung anfragen</value></data>
+  <data name="Settings_SourceCode" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Sprache des Telefons</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>
@@ -133,8 +141,8 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Settlement_Total" xml:space="preserve"><value>Total</value></data>
   <data name="Settlement_TransferLine" xml:space="preserve"><value>{0} → {1}: {2}</value></data>
   <data name="Settlement_Transfers" xml:space="preserve"><value>Rückzahlungen</value></data>
-  <data name="Split_Everyone" xml:space="preserve"><value>Alle (inkl. Leitung)</value></data>
-  <data name="Split_EveryoneLong" xml:space="preserve"><value>Auf alle aufgeteilt, inkl. Leitung</value></data>
+  <data name="Split_Everyone" xml:space="preserve"><value>Alle (inkl. Tourenleitung)</value></data>
+  <data name="Split_EveryoneLong" xml:space="preserve"><value>Auf alle aufgeteilt, inkl. Tourenleitung</value></data>
   <data name="Split_Participants" xml:space="preserve"><value>Nur Teilnehmende</value></data>
   <data name="Split_ParticipantsLong" xml:space="preserve"><value>Auf die Teilnehmenden aufgeteilt</value></data>
   <data name="Tab_Courses" xml:space="preserve"><value>Touren</value></data>
@@ -150,4 +158,48 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Einige Kosten haben keine/n Zahler/in: Sie sind in den Rückzahlungen nicht enthalten.</value></data>
   <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Es gibt nur Tourenleiter/innen: Die Kosten werden auf alle aufgeteilt.</value></data>
   <data name="Warning_NoPeople" xml:space="preserve"><value>Es wurden keine Personen erfasst.</value></data>
+  <data name="Person_Phone" xml:space="preserve"><value>Telefon</value></data>
+  <data name="Person_Email" xml:space="preserve"><value>E-Mail</value></data>
+  <data name="Person_EmailPlaceholder" xml:space="preserve"><value>vorname.name@beispiel.ch</value></data>
+  <data name="Person_OptionalHelp" xml:space="preserve"><value>Telefon und E-Mail sind freiwillig.</value></data>
+  <data name="People_OwnMeans" xml:space="preserve"><value>Selbständig</value></data>
+  <data name="Course_PerOwnMeans" xml:space="preserve"><value>also {0} pro Teilnehmende/n (selbständige Anreise)</value></data>
+  <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>also {0} pro Teilnehmende/n, {1} bei selbständiger Anreise</value></data>
+  <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} Mitreisende, Anteil Tourenleitung auch auf {1} selbständig Anreisende verteilt</value></data>
+  <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} Mitreisende, nichts für {1} selbständig Anreisende</value></data>
+  <data name="Section_AutonomousShareLeadersCar" xml:space="preserve"><value>Selbständig Anreisende zahlen ihren Anteil an den Autokosten der Tourenleitung</value></data>
+  <data name="Kind_LeaderLift" xml:space="preserve"><value>Bergbahnen Tourenleitung (Halbtax)</value></data>
+  <data name="Kind_Contribution" xml:space="preserve"><value>Tourenbeitrag</value></data>
+  <data name="Kind_Casco" xml:space="preserve"><value>Casco (Fahrzeugschäden)</value></data>
+  <data name="Expense_LiftPlaceholder" xml:space="preserve"><value>Bahn, z. B. Saas-Fee – Felskinn</value></data>
+  <data name="Expense_OvernightFlatDetail" xml:space="preserve"><value>{0} Nacht/Nächte × {1} (Pauschale)</value></data>
+  <data name="Split_SectionReimburses" xml:space="preserve"><value>Von der Sektion der Tourenleitung vergütet</value></data>
+  <data name="Section_Reimbursement" xml:space="preserve"><value>Entschädigung der Tourenleitung</value></data>
+  <data name="Section_ReimbursesLeaders" xml:space="preserve"><value>Die Sektion vergütet die Kosten der Tourenleitung</value></data>
+  <data name="Section_ReimbursesHelp" xml:space="preserve"><value>Z. B. Sektion Neuenburg. Die Teilnehmenden zahlen die Kosten der Tourenleitung nicht: Sie zahlen der Hauptleitung einen festen Beitrag, und diese verlangt die Vergütung von der Sektion (Abrechnung DropTour). Die Autos werden auf alle Mitreisenden aufgeteilt, Tourenleitung inbegriffen.</value></data>
+  <data name="Section_ContributionPerDay" xml:space="preserve"><value>Beitrag pro Teilnehmer/in und Tag (CHF)</value></data>
+  <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco pro mitfahrende Person (CHF)</value></data>
+  <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Pauschale pro Übernachtung Tourenleitung (CHF)</value></data>
+  <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum Übernachtungen pro Tourenleiter/in und Tour (CHF)</value></data>
+  <data name="Course_Days" xml:space="preserve"><value>Anzahl Tage</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Technische Tour: Beitrag von {0} pro Teilnehmer/in und Tag</value></data>
+  <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · Tourenleitung von der Sektion entschädigt (Übernachtung {1}, Beitrag {2}/Tag)</value></data>
+  <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} Tag(e) × {2} Teilnehmende</value></data>
+  <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} mitfahrende Person(en)</value></data>
+  <data name="Claim_Heading" xml:space="preserve"><value>Abrechnung Tourenleitung für die Sektion (DropTour)</value></data>
+  <data name="Claim_Train" xml:space="preserve"><value>Zug / Bus (Halbtax)</value></data>
+  <data name="Claim_Lifts" xml:space="preserve"><value>Bergbahnen (Halbtax)</value></data>
+  <data name="Claim_Car" xml:space="preserve"><value>Auto (Anteil Tourenleitung)</value></data>
+  <data name="Claim_Overnight" xml:space="preserve"><value>Unterkunft</value></data>
+  <data name="Claim_OvernightCapped" xml:space="preserve"><value>begrenzt auf {0} pro Person</value></data>
+  <data name="Claim_Casco" xml:space="preserve"><value>Eingenommenes Casco</value></data>
+  <data name="Claim_Contributions" xml:space="preserve"><value>Abzug: Beiträge der Teilnehmenden</value></data>
+  <data name="Claim_Total" xml:space="preserve"><value>Total der Abrechnung</value></data>
+  <data name="Claim_SectionPays" xml:space="preserve"><value>Die Sektion vergütet {0} {1}.</value></data>
+  <data name="Claim_LeaderPays" xml:space="preserve"><value>{0} überweist der Sektion {1} (Vermerk «Tourenbeitrag, {2}»).</value></data>
+  <data name="Claim_Payout" xml:space="preserve"><value>{0} zahlt {1} {2} für die Kosten als Tourenleiter/in.</value></data>
+  <data name="Section_OtherSettings" xml:space="preserve"><value>Weitere Einstellungen</value></data>
+  <data name="Section_CascoHelp" xml:space="preserve"><value>Fonds «Fahrzeugschäden», bezahlt von jeder mitfahrenden Person, Tourenleitung inbegriffen, und von der Tourenleitung für die Sektion eingezogen. Leer: kein Casco.</value></data>
+  <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
+  <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} überweist der Sektion {1} Casco.</value></data>
 </root>

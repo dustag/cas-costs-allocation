@@ -21,6 +21,7 @@
   <data name="Course_Notes" xml:space="preserve"><value>Osservazioni</value></data>
   <data name="Course_NotesPlaceholder" xml:space="preserve"><value>Itinerario, osservazioni…</value></data>
   <data name="Course_ParametersSummary" xml:space="preserve"><value>{0} CHF/km · pernottamento capogita: max {1} CHF/notte</value></data>
+  <data name="Course_ParametersSummaryNoCap" xml:space="preserve"><value>{0} CHF/km · pernottamento capogita: senza limite</value></data>
   <data name="Course_PerParticipant" xml:space="preserve"><value>ossia {0} per partecipante</value></data>
   <data name="Course_ReloadParameters" xml:space="preserve"><value>Aggiorna</value></data>
   <data name="Course_Section" xml:space="preserve"><value>Sezione</value></data>
@@ -62,19 +63,20 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Kind_LeaderPublicTransport" xml:space="preserve"><value>Trasporto pubblico capogita (metà prezzo)</value></data>
   <data name="Kind_Other" xml:space="preserve"><value>Altra spesa</value></data>
   <data name="People_Add" xml:space="preserve"><value>Aggiungi una persona</value></data>
-  <data name="People_AddManual" xml:space="preserve"><value>+ Inserire un nome</value></data>
+  <data name="People_AddManual" xml:space="preserve"><value>+ Inserire una persona</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} è già nell'elenco.</value></data>
+  <data name="People_ContactCompleted" xml:space="preserve"><value>Recapiti di {0} completati.</value></data>
   <data name="People_ContactsDenied" xml:space="preserve"><value>L'accesso ai contatti è stato negato. Potete autorizzarlo nelle impostazioni del telefono.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>La rubrica non è disponibile su questo dispositivo.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Dai contatti</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
   <data name="People_Heading" xml:space="preserve"><value>Partecipanti e capigita</value></data>
-  <data name="People_Help" xml:space="preserve"><value>Selezionate «Capogita» per i capigita (esonerati secondo il regolamento) e «Auto» per le persone di cui si usa l'auto.</value></data>
+  <data name="People_Help" xml:space="preserve"><value>Selezionate «Capogita» per i capigita (esonerati secondo il regolamento), «Auto» per le persone di cui si usa l'auto e «Autonomo» per i partecipanti che raggiungono il ritrovo con mezzi propri: secondo la sezione pagano solo la loro parte delle spese d'auto dei capigita, oppure niente.</value></data>
   <data name="People_IsLeader" xml:space="preserve"><value>Capogita</value></data>
   <data name="People_LeaderChip" xml:space="preserve"><value>CAPOGITA</value></data>
   <data name="People_NamePrompt" xml:space="preserve"><value>Nome e cognome</value></data>
   <data name="People_RemoveConfirm" xml:space="preserve"><value>Rimuovere {0} dalla gita?</value></data>
-  <data name="People_Rename" xml:space="preserve"><value>Modifica il nome</value></data>
+  <data name="People_Rename" xml:space="preserve"><value>Modifica persona</value></data>
   <data name="Rounding_005" xml:space="preserve"><value>Ai 5 centesimi</value></data>
   <data name="Rounding_010" xml:space="preserve"><value>Ai 10 centesimi</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Ai 50 centesimi</value></data>
@@ -94,7 +96,7 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Section_RatePerKm" xml:space="preserve"><value>Indennità chilometrica (CHF/km)</value></data>
   <data name="Section_Rounding" xml:space="preserve"><value>Arrotondamento dei rimborsi</value></data>
   <data name="Section_Rules" xml:space="preserve"><value>Ripartizione</value></data>
-  <data name="Section_RulesHelp" xml:space="preserve"><value>Di norma (art. 8.3 e 8.4) le spese di viaggio e pernottamento dei capigita sono ripartite tra i partecipanti.</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Di norma le spese di viaggio e pernottamento dei capigita sono ripartite tra i partecipanti.</value></data>
   <data name="Section_Title" xml:space="preserve"><value>Sezione</value></data>
   <data name="Sections_Add" xml:space="preserve"><value>Aggiungi una sezione</value></data>
   <data name="Sections_DefaultChip" xml:space="preserve"><value>PREDEFINITA</value></data>
@@ -103,7 +105,13 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sezioni</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Informazioni</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcola la ripartizione delle spese di gita: auto, pernottamenti e trasporti dei capigita, guida e altre spese.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, non pubblicata dal Club Alpino Svizzero. Verificate le regole della vostra sezione.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, né pubblicata né sostenuta dal Club Alpino Svizzero CAS o dalle sue sezioni. Gli importi sono calcolati a titolo indicativo in base ai parametri inseriti: verificateli, così come il regolamento della vostra sezione, prima di comunicarli. L’app è fornita «così com’è», senza alcuna garanzia; l’autore declina ogni responsabilità per errori di calcolo, pagamenti effettuati o perdite di dati. TWINT è un marchio di TWINT SA, che non è associata a questa app. I vostri dati restano sul vostro dispositivo.</value></data>
+  <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tutti i diritti riservati.</value></data>
+  <data name="Settings_Feedback" xml:space="preserve"><value>Commenti</value></data>
+  <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problema, un errore di calcolo o il regolamento della vostra sezione da integrare? Aprite un ticket su GitHub (account gratuito richiesto).</value></data>
+  <data name="Settings_ReportBug" xml:space="preserve"><value>Segnalare un problema</value></data>
+  <data name="Settings_RequestFeature" xml:space="preserve"><value>Richiedere un adattamento</value></data>
+  <data name="Settings_SourceCode" xml:space="preserve"><value>Codice sorgente su GitHub</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Lingua</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Lingua del telefono</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>
@@ -150,4 +158,48 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Warning_ExpenseWithoutPayer" xml:space="preserve"><value>Alcune spese non hanno un pagatore: non sono incluse nei rimborsi.</value></data>
   <data name="Warning_NoParticipantsOnlyLeaders" xml:space="preserve"><value>Ci sono solo capigita: le spese sono ripartite tra tutti.</value></data>
   <data name="Warning_NoPeople" xml:space="preserve"><value>Nessuna persona è stata inserita.</value></data>
+  <data name="Person_Phone" xml:space="preserve"><value>Telefono</value></data>
+  <data name="Person_Email" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Person_EmailPlaceholder" xml:space="preserve"><value>nome.cognome@esempio.ch</value></data>
+  <data name="Person_OptionalHelp" xml:space="preserve"><value>Telefono ed e-mail sono facoltativi.</value></data>
+  <data name="People_OwnMeans" xml:space="preserve"><value>Autonomo</value></data>
+  <data name="Course_PerOwnMeans" xml:space="preserve"><value>cioè {0} per partecipante (autonomi)</value></data>
+  <data name="Course_PerParticipantAndOwnMeans" xml:space="preserve"><value>cioè {0} per partecipante, {1} per partecipante autonomo</value></data>
+  <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} persone in viaggio, parte dei capigita ripartita anche su {1} partecipante/i autonomo/i</value></data>
+  <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} persone in viaggio, niente per {1} partecipante/i autonomo/i</value></data>
+  <data name="Section_AutonomousShareLeadersCar" xml:space="preserve"><value>Gli autonomi pagano la loro parte delle auto dei capigita</value></data>
+  <data name="Kind_LeaderLift" xml:space="preserve"><value>Impianti di risalita capogita (metà prezzo)</value></data>
+  <data name="Kind_Contribution" xml:space="preserve"><value>Contributo alle gite</value></data>
+  <data name="Kind_Casco" xml:space="preserve"><value>Casco (danni ai veicoli)</value></data>
+  <data name="Expense_LiftPlaceholder" xml:space="preserve"><value>Impianto, p. es. Saas-Fee – Felskinn</value></data>
+  <data name="Expense_OvernightFlatDetail" xml:space="preserve"><value>{0} notte/i × {1} (forfait)</value></data>
+  <data name="Split_SectionReimburses" xml:space="preserve"><value>Rimborsato al capogita dalla sezione</value></data>
+  <data name="Section_Reimbursement" xml:space="preserve"><value>Rimborso dei capigita</value></data>
+  <data name="Section_ReimbursesLeaders" xml:space="preserve"><value>La sezione rimborsa le spese dei capigita</value></data>
+  <data name="Section_ReimbursesHelp" xml:space="preserve"><value>P. es. sezione di Neuchâtel. I partecipanti non pagano le spese dei capigita: versano un contributo fisso al capogita principale, che chiede il rimborso alla sezione (conteggio DropTour). Le auto sono ripartite tra tutte le persone in viaggio, capigita compresi.</value></data>
+  <data name="Section_ContributionPerDay" xml:space="preserve"><value>Contributo per partecipante e giorno (CHF)</value></data>
+  <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco per persona in auto (CHF)</value></data>
+  <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Forfait per pernottamento capogita (CHF)</value></data>
+  <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Massimo pernottamenti per capogita e gita (CHF)</value></data>
+  <data name="Course_Days" xml:space="preserve"><value>Numero di giorni</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Gita tecnica: contributo di {0} per partecipante e giorno</value></data>
+  <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · capigita rimborsati dalla sezione (pernottamento {1}, contributo {2}/giorno)</value></data>
+  <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} giorno/i × {2} partecipante/i</value></data>
+  <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} persona/e in auto</value></data>
+  <data name="Claim_Heading" xml:space="preserve"><value>Conteggio capogita per la sezione (DropTour)</value></data>
+  <data name="Claim_Train" xml:space="preserve"><value>Treno / bus (metà prezzo)</value></data>
+  <data name="Claim_Lifts" xml:space="preserve"><value>Impianti di risalita (metà prezzo)</value></data>
+  <data name="Claim_Car" xml:space="preserve"><value>Auto (quota capigita)</value></data>
+  <data name="Claim_Overnight" xml:space="preserve"><value>Alloggio</value></data>
+  <data name="Claim_OvernightCapped" xml:space="preserve"><value>limitato a {0} per persona</value></data>
+  <data name="Claim_Casco" xml:space="preserve"><value>Casco incassato</value></data>
+  <data name="Claim_Contributions" xml:space="preserve"><value>Deduzione: contributi dei partecipanti</value></data>
+  <data name="Claim_Total" xml:space="preserve"><value>Totale del conteggio</value></data>
+  <data name="Claim_SectionPays" xml:space="preserve"><value>La sezione rimborsa {1} a {0}.</value></data>
+  <data name="Claim_LeaderPays" xml:space="preserve"><value>{0} versa {1} alla sezione (causale «Contributo alle gite, {2}»).</value></data>
+  <data name="Claim_Payout" xml:space="preserve"><value>{0} versa {2} a {1} per le spese di capogita.</value></data>
+  <data name="Section_OtherSettings" xml:space="preserve"><value>Altre impostazioni</value></data>
+  <data name="Section_CascoHelp" xml:space="preserve"><value>Fondo «danni ai veicoli» pagato da ogni persona in auto, capigita compresi, e incassato dal capogita per la sezione. Vuoto: nessun Casco.</value></data>
+  <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
+  <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} versa {1} di Casco alla sezione.</value></data>
 </root>

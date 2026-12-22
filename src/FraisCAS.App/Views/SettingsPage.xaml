@@ -17,12 +17,28 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Links to the GitHub issue tracker, to report a problem or ask for a section's rules. -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{loc:Translate Settings_Feedback}" Style="{StaticResource SectionTitle}" />
+                    <BoxView Style="{StaticResource RedRule}" />
+                    <Label Text="{loc:Translate Settings_FeedbackHelp}" Style="{StaticResource Muted}" />
+                    <Button Text="{loc:Translate Settings_ReportBug}" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding ReportBugCommand}" />
+                    <Button Text="{loc:Translate Settings_RequestFeature}" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding RequestFeatureCommand}" />
+                    <Button Text="{loc:Translate Settings_SourceCode}" Style="{StaticResource LinkButton}"
+                            HorizontalOptions="Start" Command="{Binding OpenRepositoryCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="6">
                     <Label Text="{loc:Translate Settings_About}" Style="{StaticResource SectionTitle}" />
                     <BoxView Style="{StaticResource RedRule}" />
                     <Label Text="{loc:Translate Settings_AboutText}" />
                     <Label Text="{loc:Translate Settings_Disclaimer}" Style="{StaticResource Muted}" />
+                    <Label Text="{loc:Translate Settings_Copyright}" FontFamily="HindSemiBold" Margin="0,6,0,0" />
                     <Label Text="{Binding Version}" Style="{StaticResource Muted}" />
                 </VerticalStackLayout>
             </Border>

@@ -3,6 +3,9 @@
   <PropertyGroup>
     <TargetFrameworks>net11.0-android;net11.0-ios</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">$(TargetFrameworks);net11.0-windows10.0.19041.0</TargetFrameworks>
+    <!-- CI builds a single platform per job (-p:AppTargetFramework=...): restoring the others would need their
+         workloads. A dedicated property is used because a global TargetFrameworks would also reach FraisCAS.Core. -->
+    <TargetFrameworks Condition="'$(AppTargetFramework)' != ''">$(AppTargetFramework)</TargetFrameworks>
 
     <OutputType>Exe</OutputType>
     <RootNamespace>FraisCAS</RootNamespace>
@@ -12,15 +15,18 @@
     <Nullable>enable</Nullable>
     <NeutralLanguage>fr</NeutralLanguage>
 
-    <!-- Les commandes des listes sont liées via RelativeSource (liaisons non compilées). -->
+    <!-- List commands are bound through RelativeSource (non-compiled bindings). -->
     <MauiEnableXamlCBindingWithSourceCompilation>false</MauiEnableXamlCBindingWithSourceCompilation>
 
-    <!-- MVVMTK0045 : champs [ObservableProperty] (compatibilité AOT WinRT), sans incidence ici. -->
+    <!-- MVVMTK0045: [ObservableProperty] fields (WinRT AOT compatibility), irrelevant here. -->
     <NoWarn>$(NoWarn);MVVMTK0045</NoWarn>
 
     <ApplicationTitle>Frais CAS</ApplicationTitle>
-    <ApplicationId>ch.fraiscas.app</ApplicationId>
-    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <Authors>Antoine Gardiol</Authors>
+    <Copyright>© 2026 Antoine Gardiol</Copyright>
+    <!-- No separator inside the last segment: Android rejects '-' and iOS rejects '_' in application ids. -->
+    <ApplicationId>ch.dustag.cascostsallocation</ApplicationId>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>

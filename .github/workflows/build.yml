@@ -1,0 +1,114 @@
+# Builds and tests the app on every push and pull request.
+# - test:    unit tests of the cost calculator (FraisCAS.Core).
+# - windows: unpackaged, self-contained Windows build (artifact: a folder with FraisCAS.App.exe).
+# - android: release APK signed with the debug key (artifact: an APK to sideload).
+# - ios:     compiles the iOS code on Windows (no Mac, no Apple account); not a full iOS build yet.
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push on the same branch cancels the build still running for the previous one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_VERSION: '11.0.x'
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  PROJECT: src/FraisCAS.App/FraisCAS.App.csproj
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Run unit tests
+        run: dotnet test tests/FraisCAS.Core.Tests
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Install the MAUI workload
+        run: dotnet workload install maui-windows
+      # Unpackaged (no MSIX) and self-contained, so the folder runs without installing the
+      # .NET or Windows App SDK runtimes.
+      - name: Publish
+        run: >
+          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-windows10.0.19041.0
+          -p:AppTargetFramework=net11.0-windows10.0.19041.0
+          -p:WindowsPackageType=None -p:RuntimeIdentifierOverride=win-x64
+          -p:SelfContained=true -p:WindowsAppSDKSelfContained=true
+          -o publish/windows
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FraisCAS-windows-x64
+          path: publish/windows
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install the MAUI workload
+        run: dotnet workload install maui-android
+      # The runner image ships an Android SDK; this adds the platform and build tools this
+      # .NET version needs, if they are missing.
+      # Each job restores only its own platform (AppTargetFramework, see the csproj): the other
+      # platforms would need their workloads (the iOS packs cannot even be installed on Linux).
+      - name: Install Android dependencies
+        run: >
+          dotnet build ${{ env.PROJECT }} -f net11.0-android -p:AppTargetFramework=net11.0-android
+          -t:InstallAndroidDependencies
+          -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
+      # Without a configured keystore, the release APK is signed with the debug key: fine for
+      # sideloading, not for the Play Store.
+      - name: Publish
+        run: >
+          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android -p:AppTargetFramework=net11.0-android
+          -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AndroidPackageFormats=apk
+          -o publish/android
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FraisCAS-android
+          path: publish/android/*-Signed.apk
+
+  # Compiles the iOS code (C# only) without a Mac. A full iOS build needs the iOS SDK of Xcode 27.3,
+  # which the hosted macOS runners do not have yet. Once they do, run on macOS and replace the two
+  # steps below with: dotnet build ... -f net11.0-ios -p:AppTargetFramework=net11.0-ios
+  ios:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+      - name: Install the MAUI workload
+        run: dotnet workload install maui-ios
+      # Restore separately: "build -restore -t:Compile" restores FraisCAS.Core for the wrong framework.
+      - name: Restore
+        run: dotnet restore ${{ env.PROJECT }} -p:AppTargetFramework=net11.0-ios
+      - name: Compile
+        run: >
+          dotnet build ${{ env.PROJECT }} --no-restore -c Debug -f net11.0-ios
+          -p:AppTargetFramework=net11.0-ios -t:Compile

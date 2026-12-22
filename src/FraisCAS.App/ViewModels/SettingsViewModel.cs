@@ -1,31 +1,73 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Localization;
 using FraisCAS.Services;
 
 namespace FraisCAS.ViewModels;
 
+/// <summary>Application settings: language, feedback links and version information.</summary>
 public partial class SettingsViewModel : ObservableObject
 {
+    /// <summary>Language codes, in the same order as <see cref="Languages"/> ("" = system language).</summary>
     private static readonly string[] Codes = ["", "fr", "de", "it"];
+
+    /// <summary>The public GitHub repository of the application.</summary>
+    private const string RepositoryUrl = "https://github.com/dustag/cas-costs-allocation";
+
+    /// <summary>The settings service where the language is saved.</summary>
     private readonly SettingsService _settings;
 
+    /// <summary>Creates the view model and selects the saved language.</summary>
+    /// <param name="settings">The settings service.</param>
     public SettingsViewModel(SettingsService settings)
     {
         _settings = settings;
+        // Set the backing field so that the initial selection does not re-apply the language.
         languageIndex = Math.Max(0, Array.IndexOf(Codes, settings.Language));
     }
 
-    /// <summary>Noms des langues dans leur propre langue (ne dépendent pas de la langue choisie).</summary>
+    /// <summary>Gets the language names, each in its own language (they do not depend on the chosen language), except the translated "system" entry.</summary>
     public string[] Languages => [LocalizationManager.T("Settings_LanguageSystem"), "Français", "Deutsch", "Italiano"];
 
+    /// <summary>Gets the application version and build number.</summary>
     public string Version => $"{AppInfo.Current.VersionString} ({AppInfo.Current.BuildString})";
 
+    /// <summary>Index of the selected language in <see cref="Languages"/>.</summary>
     [ObservableProperty] private int languageIndex;
 
+    /// <summary>Saves and applies the selected language.</summary>
+    /// <param name="value">The selected index; out-of-range values (e.g. -1 while the picker resets) are ignored.</param>
     partial void OnLanguageIndexChanged(int value)
     {
         if (value < 0 || value >= Codes.Length) return;
         _settings.Language = Codes[value];
         LocalizationManager.Instance.SetLanguage(Codes[value]);
+    }
+
+    /// <summary>Opens the GitHub bug report form, with the version and platform filled in.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task ReportBugAsync() => OpenNewIssueAsync("bug_report.yml");
+
+    /// <summary>Opens the GitHub request form (e.g. the rules of another section), with the version and platform filled in.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task RequestFeatureAsync() => OpenNewIssueAsync("feature_request.yml");
+
+    /// <summary>Opens the GitHub repository in the browser.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task OpenRepositoryAsync() => Launcher.Default.TryOpenAsync(new Uri(RepositoryUrl));
+
+    /// <summary>Opens a GitHub issue form of .github/ISSUE_TEMPLATE, with its "version" field filled in.</summary>
+    /// <param name="template">The file name of the issue form (its labels are set by the form).</param>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    private Task OpenNewIssueAsync(string template)
+    {
+        // GitHub fills an issue form field from the query parameter named after its id.
+        var version = $"{Version} · {DeviceInfo.Current.Platform} {DeviceInfo.Current.VersionString}";
+        var url = $"{RepositoryUrl}/issues/new?template={template}&version={Uri.EscapeDataString(version)}";
+        // TryOpenAsync rather than OpenAsync: the button simply does nothing when no browser is available.
+        return Launcher.Default.TryOpenAsync(new Uri(url));
     }
 }

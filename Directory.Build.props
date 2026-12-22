@@ -1,0 +1,19 @@
+<Project>
+
+  <!--
+    Build outputs (bin/obj) are redirected outside the source tree when LOCALAPPDATA exists (Windows).
+    The repository lives in a OneDrive folder and OneDrive cannot exclude folders from sync: without this,
+    every build uploads thousands of files and OneDrive can lock files while MSBuild writes them.
+    BaseIntermediateOutputPath must be set here (before the SDK props are imported) to be honoured.
+    On macOS/Linux (iOS builds), the default in-tree bin/obj folders are kept.
+  -->
+  <PropertyGroup Condition="'$(LOCALAPPDATA)' != ''">
+    <FraisCasBuildRoot>$(LOCALAPPDATA)\FraisCAS\build\$(MSBuildProjectName)\</FraisCasBuildRoot>
+    <BaseOutputPath>$(FraisCasBuildRoot)bin\</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(FraisCasBuildRoot)obj\</BaseIntermediateOutputPath>
+    <!-- The SDK only excludes the redirected folders from item globbing: stale in-tree bin/obj folders from
+         earlier builds would otherwise be compiled (duplicate AssemblyInfo attributes). -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin\**;obj\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>

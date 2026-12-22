@@ -4,42 +4,119 @@ using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Core.Models;
 using FraisCAS.Core.Services;
 using FraisCAS.Services;
+using FraisCAS.Views;
 using static FraisCAS.Localization.LocalizationManager;
 
 namespace FraisCAS.ViewModels;
 
-/// <summary>Saisie d'une course : infos, personnes (chefs / voitures), voitures et autres frais.</summary>
+/// <summary>Course entry: details, people (leaders / cars), cars and other expenses.</summary>
+/// <param name="courses">The course store.</param>
+/// <param name="sectionStore">The section store, used to list the sections to choose from.</param>
+/// <param name="contacts">The service picking people from the address book.</param>
 public partial class CourseEditViewModel(CourseStore courses, SectionStore sectionStore, ContactPickerService contacts)
     : ObservableObject, IQueryAttributable
 {
+    /// <summary>The course being edited (model updated live by the bindings).</summary>
     private Course _course = new();
+
+    /// <summary>True while the course is being loaded, to ignore change callbacks triggered by the initial values.</summary>
     private bool _loading;
 
+    /// <summary>Serializes saves so that two writes never race on the same file.</summary>
+    private readonly SemaphoreSlim _saveLock = new(1, 1);
+
+    /// <summary>Cancels the pending delayed save when a newer change arrives.</summary>
+    private CancellationTokenSource? _pendingSave;
+
+    /// <summary>Delay before an automatic save, so that typing produces one write instead of one per key.</summary>
+    private static readonly TimeSpan AutoSaveDelay = TimeSpan.FromMilliseconds(600);
+
+    /// <summary>Gets all people of the course.</summary>
     public ObservableCollection<PersonItemViewModel> People { get; } = [];
+
+    /// <summary>Gets the leaders of the course (subset of <see cref="People"/>), used as payers of leader expenses.</summary>
     public ObservableCollection<PersonItemViewModel> Leaders { get; } = [];
+
+    /// <summary>Gets the car expenses.</summary>
     public ObservableCollection<ExpenseItemViewModel> Cars { get; } = [];
+
+    /// <summary>Gets the expenses other than cars.</summary>
     public ObservableCollection<ExpenseItemViewModel> OtherExpenses { get; } = [];
+
+    /// <summary>Gets the sections the user can choose from.</summary>
     public ObservableCollection<Section> Sections { get; } = [];
 
+    /// <summary>Gets the cost parameters copied into the course.</summary>
     public CostParameters Parameters => _course.Parameters;
 
+    /// <summary>Title of the course.</summary>
     [ObservableProperty] private string title = "";
-    [ObservableProperty] private DateTime? date = DateTime.Today; // DatePicker.Date est nullable depuis .NET 10
+
+    /// <summary>Date of the course.</summary>
+    [ObservableProperty] private DateTime? date = DateTime.Today; // DatePicker.Date is nullable since .NET 10
+
+    /// <summary>Free-text notes.</summary>
     [ObservableProperty] private string notes = "";
+
+    /// <summary>Section whose parameters apply to the course.</summary>
     [ObservableProperty] private Section? selectedSection;
+
+    /// <summary>Formatted total of all expenses.</summary>
     [ObservableProperty] private string totalText = "";
+
+    /// <summary>Formatted share of one participant (empty when there is no participant).</summary>
     [ObservableProperty] private string perParticipantText = "";
+
+    /// <summary>Summary of the applied parameters (rate per km, overnight cap).</summary>
     [ObservableProperty] private string parametersText = "";
+
+    /// <summary>Whether the course has at least one person.</summary>
     [ObservableProperty] private bool hasPeople;
+
+    /// <summary>Whether the course has at least one car.</summary>
     [ObservableProperty] private bool hasCars;
+
+    /// <summary>Whether the course has at least one expense other than a car.</summary>
     [ObservableProperty] private bool hasOtherExpenses;
 
+    /// <summary>Number of days of the course, as entered.</summary>
+    [ObservableProperty] private string days = "1";
+
+    /// <summary>Whether participants owe the contribution per day (technical course, Neuchâtel art. 9).</summary>
+    [ObservableProperty] private bool participantContribution = true;
+
+    /// <summary>Whether the section reimburses the leaders (shows the days and the contribution).</summary>
+    [ObservableProperty] private bool isSectionReimbursing;
+
+    /// <summary>Caption of the contribution checkbox, with the section's amount per day.</summary>
+    [ObservableProperty] private string contributionText = "";
+
+    /// <summary>Receives the Shell navigation parameters and loads the course given by "id".</summary>
+    /// <param name="query">The navigation query parameters.</param>
+    /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id))
+        if (!query.TryGetValue("id", out var raw) || !Guid.TryParse(raw?.ToString(), out var id)) return;
+        // Shell calls this again with the same query when the page reappears (e.g. after the modal person
+        // form is closed). Reloading would rebuild the lists from disk and drop edits made on the old items.
+        if (_loadedId == id) return;
+        _loadedId = id;
+        try
+        {
             await LoadAsync(id);
+        }
+        catch (Exception ex)
+        {
+            MauiProgram.LogCrash(ex); // async void: a storage error must not close the app
+        }
     }
 
+    /// <summary>Identifier of the course already loaded in this view model, or null before the first load.</summary>
+    private Guid? _loadedId;
+
+    /// <summary>Loads a course (or starts a new one with this identifier) and fills the collections.</summary>
+    /// <param name="id">The course identifier.</param>
+    /// <returns>A task that completes when the course is loaded and the totals are computed.</returns>
     private async Task LoadAsync(Guid id)
     {
         _loading = true;
@@ -51,6 +128,8 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Title = _course.Title;
         Date = _course.Date;
         Notes = _course.Notes ?? "";
+        Days = Math.Max(1, _course.Days).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        ParticipantContribution = _course.ParticipantContribution;
         SelectedSection = Sections.FirstOrDefault(s => s.Id == _course.SectionId);
 
         People.Clear();
@@ -62,6 +141,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
             if (p.IsLeader) Leaders.Add(vm);
         }
 
+        // People must be loaded first: expense items resolve their payer from People.
         Cars.Clear();
         OtherExpenses.Clear();
         foreach (var e in _course.Expenses)
@@ -75,20 +155,48 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
-    // ----- Infos -----
+    // ----- Details -----
 
-    partial void OnTitleChanged(string value) => _course.Title = value;
-    partial void OnDateChanged(DateTime? value) => _course.Date = value ?? DateTime.Today;
-    partial void OnNotesChanged(string value) => _course.Notes = value;
+    /// <summary>Copies the new title to the model.</summary>
+    /// <param name="value">The new title.</param>
+    partial void OnTitleChanged(string value) { _course.Title = value; ScheduleSave(); }
 
+    /// <summary>Copies the new date to the model (today if the picker is cleared).</summary>
+    /// <param name="value">The new date.</param>
+    partial void OnDateChanged(DateTime? value) { _course.Date = value ?? DateTime.Today; ScheduleSave(); }
+
+    /// <summary>Copies the new notes to the model.</summary>
+    /// <param name="value">The new notes.</param>
+    partial void OnNotesChanged(string value) { _course.Notes = value; ScheduleSave(); }
+
+    /// <summary>Copies the number of days to the model (positive integers only; other input is ignored).</summary>
+    /// <param name="value">The entered text.</param>
+    partial void OnDaysChanged(string value)
+    {
+        if (int.TryParse(value, out var n) && n >= 1) { _course.Days = n; Recalculate(); }
+    }
+
+    /// <summary>Copies the contribution flag to the model and recomputes.</summary>
+    /// <param name="value">The new value.</param>
+    partial void OnParticipantContributionChanged(bool value) { _course.ParticipantContribution = value; Recalculate(); }
+
+    /// <summary>Toggles the contribution flag (tap on its caption).</summary>
+    [RelayCommand]
+    private void ToggleParticipantContribution() => ParticipantContribution = !ParticipantContribution;
+
+    /// <summary>
+    /// Applies the parameters of a newly chosen section. Selecting the same section again (or the
+    /// initial selection while loading) keeps the course's own copy of the parameters.
+    /// </summary>
+    /// <param name="value">The selected section.</param>
     partial void OnSelectedSectionChanged(Section? value)
     {
         if (!_loading && value is not null && value.Id != _course.SectionId)
-            _course.ApplySection(value); // nouvelle copie des paramètres de la section
+            _course.ApplySection(value); // new copy of the section parameters
         Recalculate();
     }
 
-    /// <summary>Recharge les paramètres actuels de la section (s'ils ont changé depuis la création de la course).</summary>
+    /// <summary>Reloads the current section parameters (if they changed since the course was created).</summary>
     [RelayCommand]
     private void ReloadSectionParameters()
     {
@@ -97,15 +205,19 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
-    // ----- Personnes -----
+    // ----- People -----
 
+    /// <summary>Opens the person form (name, phone, e-mail) and adds the person entered.</summary>
+    /// <returns>A task that completes when the form is closed.</returns>
     [RelayCommand]
     private async Task AddPersonAsync()
     {
-        var name = await Dialogs.PromptAsync(T("People_Add"), T("People_NamePrompt"));
-        if (name is not null) AddPerson(new Person { Name = name });
+        var form = await PersonEditPage.ShowAsync(T("People_Add"));
+        if (form is not null) AddPerson(new Person { Name = form.Name, Phone = form.Phone, Email = form.Email });
     }
 
+    /// <summary>Adds a person picked from the address book, unless a person with the same name already exists.</summary>
+    /// <returns>A task that completes when the person is added or an alert has been shown.</returns>
     [RelayCommand]
     private async Task AddFromContactsAsync()
     {
@@ -113,9 +225,20 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             var person = await contacts.PickAsync();
             if (person is null) return;
-            if (People.Any(p => string.Equals(p.Name, person.Name, StringComparison.CurrentCultureIgnoreCase)))
+            var existing = People.FirstOrDefault(p => string.Equals(p.Name, person.Name, StringComparison.CurrentCultureIgnoreCase));
+            if (existing is not null)
             {
-                await Dialogs.AlertAsync(T("People_Add"), T("People_AlreadyThere", person.Name));
+                // Same name already in the course (typically typed by hand): complete its missing phone/e-mail
+                // instead of adding a duplicate. Leader/car flags and existing values are left untouched.
+                if (existing.CompleteContact(person.Phone, person.Email))
+                {
+                    ScheduleSave();
+                    await Dialogs.AlertAsync(T("People_Add"), T("People_ContactCompleted", existing.Name));
+                }
+                else
+                {
+                    await Dialogs.AlertAsync(T("People_Add"), T("People_AlreadyThere", person.Name));
+                }
                 return;
             }
             AddPerson(person);
@@ -124,15 +247,24 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             await Dialogs.AlertAsync(T("People_FromContacts"), T("People_ContactsDenied"));
         }
+        // The contacts picker is not implemented on every platform/device: report it instead of crashing.
         catch (Exception ex) when (ex is FeatureNotSupportedException or NotImplementedException or NotSupportedException)
         {
             await Dialogs.AlertAsync(T("People_FromContacts"), T("People_ContactsUnavailable"));
         }
+        catch (Exception ex)
+        {
+            // Any other failure of the platform picker must not crash the app (commands rethrow on the UI thread).
+            MauiProgram.LogCrash(ex);
+            await Dialogs.AlertAsync(T("People_FromContacts"), T("People_ContactsUnavailable"));
+        }
     }
 
+    /// <summary>Adds a person to the course and to the lists.</summary>
+    /// <param name="person">The person to add.</param>
     private void AddPerson(Person person)
     {
-        // La première personne saisie est en général le chef de course.
+        // The first person entered is usually the tour leader.
         person.IsLeader = People.Count == 0;
         _course.People.Add(person);
         var vm = new PersonItemViewModel(person, this);
@@ -141,13 +273,25 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
+    /// <summary>Opens the person form to change a person's name, phone and e-mail.</summary>
+    /// <param name="person">The person to edit.</param>
+    /// <returns>A task that completes when the form is closed.</returns>
     [RelayCommand]
     private async Task EditPersonAsync(PersonItemViewModel person)
     {
-        var name = await Dialogs.PromptAsync(T("People_Rename"), T("People_NamePrompt"), person.Name);
-        if (name is not null) person.Name = name;
+        var form = await PersonEditPage.ShowAsync(T("People_Rename"), person.Name, person.Person.Phone, person.Person.Email);
+        if (form is null) return;
+        person.Name = form.Name;
+        person.SetContact(form.Phone, form.Email);
+        ScheduleSave();
     }
 
+    /// <summary>
+    /// Removes a person after confirmation, together with their car; other expenses they paid
+    /// are kept but lose their payer.
+    /// </summary>
+    /// <param name="person">The person to remove.</param>
+    /// <returns>A task that completes when the person is removed or the user cancelled.</returns>
     [RelayCommand]
     private async Task RemovePersonAsync(PersonItemViewModel person)
     {
@@ -163,11 +307,14 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
+    /// <summary>Called when a person's name changes, to refresh the expense titles showing it.</summary>
     internal void OnPeopleChanged()
     {
         foreach (var e in Cars.Concat(OtherExpenses)) e.Refresh();
     }
 
+    /// <summary>Called when a person's leader flag changes: updates <see cref="Leaders"/> and the totals.</summary>
+    /// <param name="person">The person whose flag changed.</param>
     internal void OnLeaderChanged(PersonItemViewModel person)
     {
         if (_loading) return;
@@ -176,7 +323,9 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
-    /// <summary>Cocher « voiture » ajoute la voiture de la personne ; décocher la retire.</summary>
+    /// <summary>Ticking "car" adds the person's car; unticking removes it.</summary>
+    /// <param name="person">The person whose car flag changed.</param>
+    /// <param name="hasCar">The new value of the flag.</param>
     internal void OnHasCarChanged(PersonItemViewModel person, bool hasCar)
     {
         if (_loading) return;
@@ -194,30 +343,35 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
+    /// <summary>Updates every person's "car" checkbox from the car list, without adding or removing cars.</summary>
     private void SyncCarFlags()
     {
         foreach (var p in People)
             p.SetHasCarSilently(Cars.Any(c => c.Expense.PayerId == p.Person.Id));
     }
 
-    // ----- Frais -----
+    // ----- Expenses -----
 
+    /// <summary>Asks for the kind of expense and adds it (cars are added through the people's "car" checkbox).</summary>
+    /// <returns>A task that completes when the expense is added or the user cancelled.</returns>
     [RelayCommand]
     private async Task AddExpenseAsync()
     {
-        var kinds = new[] { ExpenseKind.LeaderOvernight, ExpenseKind.LeaderPublicTransport, ExpenseKind.Guide, ExpenseKind.Other };
+        var kinds = new[] { ExpenseKind.LeaderOvernight, ExpenseKind.LeaderPublicTransport, ExpenseKind.LeaderLift, ExpenseKind.Guide, ExpenseKind.Other };
         var choice = await Dialogs.ChooseAsync(T("Expenses_Add"), null, kinds.Select(ExpenseItemViewModel.KindName).ToArray());
         if (choice is null) return;
+        // The action sheet returns the button text: map it back to the kind.
         var kind = kinds.First(k => ExpenseItemViewModel.KindName(k) == choice);
 
         Expense expense = kind switch
         {
             ExpenseKind.LeaderOvernight => new LeaderOvernightExpense { Nights = 1 },
             ExpenseKind.LeaderPublicTransport => new LeaderPublicTransportExpense(),
+            ExpenseKind.LeaderLift => new LeaderLiftExpense(),
             ExpenseKind.Guide => new GuideExpense(),
             _ => new OtherExpense(),
         };
-        // Payeur par défaut : le premier chef de course (c'est souvent lui qui avance les frais).
+        // Default payer: the first leader (they usually advance the costs).
         expense.PayerId = (Leaders.FirstOrDefault() ?? People.FirstOrDefault())?.Person.Id;
 
         _course.Expenses.Add(expense);
@@ -225,6 +379,9 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
+    /// <summary>Removes an expense after confirmation.</summary>
+    /// <param name="item">The expense to remove.</param>
+    /// <returns>A task that completes when the expense is removed or the user cancelled.</returns>
     [RelayCommand]
     private async Task RemoveExpenseAsync(ExpenseItemViewModel item)
     {
@@ -234,6 +391,8 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
+    /// <summary>Removes an expense from the course and the lists, and updates the "car" checkboxes.</summary>
+    /// <param name="item">The expense to remove.</param>
     private void RemoveExpense(ExpenseItemViewModel item)
     {
         _course.Expenses.Remove(item.Expense);
@@ -242,38 +401,75 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         SyncCarFlags();
     }
 
-    // ----- Calcul / navigation -----
+    // ----- Computation / navigation -----
 
+    /// <summary>Recomputes the totals and summary texts, and refreshes every expense item.</summary>
     public void Recalculate()
     {
         if (_loading) return;
 
         var settlement = SettlementCalculator.Compute(_course);
         TotalText = Money.Format(settlement.Total);
-        var participantShare = settlement.Balances.Where(b => !b.Person.IsLeader).Select(b => b.Share).DefaultIfEmpty(0).Max();
-        PerParticipantText = settlement.ParticipantCount > 0
-            ? T("Course_PerParticipant", Money.Format(Money.Round(participantShare, Parameters.RoundingStep)))
-            : "";
+        PerParticipantText = ParameterTexts.PerParticipant(settlement, Parameters.RoundingStep);
 
         var p = Parameters;
-        ParametersText = T("Course_ParametersSummary", Money.FormatNumber(p.RatePerKm),
-            p.MaxOvernightPerNight > 0 ? Money.FormatNumber(p.MaxOvernightPerNight) : T("Common_NoLimit"));
+        ParametersText = ParameterTexts.Summary(p);
+        IsSectionReimbursing = p.SectionReimbursesLeaders;
+        ContributionText = T("Course_Contribution", Money.Format(p.ContributionPerDay));
 
         HasPeople = People.Count > 0;
         HasCars = Cars.Count > 0;
         HasOtherExpenses = OtherExpenses.Count > 0;
         foreach (var e in Cars.Concat(OtherExpenses)) e.Refresh();
+
+        // Every change goes through here: persist it, since mobile apps can be killed without
+        // ever leaving the page (saving only in OnDisappearing lost data).
+        ScheduleSave();
     }
 
+    /// <summary>Saves the course shortly after the last change (debounced), ignoring errors of a cancelled save.</summary>
+    private async void ScheduleSave()
+    {
+        if (_loading) return;
+        _pendingSave?.Cancel();
+        var cts = _pendingSave = new CancellationTokenSource();
+        try
+        {
+            await Task.Delay(AutoSaveDelay, cts.Token);
+            await SaveAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer change rescheduled the save.
+        }
+        catch (Exception ex)
+        {
+            // async void: never let a storage error crash the app; it is retried on the next change.
+            MauiProgram.LogCrash(ex);
+        }
+    }
+
+    /// <summary>Saves the course (ignored while loading).</summary>
+    /// <returns>A task that completes when the course is saved.</returns>
     [RelayCommand]
     public async Task SaveAsync()
     {
         if (_loading) return;
-        // Ordre de sauvegarde : voitures puis autres frais, comme à l'écran.
-        _course.Expenses = Cars.Concat(OtherExpenses).Select(e => e.Expense).ToList();
-        await courses.SaveAsync(_course);
+        await _saveLock.WaitAsync();
+        try
+        {
+            // Save order: cars, then other expenses, as on screen.
+            _course.Expenses = Cars.Concat(OtherExpenses).Select(e => e.Expense).ToList();
+            await courses.SaveAsync(_course);
+        }
+        finally
+        {
+            _saveLock.Release();
+        }
     }
 
+    /// <summary>Saves the course and navigates to its settlement.</summary>
+    /// <returns>A task that completes when the navigation is done.</returns>
     [RelayCommand]
     private async Task ShowSettlementAsync()
     {

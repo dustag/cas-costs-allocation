@@ -1,14 +1,18 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Localization;
 using FraisCAS.Services;
 
 namespace FraisCAS.ViewModels;
 
-/// <summary>Application settings: language and version information.</summary>
+/// <summary>Application settings: language, feedback links and version information.</summary>
 public partial class SettingsViewModel : ObservableObject
 {
     /// <summary>Language codes, in the same order as <see cref="Languages"/> ("" = system language).</summary>
     private static readonly string[] Codes = ["", "fr", "de", "it"];
+
+    /// <summary>The public GitHub repository of the application.</summary>
+    private const string RepositoryUrl = "https://github.com/dustag/cas-costs-allocation";
 
     /// <summary>The settings service where the language is saved.</summary>
     private readonly SettingsService _settings;
@@ -38,5 +42,32 @@ public partial class SettingsViewModel : ObservableObject
         if (value < 0 || value >= Codes.Length) return;
         _settings.Language = Codes[value];
         LocalizationManager.Instance.SetLanguage(Codes[value]);
+    }
+
+    /// <summary>Opens the GitHub bug report form, with the version and platform filled in.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task ReportBugAsync() => OpenNewIssueAsync("bug_report.yml");
+
+    /// <summary>Opens the GitHub request form (e.g. the rules of another section), with the version and platform filled in.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task RequestFeatureAsync() => OpenNewIssueAsync("feature_request.yml");
+
+    /// <summary>Opens the GitHub repository in the browser.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task OpenRepositoryAsync() => Launcher.Default.TryOpenAsync(new Uri(RepositoryUrl));
+
+    /// <summary>Opens a GitHub issue form of .github/ISSUE_TEMPLATE, with its "version" field filled in.</summary>
+    /// <param name="template">The file name of the issue form (its labels are set by the form).</param>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    private Task OpenNewIssueAsync(string template)
+    {
+        // GitHub fills an issue form field from the query parameter named after its id.
+        var version = $"{Version} · {DeviceInfo.Current.Platform} {DeviceInfo.Current.VersionString}";
+        var url = $"{RepositoryUrl}/issues/new?template={template}&version={Uri.EscapeDataString(version)}";
+        // TryOpenAsync rather than OpenAsync: the button simply does nothing when no browser is available.
+        return Launcher.Default.TryOpenAsync(new Uri(url));
     }
 }

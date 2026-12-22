@@ -26,7 +26,7 @@
     <Copyright>© 2026 Antoine Gardiol</Copyright>
     <!-- No separator inside the last segment: Android rejects '-' and iOS rejects '_' in application ids. -->
     <ApplicationId>ch.dustag.cascostsallocation</ApplicationId>
-    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationDisplayVersion>0.1.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>

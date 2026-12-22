@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a problem or a wrong amount in the app.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. You may write in French, German, Italian or English.
+        Please remove names, phone numbers and e-mail addresses from screenshots.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem. For a wrong amount, give the amount you expected and how you computed it.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The course (cars, km, people, expenses) and what you tapped.
+      placeholder: |
+        1. Create a course with ...
+        2. Tap ...
+        3. See ...
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: The section whose settings were used (e.g. Yverdon, Neuchâtel).
+  - type: input
+    id: version
+    attributes:
+      label: App version and platform
+      description: Filled in by the app's "Report a problem" button; otherwise see Settings › About.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag images here.

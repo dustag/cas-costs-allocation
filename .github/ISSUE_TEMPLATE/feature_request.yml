@@ -1,0 +1,43 @@
+name: Feature or adaptation request
+description: Ask for the rules of your section, a new expense type or another improvement.
+title: "[Request] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your suggestion. You may write in French, German, Italian or English.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of request
+      options:
+        - Rules of my section
+        - New expense type
+        - Settlement or sharing
+        - Translation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What would you like?
+      description: Describe the need and, if possible, an example with amounts.
+    validations:
+      required: true
+  - type: input
+    id: section
+    attributes:
+      label: Section
+      description: The section concerned, if any.
+  - type: input
+    id: rules
+    attributes:
+      label: Link to the rules
+      description: For the rules of a section, a link to its regulation (PDF or web page), with the article numbers.
+  - type: input
+    id: version
+    attributes:
+      label: App version and platform
+      description: Filled in by the app's "Request an adaptation" button.

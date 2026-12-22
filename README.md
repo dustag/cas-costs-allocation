@@ -132,6 +132,12 @@ adb shell run-as ch.dustag.cascostsallocation cat files/selftest/selftest.log
 
 Crashes are logged to `crash.log`, in the app's data folder.
 
+## Feedback
+
+Report a problem or ask for an adaptation (for example the rules of your section) by opening an
+[issue](https://github.com/dustag/cas-costs-allocation/issues/new/choose). The two issue forms are in
+`.github/ISSUE_TEMPLATE`. The buttons in Settings › Feedback open them, with the app version and platform already filled in.
+
 ## Known limitations
 
 - **TWINT** has no public API for payments between individuals: a transfer or money request cannot be prefilled.

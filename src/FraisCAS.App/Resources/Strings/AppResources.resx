@@ -107,6 +107,11 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcule la répartition des frais de course : voitures, nuitées et transports des CdC, guide et autres frais.</value></data>
   <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, ni publiée ni soutenue par le Club Alpin Suisse CAS ou ses sections. Les montants sont calculés à titre indicatif d’après les paramètres saisis : vérifiez-les, ainsi que le règlement de votre section, avant de les communiquer. L’application est fournie « en l’état », sans aucune garantie ; l’auteur décline toute responsabilité pour les erreurs de calcul, les paiements effectués ou les pertes de données. TWINT est une marque de TWINT SA, qui n’est pas associée à cette application. Vos données restent sur votre appareil.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tous droits réservés.</value></data>
+  <data name="Settings_Feedback" xml:space="preserve"><value>Commentaires</value></data>
+  <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problème, une erreur de calcul ou le règlement de votre section à intégrer ? Ouvrez un ticket sur GitHub (compte gratuit requis).</value></data>
+  <data name="Settings_ReportBug" xml:space="preserve"><value>Signaler un problème</value></data>
+  <data name="Settings_RequestFeature" xml:space="preserve"><value>Demander une adaptation</value></data>
+  <data name="Settings_SourceCode" xml:space="preserve"><value>Code source sur GitHub</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du téléphone</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Réglages</value></data>

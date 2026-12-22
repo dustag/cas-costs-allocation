@@ -1,7 +1,8 @@
 # Builds and tests the app on every push and pull request.
 # - test:    unit tests of the cost calculator (FraisCAS.Core).
 # - windows: unpackaged, self-contained Windows build (artifact: a folder with FraisCAS.App.exe).
-# - android: release APK signed with the debug key (artifact: an APK to sideload).
+# - android: release APK to sideload and AAB for Google Play, signed with the upload key stored in the
+#            repository secrets (debug key when the secrets are missing, e.g. pull requests from forks).
 # - ios:     compiles the iOS code on Windows (no Mac, no Apple account); not a full iOS build yet.
 name: Build
 
@@ -80,17 +81,43 @@ jobs:
           dotnet build ${{ env.PROJECT }} -f net11.0-android -p:AppTargetFramework=net11.0-android
           -t:InstallAndroidDependencies
           -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=True
-      # Without a configured keystore, the release APK is signed with the debug key: fine for
-      # sideloading, not for the Play Store.
+      # Signs with the Play upload key when the four ANDROID_* secrets are set (see README, "Android
+      # signing"). Without them (e.g. a pull request from a fork), the APK and AAB are signed with
+      # the debug key: fine for sideloading, refused by Google Play.
       - name: Publish
-        run: >
-          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android -p:AppTargetFramework=net11.0-android
-          -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AndroidPackageFormats=apk
-          -o publish/android
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          signing=()
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            keystore="$RUNNER_TEMP/upload.keystore"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+            # The env: prefix makes the build read the passwords from the environment, so that
+            # they never appear on the command line or in the build log.
+            signing=(-p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$keystore"
+                     -p:AndroidSigningKeyAlias="$ANDROID_KEY_ALIAS"
+                     -p:AndroidSigningStorePass=env:ANDROID_KEYSTORE_PASSWORD
+                     -p:AndroidSigningKeyPass=env:ANDROID_KEY_PASSWORD)
+          else
+            echo "::warning::No Android signing secrets: the APK and AAB are signed with the debug key."
+          fi
+          # %3B is an escaped ';' (a list of formats in a single MSBuild property).
+          dotnet publish ${{ env.PROJECT }} -c Release -f net11.0-android -p:AppTargetFramework=net11.0-android \
+            -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AndroidPackageFormats=aab%3Bapk \
+            "${signing[@]}" -o publish/android
+          rm -f "$RUNNER_TEMP/upload.keystore"
       - uses: actions/upload-artifact@v6
         with:
           name: FraisCAS-android
           path: publish/android/*-Signed.apk
+      # The bundle to upload to the Play Console.
+      - uses: actions/upload-artifact@v6
+        with:
+          name: FraisCAS-android-aab
+          path: publish/android/*-Signed.aab
 
   # Compiles the iOS code (C# only) without a Mac. A full iOS build needs the iOS SDK of Xcode 27.3,
   # which the hosted macOS runners do not have yet. Once they do, run on macOS and replace the two

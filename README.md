@@ -109,11 +109,34 @@ iOS needs a Mac with Xcode, locally; without a Mac, GitHub Actions builds it (se
 - **test**: unit tests of the calculator;
 - **windows**: unpackaged, self-contained build, published as the `FraisCAS-windows-x64` artifact
   (unzip and run `FraisCAS.App.exe`);
-- **android**: release APK signed with the debug key, published as the `FraisCAS-android` artifact
-  (to sideload, not for the Play Store);
+- **android**: release APK (`FraisCAS-android` artifact, to sideload) and Android App Bundle
+  (`FraisCAS-android-aab` artifact, to upload to the Play Console), signed with the upload key
+  (see "Android signing" below), or with the debug key when the secrets are missing;
 - **ios**: compiles the iOS code (C# only) on a Windows runner. A full iOS build needs Xcode 27.3, which the
   GitHub macOS runners do not have yet. Installing on an iPhone (TestFlight) will also need an Apple Developer
   account, a certificate and a provisioning profile.
+
+### Android signing
+
+Google Play only accepts a bundle signed with your upload key. Create it once and keep the keystore and
+its passwords safe outside the repository (with Play App Signing, a lost upload key can be reset through
+the Play Console):
+
+```
+keytool -genkeypair -v -keystore upload.keystore -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then add four repository secrets (Settings › Secrets and variables › Actions):
+
+| Secret | Value |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | the keystore encoded in Base64 (`base64 -w0 upload.keystore`) |
+| `ANDROID_KEYSTORE_PASSWORD` | the keystore password |
+| `ANDROID_KEY_ALIAS` | the key alias (`upload` above) |
+| `ANDROID_KEY_PASSWORD` | the key password (same as the keystore password with a PKCS12 keystore) |
+
+Each upload to Google Play needs a higher build number: increase `ApplicationVersion` in
+`src/FraisCAS.App/FraisCAS.App.csproj`.
 
 ## UI self-test (Debug)
 

@@ -28,6 +28,12 @@ LANGS=("$@"); [ ${#LANGS[@]} -eq 0 ] && LANGS=(fr de it)
 declare -A WEISSMIES=([fr]="Traversée du Weissmies" [de]="Überschreitung Weissmies" [it]="Traversata del Weissmies")
 declare -A CHASSERON=([fr]="Le Chasseron en raquettes" [de]="Chasseron mit Schneeschuhen" [it]="Chasseron con le ciaspole")
 declare -A SETTLEMENT=([fr]="Décompte" [de]="Abrechnung" [it]="Conteggio")
+# Headings used as scrolling anchors (Resources/Strings: People_Heading, Cars_Heading,
+# Settlement_Balances, Settlement_SendHeading, Claim_Heading).
+declare -A PEOPLE=([fr]="Participants et CdC" [de]="Teilnehmende und Tourenleitung" [it]="Partecipanti e capigita")
+declare -A CARS=([fr]="Voitures" [de]="Autos" [it]="Auto")
+declare -A BALANCES=([fr]="Par personne" [de]="Pro Person" [it]="Per persona")
+declare -A SEND=([fr]="Envoyer le décompte" [de]="Abrechnung senden" [it]="Inviare il conteggio")
 declare -A CLAIM=([fr]="Décompte CdC pour la section (DropTour)" [de]="Abrechnung Tourenleitung für die Sektion (DropTour)" [it]="Conteggio capogita per la sezione (DropTour)")
 AROLLA="Pigne d'Arolla"
 
@@ -39,15 +45,15 @@ dump() {
   "$ADB" shell cat /sdcard/ui.xml > "$TMP/ui.xml"
 }
 
-# Prints "x y top" for the n-th (default 1) node whose text is $1, or nothing.
+# Prints "x y top" for the n-th (default 1, or "last") node whose text is $1, or nothing.
 find_text() {
   dump
   "$PY" - "$TMP/ui.xml" "$1" "${2:-1}" <<'PY'
 import re, sys
 xml = open(sys.argv[1], encoding="utf-8").read()
 nodes = [n for n in re.findall(r"<node [^>]*>", xml) if 'text="%s"' % sys.argv[2] in n]
-n = int(sys.argv[3]) - 1
-if len(nodes) > n:
+n = -1 if sys.argv[3] == "last" else int(sys.argv[3]) - 1
+if nodes and n < len(nodes):
     x1, y1, x2, y2 = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', nodes[n]).groups())
     print((x1 + x2) // 2, (y1 + y2) // 2, y1)
 PY
@@ -72,22 +78,32 @@ scroll() {
   sleep 1.5
 }
 
-# Scrolls until the node whose text is $1 starts at about y = $2.
+# Scrolls until the n-th ($3, default 1, or "last") node whose text is $1 starts at y = $2 (+/- 40 px).
+# Several short corrections rather than one swipe: Android shortens or extends swipes a little
+# (touch slop, inertia), and by a different amount on a slower emulator.
 scroll_to() {
-  local pos top
-  for _ in 1 2 3 4 5 6; do
-    pos=$(find_text "$1")
-    if [ -n "$pos" ]; then
-      top=$(echo "$pos" | cut -d' ' -f3)
-      [ "$top" -lt 2000 ] && { [ $((top - $2)) -gt 30 ] && scroll $((top - $2 > 1300 ? 1300 : top - $2)); return 0; }
-    fi
-    scroll 1200
+  local pos top d
+  for _ in $(seq 10); do
+    pos=$(find_text "$1" "${3:-1}")
+    if [ -z "$pos" ]; then scroll 1200; continue; fi
+    top=$(echo "$pos" | cut -d' ' -f3)
+    d=$((top - $2))
+    [ ${d#-} -le 40 ] && return 0
+    # Never more than 1300 px at a time, and downwards (negative d) for an overshoot.
+    [ $d -gt 1300 ] && d=1300
+    [ $d -lt -1300 ] && d=-1300
+    if [ $d -gt 0 ]; then scroll $d; else "$ADB" shell input swipe 540 500 540 $((500 - d)) 1200; sleep 1.5; fi
   done
-  echo "Not found on screen: $1" >&2; return 1
+  echo "Could not scroll to: $1" >&2; return 1
 }
 
-# Saves the screen as $1.
-shot() { "$ADB" exec-out screencap -p > "$1"; }
+# Saves the screen as $1. The status bar is reset first: on a freshly booted emulator, SystemUI can
+# ignore the demo commands sent at start-up (the real time then shows instead of 9:41).
+shot() {
+  status_bar
+  sleep 1
+  "$ADB" exec-out screencap -p > "$1"
+}
 
 # Copies $1 into the app's private folder $2 (run-as cannot read the computer's files directly).
 push_private() {
@@ -117,11 +133,14 @@ done
 "$ADB" shell wm size 1080x2160
 "$ADB" shell settings put global sysui_demo_allowed 1
 demo() { "$ADB" shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
-demo enter
-demo clock -e hhmm 0941
-demo battery -e level 100 -e plugged false
-demo network -e wifi show -e level 4 -e mobile hide
-demo notifications -e visible false
+status_bar() {
+  demo enter
+  demo clock -e hhmm 0941
+  demo battery -e level 100 -e plugged false
+  demo network -e wifi show -e level 4 -e mobile hide
+  demo notifications -e visible false
+}
+status_bar
 
 # --- Screenshots, one language at a time ------------------------------------------------------------
 
@@ -156,11 +175,12 @@ XML
   launch
   shot "$out/1-courses.png"
   tap_text "$AROLLA"
-  scroll 1170;                  shot "$out/2-people.png"
-  scroll 1300; scroll 1300;     shot "$out/3-cars.png"
-  tap_last "${SETTLEMENT[$L]}"; shot "$out/4-settlement.png"
-  scroll 1200;                  shot "$out/5-payments.png"
-  scroll 1200;                  shot "$out/6-share.png"
+  scroll_to "${PEOPLE[$L]}" 400;        shot "$out/2-people.png"
+  # "last": in Italian, "Auto" is also the label of the people's car check boxes, above the heading.
+  scroll_to "${CARS[$L]}" 420 last;     shot "$out/3-cars.png"
+  tap_last "${SETTLEMENT[$L]}";         shot "$out/4-settlement.png"
+  scroll_to "${BALANCES[$L]}" 650;      shot "$out/5-payments.png"
+  scroll_to "${SEND[$L]}" 1000;         shot "$out/6-share.png"
   "$ADB" shell input keyevent KEYCODE_BACK; sleep "$WAIT"
   "$ADB" shell input keyevent KEYCODE_BACK; sleep "$WAIT"
   tap_text "${WEISSMIES[$L]}"

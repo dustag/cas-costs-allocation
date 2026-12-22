@@ -1,85 +1,101 @@
 # Frais CAS
 
-Application .NET MAUI 11 (Android, iOS, Windows) pour répartir les frais d'une course ou d'un cours du CAS,
-selon l'art. 8 du règlement des courses (« Dispositions financières et défraiement »).
+A .NET MAUI 11 app (Android, iOS, Windows) that splits the costs of a Swiss Alpine Club (SAC/CAS) tour or course
+according to art. 8 of the tour rules ("Financial provisions and expenses").
 
-## Fonctions
+The app itself is available in French, German and Italian. Interface labels below are quoted in French.
 
-- **Courses** : chaque décompte est enregistré (un fichier JSON par course), peut être dupliqué ou supprimé.
-- **Personnes** : saisie libre ou depuis le carnet d'adresses ; cases « CdC » (chef de course), « Voiture » et « Autonome » (se rend au départ par ses propres moyens).
-  Le bouton « + Saisir une personne » ouvre un formulaire (nom, téléphone, e-mail).
-- **Frais** :
-  - voitures : km × indemnité de la section (0.50 CHF/km par défaut) + parking/péage ;
-  - nuitées des CdC, plafonnées par nuit selon la section (art. 8.4) ;
-  - transports publics des CdC, au demi-tarif (art. 8.3) ;
-  - guide de montagne ;
-  - autres frais, répartis entre les participants ou entre tous.
-- **Sections** : paramètres propres à chaque section (indemnité km, plafond nuitée, arrondi, CdC exonérés ou non, part des autonomes).
-  Ils sont copiés dans la course, pour que les anciens décomptes ne changent pas si la section est modifiée.
-- **Décompte** : détail, part par personne, remboursements (nombre minimal de virements, arrondis aux 5 ct.).
-- **Envoi** : image du décompte via la feuille de partage (WhatsApp, Messages, e-mail…), e-mail avec image jointe,
-  texte par WhatsApp ou SMS.
-- **TWINT** : copie le montant et ouvre l'app TWINT (voir limites ci-dessous).
-- **Langues** : français, allemand, italien (ou langue du téléphone).
-- **Style** : couleurs et police de sac-cas.ch (rouge `#E30613`, gris `#333333`/`#706F6F`, police Hind).
+## Features
 
-## Règles de calcul
+- **Courses (tours)**: each settlement is saved (one JSON file per tour) and can be duplicated or deleted.
+- **People**: typed in or picked from the address book; checkboxes « CdC » (tour leader), « Voiture » (car) and
+  « Autonome » (travels to the start on their own). The « + Saisir une personne » button opens a form
+  (name, phone, e-mail).
+- **Expenses**:
+  - cars: km × the section's rate (CHF 0.50/km by default) + parking/tolls;
+  - the leaders' overnight stays, capped per night by the section (art. 8.4);
+  - the leaders' public transport, at half-fare (art. 8.3);
+  - mountain guide;
+  - other expenses, split among the participants or among everyone.
+- **Sections**: parameters specific to each section (km rate, overnight cap, rounding, whether leaders are exempt,
+  car share of autonomous participants). They are copied into the tour, so older settlements do not change when the
+  section is edited.
+- **Settlement**: details, share per person, transfers (minimal number of payments, rounded to CHF 0.05).
+- **Sending**: image of the settlement through the share sheet (WhatsApp, Messages, e-mail…), e-mail with the
+  image attached, text by WhatsApp or SMS.
+- **TWINT**: copies the amount and opens the TWINT app (see limitations below).
+- **Languages**: French, German, Italian (or the device language).
+- **Style**: colours and font of sac-cas.ch (red `#E30613`, grey `#333333`/`#706F6F`, Hind font).
 
-1. Chaque frais est payé par une personne (le conducteur pour une voiture, le CdC pour ses frais).
-2. Il est réparti à parts égales entre les **participants** (les CdC sont exonérés, art. 8.3 et 8.4),
-   ou entre **tous** si la section le prévoit (voitures, guide) ou si le frais « autre » est configuré ainsi.
-3. **Autonome** (usage de nombreuses sections) : un participant qui se rend au départ par ses propres
-   moyens ne paie que sa part des frais de voiture des CdC. Les frais de voiture sont divisés par le nombre de
-   personnes du déplacement (CdC compris) ; chaque participant du déplacement paie sa part, et la part des CdC est
-   répartie entre tous les participants, y compris ceux venus par leurs propres moyens.
-   Exemple : 1 CdC et 5 participants en 2 voitures pour CHF 108.– et 1 participant par ses propres moyens :
-   18.– par personne du déplacement ; les 18.– du CdC sont répartis entre les 6 participants (3.– chacun).
-   Chaque participant du déplacement paie 21.–, celui venu par ses propres moyens 3.–.
-   Les autres frais des CdC (nuitées, transports publics) restent répartis entre tous les participants.
-   Réglage de section « Les autonomes paient leur part des voitures des CdC » (activé par défaut) : désactivé,
-   les autonomes ne paient rien pour les voitures et la part des CdC est répartie entre les participants du déplacement.
-4. Solde = montant avancé − part due. Les virements vont des débiteurs vers les créanciers.
+## Calculation rules
 
-## Ajouter un type de frais
+1. Each expense is paid by one person (the driver for a car, the leader for their own costs).
+2. It is split equally among the **participants** (leaders are exempt, art. 8.3 and 8.4), or among **everyone** if
+   the section says so (cars, guide) or if an "other" expense is set up that way.
+3. **Autonomous participants** (« Autonome », common practice in many sections): a participant who travels to the
+   start on their own only pays their part of the leaders' car costs. The car costs are divided by the number of
+   people travelling (leaders included); each travelling participant pays their share, and the leaders' share is
+   split among all participants, including the autonomous ones.
+   Example: 1 leader and 5 participants in 2 cars for CHF 108.– and 1 autonomous participant:
+   CHF 18.– per traveller; the leader's CHF 18.– is split among the 6 participants (CHF 3.– each).
+   Each travelling participant pays CHF 21.–, the autonomous one CHF 3.–.
+   The leaders' other costs (overnight stays, public transport) are still split among all participants.
+   Section setting « Les autonomes paient leur part des voitures des CdC » (on by default): when off, autonomous
+   participants pay nothing for the cars and the leaders' share is split among the travelling participants.
+4. Balance = amount advanced − share due. Transfers go from debtors to creditors.
 
-1. Ajouter une valeur à `ExpenseKind` et une classe dérivée de `Expense` dans
-   `src/FraisCAS.Core/Models/Expenses.cs`, avec son attribut `[JsonDerivedType]`.
-2. Ajouter le cas dans `CourseEditViewModel.AddExpenseAsync`, et dans `ExpenseItemViewModel` pour la saisie.
-3. Ajouter la clé `Kind_<Nom>` dans les trois fichiers `Resources/Strings/AppResources*.resx`.
+## Adding an expense type
 
-## Compiler
+1. Add a value to `ExpenseKind` and a class derived from `Expense` in `src/FraisCAS.Core/Models/Expenses.cs`,
+   with its `[JsonDerivedType]` attribute.
+2. Add the case to `CourseEditViewModel.AddExpenseAsync`, and to `ExpenseItemViewModel` for editing.
+3. Add the `Kind_<Name>` key to the three `Resources/Strings/AppResources*.resx` files.
 
-Prérequis : SDK .NET 11 et la charge de travail MAUI (`dotnet workload install maui`).
+## Building
+
+Requirements: .NET 11 SDK and the MAUI workload (`dotnet workload install maui`).
 
 ```powershell
-dotnet test tests/FraisCAS.Core.Tests                                  # tests du calcul
+dotnet test tests/FraisCAS.Core.Tests                                  # calculation tests
 dotnet build src/FraisCAS.App -f net11.0-windows10.0.19041.0 -t:Run   # Windows
-dotnet build src/FraisCAS.App -f net11.0-android -t:Run               # Android (émulateur ou appareil)
+dotnet build src/FraisCAS.App -f net11.0-android -t:Run               # Android (emulator or device)
 ```
 
-Sous Windows, le lancement de l'app packagée (MSIX) exige le **mode développeur** de Windows. Sans lui, lancer la
-version non packagée :
+On Windows, running the packaged app (MSIX) requires Windows **developer mode**. Without it, run the unpackaged
+build:
 
 ```powershell
 dotnet build src/FraisCAS.App -f net11.0-windows10.0.19041.0 -p:WindowsPackageType=None
 & "$env:LOCALAPPDATA\FraisCAS\build\FraisCAS.App\bin\Debug\net11.0-windows10.0.19041.0\win-x64\FraisCAS.App.exe"
 ```
 
-Sous Windows, `Directory.Build.props` place les dossiers `bin` et `obj` dans `%LOCALAPPDATA%\FraisCAS\build`,
-hors du dossier OneDrive, pour qu'ils ne soient pas synchronisés.
+On Windows, `Directory.Build.props` puts the `bin` and `obj` folders in `%LOCALAPPDATA%\FraisCAS\build`, outside
+the OneDrive folder, so that they are not synchronised.
 
-Android demande en plus le SDK Android et un JDK (Visual Studio les installe, ou
+Android also needs the Android SDK and a JDK (Visual Studio installs them, or
 `dotnet build src/FraisCAS.App -f net11.0-android -t:InstallAndroidDependencies -p:AcceptAndroidSDKLicenses=True`).
-Pour iOS, il faut un Mac avec Xcode (ou Visual Studio associé à un Mac).
+iOS needs a Mac with Xcode, locally; without a Mac, GitHub Actions builds it (see below).
 
-## Auto-test de l'interface (Debug)
+## Continuous integration
 
-Si la variable d'environnement `FRAISCAS_SELFTEST` contient un dossier, l'app (compilée en Debug) crée une course
-d'exemple, parcourt toutes les pages en français, allemand et italien, enregistre une image de chaque page et du
-décompte, écrit `selftest.log`, supprime la course d'exemple puis se ferme. Code : `src/FraisCAS.App/SelfTest.cs`.
+`.github/workflows/build.yml` runs on every push to `master`, on pull requests and on demand:
 
-Sur Android (pas de variable d'environnement possible), créer le fichier déclencheur puis lancer l'app ;
-les résultats sont dans `files/selftest` :
+- **test**: unit tests of the calculator;
+- **windows**: unpackaged, self-contained build, published as the `FraisCAS-windows-x64` artifact
+  (unzip and run `FraisCAS.App.exe`);
+- **android**: release APK signed with the debug key, published as the `FraisCAS-android` artifact
+  (to sideload, not for the Play Store);
+- **ios**: simulator build on a macOS runner with Xcode 27. It only checks that the app compiles: installing on
+  an iPhone (TestFlight) needs an Apple Developer account, a certificate and a provisioning profile.
+
+## UI self-test (Debug)
+
+If the `FRAISCAS_SELFTEST` environment variable contains a folder, the app (Debug build) creates a sample tour,
+visits every page in French, German and Italian, saves an image of each page and of the settlement, writes
+`selftest.log`, deletes the sample tour and exits. Code: `src/FraisCAS.App/SelfTest.cs`.
+
+On Android (no environment variable possible), create the trigger file and launch the app; the results are in
+`files/selftest`:
 
 ```bash
 adb shell run-as ch.dustag.cascostsallocation touch files/selftest.request
@@ -87,13 +103,14 @@ adb shell monkey -p ch.dustag.cascostsallocation -c android.intent.category.LAUN
 adb shell run-as ch.dustag.cascostsallocation cat files/selftest/selftest.log
 ```
 
-Les plantages sont journalisés dans `crash.log`, dans le dossier de données de l'app.
+Crashes are logged to `crash.log`, in the app's data folder.
 
-## Limites connues
+## Known limitations
 
-- **TWINT** n'offre pas d'API publique pour les paiements entre particuliers : impossible de pré-remplir un envoi
-  ou une demande d'argent. L'app copie le montant et ouvre TWINT (Android : app `ch.twint.payment` ; iOS : schémas
-  `twint-issuerN://`) ; l'utilisateur choisit ensuite « Envoyer » ou « Demander ». Les apps TWINT des banques ne sont
-  peut-être pas toutes détectées.
-- Sous Windows, l'image du décompte peut ne contenir que la partie visible à l'écran si la page défile (à vérifier).
-- Le plafond des nuitées n'est pas prérempli : saisissez le montant du programme annuel de votre section.
+- **TWINT** has no public API for payments between individuals: a transfer or money request cannot be prefilled.
+  The app copies the amount and opens TWINT (Android: `ch.twint.payment` app; iOS: `twint-issuerN://` schemes);
+  the user then picks "Send" or "Request". Not every bank's TWINT app may be detected.
+- On Windows, the settlement image may only contain the visible part of the screen if the page scrolls
+  (to be checked).
+- The overnight cap is not prefilled: enter the amount from your section's annual programme.
+- On Windows (unpackaged build), the address book is not available: « Depuis les contacts » shows a message.

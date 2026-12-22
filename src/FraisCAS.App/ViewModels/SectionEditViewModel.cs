@@ -41,6 +41,21 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
     /// <summary>Whether autonomous participants pay their part of the leaders' share of car costs.</summary>
     [ObservableProperty] private bool autonomousShareLeadersCarCosts;
 
+    /// <summary>Whether the section reimburses the leaders' costs (e.g. Neuchâtel).</summary>
+    [ObservableProperty] private bool sectionReimbursesLeaders;
+
+    /// <summary>Participants' contribution per day of a technical course, in CHF, as entered.</summary>
+    [ObservableProperty] private string contributionPerDay = "";
+
+    /// <summary>Casco per person riding in the cars, in CHF, as entered.</summary>
+    [ObservableProperty] private string cascoPerPerson = "";
+
+    /// <summary>Flat rate per leader overnight stay, in CHF, as entered.</summary>
+    [ObservableProperty] private string overnightFlatRate = "";
+
+    /// <summary>Maximum overnight reimbursement per leader and course, in CHF, as entered (empty = no maximum).</summary>
+    [ObservableProperty] private string maxOvernightPerPerson = "";
+
     /// <summary>Index of the selected rounding step in <see cref="RoundingSteps"/>.</summary>
     [ObservableProperty] private int roundingIndex;
 
@@ -77,6 +92,11 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         LeadersShareCarCosts = p.LeadersShareCarCosts;
         LeadersShareGuideCosts = p.LeadersShareGuideCosts;
         AutonomousShareLeadersCarCosts = p.AutonomousShareLeadersCarCosts;
+        SectionReimbursesLeaders = p.SectionReimbursesLeaders;
+        ContributionPerDay = Amount(p.ContributionPerDay);
+        CascoPerPerson = p.CascoPerPerson > 0 ? Amount(p.CascoPerPerson) : "";
+        OvernightFlatRate = Amount(p.OvernightFlatRate);
+        MaxOvernightPerPerson = p.MaxOvernightPerPerson > 0 ? Amount(p.MaxOvernightPerPerson) : "";
         // Unknown step (e.g. edited by hand): fall back to the first option.
         RoundingIndex = Math.Max(0, Array.IndexOf(RoundingSteps, p.RoundingStep));
         if (IsExisting) IsDefault = settings.DefaultSectionId == _section.Id;
@@ -92,7 +112,11 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
             await Dialogs.AlertAsync(T("Section_Title"), T("Section_NameRequired"));
             return;
         }
-        if (!Money.TryParse(RatePerKm, out var rate) || rate < 0 || !Money.TryParse(MaxOvernight, out var max) || max < 0)
+        if (!Money.TryParse(RatePerKm, out var rate) || rate < 0 || !Money.TryParse(MaxOvernight, out var max) || max < 0
+            || !Money.TryParse(ContributionPerDay, out var contribution) || contribution < 0
+            || !Money.TryParse(CascoPerPerson, out var casco) || casco < 0
+            || !Money.TryParse(OvernightFlatRate, out var flatRate) || flatRate < 0
+            || !Money.TryParse(MaxOvernightPerPerson, out var maxPerPerson) || maxPerPerson < 0)
         {
             await Dialogs.AlertAsync(T("Section_Title"), T("Section_InvalidNumber"));
             return;
@@ -108,12 +132,22 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
             LeadersShareGuideCosts = LeadersShareGuideCosts,
             AutonomousShareLeadersCarCosts = AutonomousShareLeadersCarCosts,
             RoundingStep = RoundingSteps[Math.Clamp(RoundingIndex, 0, RoundingSteps.Length - 1)],
+            SectionReimbursesLeaders = SectionReimbursesLeaders,
+            ContributionPerDay = contribution,
+            CascoPerPerson = casco,
+            OvernightFlatRate = flatRate,
+            MaxOvernightPerPerson = maxPerPerson,
         };
         await sections.SaveAsync(_section);
         if (IsDefault) settings.DefaultSectionId = _section.Id;
 
         await Shell.Current.GoToAsync("..");
     }
+
+    /// <summary>Formats an amount for an entry field ("5", "0.5", "70").</summary>
+    /// <param name="value">The amount in CHF.</param>
+    /// <returns>The amount with up to two decimals, invariant culture.</returns>
+    private static string Amount(decimal value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
     /// <summary>Deletes the section after confirmation and goes back.</summary>
     /// <returns>A task that completes when the section is deleted or the user cancelled.</returns>

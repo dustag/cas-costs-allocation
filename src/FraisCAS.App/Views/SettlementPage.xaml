@@ -104,6 +104,40 @@
                             </BindableLayout.ItemTemplate>
                         </VerticalStackLayout>
 
+                        <Label Text="{Binding CascoText}" IsVisible="{Binding CascoText, Converter={StaticResource IsNotEmpty}}"
+                               TextColor="{StaticResource SacText}" FontSize="13" Margin="0,4,0,0" />
+
+                        <!-- Claim to the section, laid out like the DropTour course report (section reimbursement mode). -->
+                        <VerticalStackLayout IsVisible="{Binding HasClaim}" Spacing="6" Margin="0,8,0,0">
+                            <Label Text="{loc:Translate Claim_Heading}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClaimLines}" Spacing="6">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:LineItem">
+                                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                            <VerticalStackLayout>
+                                                <Label Text="{Binding Label}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
+                                                <Label Text="{Binding Detail}" TextColor="{StaticResource SacTextMuted}" FontSize="12"
+                                                       IsVisible="{Binding Detail, Converter={StaticResource IsNotEmpty}}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                            <BoxView Color="{StaticResource SacText}" HeightRequest="1" />
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="{loc:Translate Claim_Total}" FontFamily="HindBold" TextColor="{StaticResource SacText}" />
+                                <Label Grid.Column="1" Text="{Binding ClaimTotalText}" FontFamily="HindBold" TextColor="{StaticResource SacRed}" />
+                            </Grid>
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClaimActions}" Spacing="2">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Label Text="{Binding .}" TextColor="{StaticResource SacText}" FontSize="13" />
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+
                         <Label Text="{Binding WarningText}" IsVisible="{Binding HasWarning}" TextColor="{StaticResource SacRed}" FontSize="13" />
                         <Label Text="{Binding ParametersText}" TextColor="{StaticResource SacTextMuted}" FontSize="11" Margin="0,8,0,0" />
                         <Label Text="{Binding GeneratedText}" TextColor="{StaticResource SacTextMuted}" FontSize="11" />

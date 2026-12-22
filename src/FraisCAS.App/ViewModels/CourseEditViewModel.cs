@@ -79,6 +79,18 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>Whether the course has at least one expense other than a car.</summary>
     [ObservableProperty] private bool hasOtherExpenses;
 
+    /// <summary>Number of days of the course, as entered.</summary>
+    [ObservableProperty] private string days = "1";
+
+    /// <summary>Whether participants owe the contribution per day (technical course, Neuchâtel art. 9).</summary>
+    [ObservableProperty] private bool participantContribution = true;
+
+    /// <summary>Whether the section reimburses the leaders (shows the days and the contribution).</summary>
+    [ObservableProperty] private bool isSectionReimbursing;
+
+    /// <summary>Caption of the contribution checkbox, with the section's amount per day.</summary>
+    [ObservableProperty] private string contributionText = "";
+
     /// <summary>Receives the Shell navigation parameters and loads the course given by "id".</summary>
     /// <param name="query">The navigation query parameters.</param>
     /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
@@ -116,6 +128,8 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Title = _course.Title;
         Date = _course.Date;
         Notes = _course.Notes ?? "";
+        Days = Math.Max(1, _course.Days).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        ParticipantContribution = _course.ParticipantContribution;
         SelectedSection = Sections.FirstOrDefault(s => s.Id == _course.SectionId);
 
         People.Clear();
@@ -154,6 +168,21 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>Copies the new notes to the model.</summary>
     /// <param name="value">The new notes.</param>
     partial void OnNotesChanged(string value) { _course.Notes = value; ScheduleSave(); }
+
+    /// <summary>Copies the number of days to the model (positive integers only; other input is ignored).</summary>
+    /// <param name="value">The entered text.</param>
+    partial void OnDaysChanged(string value)
+    {
+        if (int.TryParse(value, out var n) && n >= 1) { _course.Days = n; Recalculate(); }
+    }
+
+    /// <summary>Copies the contribution flag to the model and recomputes.</summary>
+    /// <param name="value">The new value.</param>
+    partial void OnParticipantContributionChanged(bool value) { _course.ParticipantContribution = value; Recalculate(); }
+
+    /// <summary>Toggles the contribution flag (tap on its caption).</summary>
+    [RelayCommand]
+    private void ToggleParticipantContribution() => ParticipantContribution = !ParticipantContribution;
 
     /// <summary>
     /// Applies the parameters of a newly chosen section. Selecting the same section again (or the
@@ -328,7 +357,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     [RelayCommand]
     private async Task AddExpenseAsync()
     {
-        var kinds = new[] { ExpenseKind.LeaderOvernight, ExpenseKind.LeaderPublicTransport, ExpenseKind.Guide, ExpenseKind.Other };
+        var kinds = new[] { ExpenseKind.LeaderOvernight, ExpenseKind.LeaderPublicTransport, ExpenseKind.LeaderLift, ExpenseKind.Guide, ExpenseKind.Other };
         var choice = await Dialogs.ChooseAsync(T("Expenses_Add"), null, kinds.Select(ExpenseItemViewModel.KindName).ToArray());
         if (choice is null) return;
         // The action sheet returns the button text: map it back to the kind.
@@ -338,6 +367,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             ExpenseKind.LeaderOvernight => new LeaderOvernightExpense { Nights = 1 },
             ExpenseKind.LeaderPublicTransport => new LeaderPublicTransportExpense(),
+            ExpenseKind.LeaderLift => new LeaderLiftExpense(),
             ExpenseKind.Guide => new GuideExpense(),
             _ => new OtherExpense(),
         };
@@ -384,6 +414,8 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
         var p = Parameters;
         ParametersText = ParameterTexts.Summary(p);
+        IsSectionReimbursing = p.SectionReimbursesLeaders;
+        ContributionText = T("Course_Contribution", Money.Format(p.ContributionPerDay));
 
         HasPeople = People.Count > 0;
         HasCars = Cars.Count > 0;

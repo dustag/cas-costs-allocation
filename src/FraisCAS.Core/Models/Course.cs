@@ -24,6 +24,15 @@ public sealed class Course
     /// <summary>Gets or sets a copy of the section parameters taken when the section was chosen.</summary>
     public CostParameters Parameters { get; set; } = new();
 
+    /// <summary>Gets or sets the number of days of the course (used for the participants' contribution per day).</summary>
+    public int Days { get; set; } = 1;
+
+    /// <summary>
+    /// Gets or sets whether participants owe the contribution per day, when the section reimburses the leaders.
+    /// Neuchâtel art. 9 only levies it on technical courses (mountaineering, ski touring, climbing, ice, T5–T6 hiking).
+    /// </summary>
+    public bool ParticipantContribution { get; set; } = true;
+
     /// <summary>Gets or sets the participants and leaders of the course.</summary>
     public List<Person> People { get; set; } = [];
 

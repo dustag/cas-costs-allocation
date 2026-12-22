@@ -96,7 +96,7 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Section_RatePerKm" xml:space="preserve"><value>Indemnité kilométrique (CHF/km)</value></data>
   <data name="Section_Rounding" xml:space="preserve"><value>Arrondi des remboursements</value></data>
   <data name="Section_Rules" xml:space="preserve"><value>Répartition</value></data>
-  <data name="Section_RulesHelp" xml:space="preserve"><value>Par défaut (art. 8.3 et 8.4), les frais de déplacement et de nuitée des CdC sont répartis entre les participants.</value></data>
+  <data name="Section_RulesHelp" xml:space="preserve"><value>Par défaut, les frais de déplacement et de nuitée des CdC sont répartis entre les participants.</value></data>
   <data name="Section_Title" xml:space="preserve"><value>Section</value></data>
   <data name="Sections_Add" xml:space="preserve"><value>Ajouter une section</value></data>
   <data name="Sections_DefaultChip" xml:space="preserve"><value>PAR DÉFAUT</value></data>
@@ -163,4 +163,38 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Settlement_SplitTravellers" xml:space="preserve"><value>÷ {0} personnes du déplacement, part CdC répartie aussi sur {1} participant(s) autonome(s)</value></data>
   <data name="Settlement_SplitTravellersEveryone" xml:space="preserve"><value>÷ {0} personnes du déplacement, rien pour {1} participant(s) autonome(s)</value></data>
   <data name="Section_AutonomousShareLeadersCar" xml:space="preserve"><value>Les autonomes paient leur part des voitures des CdC</value></data>
+  <data name="Kind_LeaderLift" xml:space="preserve"><value>Remontées mécaniques CdC (demi-tarif)</value></data>
+  <data name="Kind_Contribution" xml:space="preserve"><value>Contribution aux courses</value></data>
+  <data name="Kind_Casco" xml:space="preserve"><value>Casco (dégâts aux véhicules)</value></data>
+  <data name="Expense_LiftPlaceholder" xml:space="preserve"><value>Remontée, ex. Saas-Fee – Felskinn</value></data>
+  <data name="Expense_OvernightFlatDetail" xml:space="preserve"><value>{0} nuit(s) × {1} (forfait)</value></data>
+  <data name="Split_SectionReimburses" xml:space="preserve"><value>Remboursé au CdC par la section</value></data>
+  <data name="Section_Reimbursement" xml:space="preserve"><value>Défraiement des CdC</value></data>
+  <data name="Section_ReimbursesLeaders" xml:space="preserve"><value>Les frais des CdC sont remboursés par la section</value></data>
+  <data name="Section_ReimbursesHelp" xml:space="preserve"><value>Ex. section neuchâteloise. Les participants ne paient pas les frais des CdC : ils versent une contribution fixe au CdC principal, qui demande le remboursement à la section (décompte DropTour). Les voitures sont réparties entre toutes les personnes du déplacement, CdC compris.</value></data>
+  <data name="Section_ContributionPerDay" xml:space="preserve"><value>Contribution par participant et par jour (CHF)</value></data>
+  <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco par personne en voiture (CHF)</value></data>
+  <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Forfait par nuitée des CdC (CHF)</value></data>
+  <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum des nuitées par CdC et par course (CHF)</value></data>
+  <data name="Course_Days" xml:space="preserve"><value>Nombre de jours</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Course technique : contribution de {0} par participant et par jour</value></data>
+  <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · CdC défrayés par la section (nuitée {1}, contribution {2}/jour)</value></data>
+  <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} jour(s) × {2} participant(s)</value></data>
+  <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} personne(s) en voiture</value></data>
+  <data name="Claim_Heading" xml:space="preserve"><value>Décompte CdC pour la section (DropTour)</value></data>
+  <data name="Claim_Train" xml:space="preserve"><value>Train / bus (demi-tarif)</value></data>
+  <data name="Claim_Lifts" xml:space="preserve"><value>Remontées mécaniques (demi-tarif)</value></data>
+  <data name="Claim_Car" xml:space="preserve"><value>Voiture (part des CdC)</value></data>
+  <data name="Claim_Overnight" xml:space="preserve"><value>Hébergement</value></data>
+  <data name="Claim_OvernightCapped" xml:space="preserve"><value>limité à {0} par personne</value></data>
+  <data name="Claim_Casco" xml:space="preserve"><value>Casco encaissé</value></data>
+  <data name="Claim_Contributions" xml:space="preserve"><value>Déduction : contribution des participants</value></data>
+  <data name="Claim_Total" xml:space="preserve"><value>Total du décompte</value></data>
+  <data name="Claim_SectionPays" xml:space="preserve"><value>La section rembourse {1} à {0}.</value></data>
+  <data name="Claim_LeaderPays" xml:space="preserve"><value>{0} verse {1} à la section (mention « Contribution aux courses, {2} »).</value></data>
+  <data name="Claim_Payout" xml:space="preserve"><value>{0} verse {2} à {1} pour ses frais de CdC.</value></data>
+  <data name="Section_OtherSettings" xml:space="preserve"><value>Autres réglages</value></data>
+  <data name="Section_CascoHelp" xml:space="preserve"><value>Fonds « Dégâts aux véhicules » payé par chaque personne montée en voiture, CdC compris, et encaissé par le CdC pour la section. Vide : pas de Casco.</value></data>
+  <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
+  <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} verse {1} de Casco à la section.</value></data>
 </root>

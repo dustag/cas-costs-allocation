@@ -70,6 +70,21 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
     /// <summary>Gets the transfers to make.</summary>
     public ObservableCollection<TransferItem> Transfers { get; } = [];
 
+    /// <summary>Gets the lines of the claim to the section (DropTour headings), when the section reimburses the leaders.</summary>
+    public ObservableCollection<LineItem> ClaimLines { get; } = [];
+
+    /// <summary>Gets what remains to do after the claim: who pays whom (section, main leader, deputies).</summary>
+    public ObservableCollection<string> ClaimActions { get; } = [];
+
+    /// <summary>Whether a claim to the section is shown.</summary>
+    [ObservableProperty] private bool hasClaim;
+
+    /// <summary>Formatted total of the claim (negative: the main leader pays the section).</summary>
+    [ObservableProperty] private string claimTotalText = "";
+
+    /// <summary>Sentence telling who pays the Casco to the section, when there is no claim; empty otherwise.</summary>
+    [ObservableProperty] private string cascoText = "";
+
     /// <summary>Course title (or placeholder).</summary>
     [ObservableProperty] private string courseTitle = "";
 
@@ -163,10 +178,62 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         foreach (var t in s.Transfers) Transfers.Add(new TransferItem(t));
         HasTransfers = Transfers.Count > 0;
 
+        BuildClaim(s.Claim, p);
+        // Without a claim to the section, the Casco collected by the main leader is paid to the section separately.
+        CascoText = s.Claim is null && s.Casco > 0 && s.MainLeader is not null
+            ? T("Settlement_CascoToSection", s.MainLeader.Name, Money.Format(s.Casco))
+            : "";
+
         var warnings = s.Warnings.Select(w => T("Warning_" + w)).ToList();
         WarningText = string.Join("\n", warnings);
         HasWarning = warnings.Count > 0;
         OnPropertyChanged(nameof(GeneratedText));
+    }
+
+    /// <summary>
+    /// Fills the claim to the section, laid out like the "Coûts" form of the DropTour course report
+    /// (Neuchâtel art. 8): leaders' costs per heading, minus the Casco and contributions collected.
+    /// </summary>
+    /// <param name="claim">The claim, or null when the section does not reimburse the leaders.</param>
+    /// <param name="p">The cost parameters of the course.</param>
+    private void BuildClaim(SectionClaim? claim, CostParameters p)
+    {
+        ClaimLines.Clear();
+        ClaimActions.Clear();
+        HasClaim = claim is not null;
+        if (claim is null) return;
+
+        // One line per DropTour heading, with the amount of each leader in the detail; empty headings are left out.
+        void AddHeading(string label, Func<LeaderClaim, decimal> amount, string? note = null)
+        {
+            var total = claim.Leaders.Sum(amount);
+            if (total == 0) return;
+            var perLeader = string.Join(" · ", claim.Leaders.Where(l => amount(l) != 0)
+                .Select(l => $"{l.Leader.Name} {Money.FormatNumber(Math.Round(amount(l), 2))}"));
+            ClaimLines.Add(new LineItem(label, note is null ? perLeader : $"{perLeader} · {note}", Money.Format(Math.Round(total, 2))));
+        }
+        AddHeading(T("Claim_Train"), l => l.PublicTransport);
+        AddHeading(T("Claim_Lifts"), l => l.Lifts);
+        AddHeading(T("Claim_Car"), l => l.Car);
+        AddHeading(T("Claim_Overnight"), l => l.Overnight,
+            claim.Leaders.Any(l => l.OvernightCapped) ? T("Claim_OvernightCapped", Money.Format(p.MaxOvernightPerPerson)) : null);
+        if (claim.Casco > 0)
+            ClaimLines.Add(new LineItem(T("Claim_Casco"), "", Money.Format(-claim.Casco)));
+        if (claim.Contributions > 0)
+            ClaimLines.Add(new LineItem(T("Claim_Contributions"), "", Money.Format(-claim.Contributions)));
+
+        // The balance and the payments are rounded to the section step, like the transfers.
+        var balance = Money.Round(claim.Balance, p.RoundingStep);
+        ClaimTotalText = Money.Format(balance);
+        var main = claim.MainLeader.Name;
+        if (balance > 0) ClaimActions.Add(T("Claim_SectionPays", main, Money.Format(balance)));
+        else if (balance < 0) ClaimActions.Add(T("Claim_LeaderPays", main, Money.Format(-balance), CourseTitle));
+        // Art. 8d: only the main leader is reimbursed by the section; they pay the deputies their share.
+        foreach (var deputy in claim.Leaders.Where(l => l.Leader != claim.MainLeader))
+        {
+            var amount = Money.Round(deputy.Total, p.RoundingStep);
+            if (amount > 0) ClaimActions.Add(T("Claim_Payout", main, deputy.Leader.Name, Money.Format(amount)));
+        }
     }
 
     /// <summary>Builds the label of an expense line: kind and place/route/guide, or the free label.</summary>
@@ -177,6 +244,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         CarExpense => T("Expense_CarOf", line.Payer?.Name ?? "?"),
         LeaderOvernightExpense o when !string.IsNullOrWhiteSpace(o.Place) => $"{T("Kind_LeaderOvernight")} – {o.Place}",
         LeaderPublicTransportExpense t when !string.IsNullOrWhiteSpace(t.Route) => $"{T("Kind_LeaderPublicTransport")} – {t.Route}",
+        LeaderLiftExpense l when !string.IsNullOrWhiteSpace(l.Place) => $"{T("Kind_LeaderLift")} – {l.Place}",
         GuideExpense g when !string.IsNullOrWhiteSpace(g.GuideName) => $"{T("Kind_Guide")} – {g.GuideName}",
         OtherExpense x when !string.IsNullOrWhiteSpace(x.Label) => x.Label,
         _ => ExpenseItemViewModel.KindName(line.Expense.Kind),
@@ -194,6 +262,8 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
                             + (c.Extras > 0 ? " + " + Money.FormatNumber(c.Extras) : ""),
             LeaderOvernightExpense o => T("Expense_OvernightDetail", o.Nights, Money.FormatNumber(o.EffectivePricePerNight(p)))
                                         + (o.IsCapped(p) ? " " + T("Expense_Capped", Money.FormatNumber(p.MaxOvernightPerNight)) : ""),
+            ContributionExpense c => T("Settlement_ContributionDetail", Money.FormatNumber(c.PerDay), c.Days, c.Participants),
+            CascoExpense c => T("Settlement_CascoDetail", Money.FormatNumber(c.PerPerson), c.People),
             _ => null,
         };
         var payer = line.Payer is null ? T("Settlement_NoPayer") : T("Settlement_PaidBy", line.Payer.Name);
@@ -225,6 +295,19 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
             sb.AppendLine();
             sb.AppendLine(T("Settlement_Transfers") + colon.TrimEnd());
             foreach (var t in Transfers) sb.AppendLine("→ " + t.Text);
+        }
+        if (!string.IsNullOrEmpty(CascoText))
+        {
+            sb.AppendLine();
+            sb.AppendLine(CascoText);
+        }
+        if (HasClaim)
+        {
+            sb.AppendLine();
+            sb.AppendLine(T("Claim_Heading") + colon.TrimEnd());
+            foreach (var l in ClaimLines) sb.AppendLine($"• {l.Label}{colon}{l.AmountText}");
+            sb.AppendLine($"{T("Claim_Total")}{colon}{ClaimTotalText}");
+            foreach (var a in ClaimActions) sb.AppendLine("→ " + a);
         }
         sb.AppendLine();
         sb.AppendLine(T("Settlement_Footer"));

@@ -9,11 +9,21 @@ internal static class ParameterTexts
 {
     /// <summary>Builds a one-line summary such as "0.50 CHF/km · leader overnight: max. 40.00 CHF/night".</summary>
     /// <param name="p">The cost parameters to describe.</param>
-    /// <returns>The localized summary; the overnight part says "no cap" when no maximum is set.</returns>
-    public static string Summary(CostParameters p) => p.MaxOvernightPerNight > 0
-        ? T("Course_ParametersSummary", Money.FormatNumber(p.RatePerKm), Money.FormatNumber(p.MaxOvernightPerNight))
-        // A dedicated sentence avoids "no cap CHF/night max." when the cap is 0.
-        : T("Course_ParametersSummaryNoCap", Money.FormatNumber(p.RatePerKm));
+    /// <returns>
+    /// The localized summary; the overnight part says "no cap" when no maximum is set. When the section reimburses the
+    /// leaders, the flat overnight rate and the contribution per day are given instead. The Casco is added when set.
+    /// </returns>
+    public static string Summary(CostParameters p)
+    {
+        var text = p.SectionReimbursesLeaders
+            ? T("Course_ParametersSummarySection", Money.FormatNumber(p.RatePerKm), Money.FormatNumber(p.OvernightFlatRate),
+                Money.FormatNumber(p.ContributionPerDay))
+            : p.MaxOvernightPerNight > 0
+            ? T("Course_ParametersSummary", Money.FormatNumber(p.RatePerKm), Money.FormatNumber(p.MaxOvernightPerNight))
+            // A dedicated sentence avoids "no cap CHF/night max." when the cap is 0.
+            : T("Course_ParametersSummaryNoCap", Money.FormatNumber(p.RatePerKm));
+        return p.CascoPerPerson > 0 ? $"{text} · {T("Course_ParametersCasco", Money.FormatNumber(p.CascoPerPerson))}" : text;
+    }
 
     /// <summary>
     /// Builds the "i.e. CHF x per participant" line. Participants coming by their own means owe a different

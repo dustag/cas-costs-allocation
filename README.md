@@ -1,7 +1,7 @@
 # Frais CAS
 
 A .NET MAUI 11 app (Android, iOS, Windows) that splits the costs of a Swiss Alpine Club (SAC/CAS) tour or course
-according to art. 8 of the tour rules ("Financial provisions and expenses").
+according to the rules of each section. Yverdon and Neuchâtel are built in.
 
 The app itself is available in French, German and Italian. Interface labels below are quoted in French.
 
@@ -13,12 +13,14 @@ The app itself is available in French, German and Italian. Interface labels belo
   (name, phone, e-mail).
 - **Expenses**:
   - cars: km × the section's rate (CHF 0.50/km by default) + parking/tolls;
-  - the leaders' overnight stays, capped per night by the section (art. 8.4);
-  - the leaders' public transport, at half-fare (art. 8.3);
+  - the leaders' overnight stays, capped per night by the section;
+  - the leaders' public transport, at half-fare;
+  - the leaders' ski lifts, at half-fare;
   - mountain guide;
   - other expenses, split among the participants or among everyone.
 - **Sections**: parameters specific to each section (km rate, overnight cap, rounding, whether leaders are exempt,
-  car share of autonomous participants). They are copied into the tour, so older settlements do not change when the
+  car share of autonomous participants, reimbursement of the leaders by the section, Casco). Yverdon and Neuchâtel
+  are built in with the settings of their rules; they are added on first launch and can be edited or deleted. They are copied into the tour, so older settlements do not change when the
   section is edited.
 - **Settlement**: details, share per person, transfers (minimal number of payments, rounded to CHF 0.05).
 - **Sending**: image of the settlement through the share sheet (WhatsApp, Messages, e-mail…), e-mail with the
@@ -30,7 +32,7 @@ The app itself is available in French, German and Italian. Interface labels belo
 ## Calculation rules
 
 1. Each expense is paid by one person (the driver for a car, the leader for their own costs).
-2. It is split equally among the **participants** (leaders are exempt, art. 8.3 and 8.4), or among **everyone** if
+2. It is split equally among the **participants** (leaders are exempt), or among **everyone** if
    the section says so (cars, guide) or if an "other" expense is set up that way.
 3. **Autonomous participants** (« Autonome », common practice in many sections): a participant who travels to the
    start on their own only pays their part of the leaders' car costs. The car costs are divided by the number of
@@ -43,6 +45,30 @@ The app itself is available in French, German and Italian. Interface labels belo
    Section setting « Les autonomes paient leur part des voitures des CdC » (on by default): when off, autonomous
    participants pay nothing for the cars and the leaders' share is split among the travelling participants.
 4. Balance = amount advanced − share due. Transfers go from debtors to creditors.
+
+### Leaders reimbursed by the section (e.g. Neuchâtel)
+
+Section setting « Les frais des CdC sont remboursés par la section », following the Neuchâtel
+« Règlement sur le défraiement des chef.fe.s de course et de leurs adjoint.e.s » (v1.2, 1.6.2026) and its
+« Aide-mémoire pour l'organisateur·trice d'une course »:
+
+- the leaders' own costs (public transport and ski lifts at half-fare, overnight stays at a flat rate per night,
+  limited per person and course) are not shared by the participants: they are claimed from the section (art. 6);
+- car costs are split per head among everyone who travelled, leaders included; the leaders claim their share;
+- every participant pays the main leader (the first leader of the list) a contribution per day of a technical
+  course (art. 9, checkbox « Course technique » on the course);
+- the settlement shows the claim as entered in the DropTour course report: leaders' costs − Casco − contributions.
+  A positive total is reimbursed by the section to the main leader, who pays the deputies their share (art. 8d);
+  a negative total is paid by the main leader to the section (art. 8e).
+
+The Casco (vehicle damage fund, « Autres réglages » of the section) is paid to the main leader by everyone who
+rode in the cars, leaders included; with the section reimbursement it is deducted from the claim, otherwise the
+settlement says that the main leader pays it to the section.
+
+The amounts (contribution, Casco, flat rate per night, maximum per person) are section settings
+(Neuchâtel: CHF 5, 1, 70 and 350). The unit tests reproduce the three examples of the section's webinar
+(Weissmies 270.40, Mariannehubel 18.50, Alpiglemäre −16.71; the webinar rounds the car share up to the franc
+and gets −16). The section's rounding step applies to the claim total and the payments.
 
 ## Adding an expense type
 

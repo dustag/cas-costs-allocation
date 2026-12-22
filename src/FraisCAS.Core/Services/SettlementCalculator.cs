@@ -36,6 +36,49 @@ public sealed record PersonBalance(Person Person, decimal Paid, decimal Share)
 /// <param name="Amount">The amount in CHF, rounded to the section's step.</param>
 public sealed record Transfer(Person From, Person To, decimal Amount);
 
+/// <summary>
+/// Costs of one leader reimbursed by the section (Neuchâtel art. 6), unrounded.
+/// </summary>
+/// <param name="Leader">The leader (main leader or deputy).</param>
+/// <param name="Car">The leader's per-head share of the car costs, in CHF.</param>
+/// <param name="PublicTransport">The leader's half-fare train and bus tickets, in CHF.</param>
+/// <param name="Lifts">The leader's half-fare ski lift tickets, in CHF.</param>
+/// <param name="Overnight">The leader's overnight flat rates, after the maximum per person, in CHF.</param>
+/// <param name="OvernightCapped">Whether the maximum per person reduced the overnight amount.</param>
+public sealed record LeaderClaim(Person Leader, decimal Car, decimal PublicTransport, decimal Lifts, decimal Overnight, bool OvernightCapped)
+{
+    /// <summary>Gets the total reimbursed to this leader, in CHF.</summary>
+    public decimal Total => Car + PublicTransport + Lifts + Overnight;
+}
+
+/// <summary>
+/// Claim of the main leader to the section, as entered in the DropTour course report (Neuchâtel art. 8):
+/// the leaders' costs minus the contributions and the Casco the main leader collected.
+/// </summary>
+public sealed class SectionClaim
+{
+    /// <summary>Gets the main leader, who collects the contributions, files the claim and pays the deputies.</summary>
+    public required Person MainLeader { get; init; }
+
+    /// <summary>Gets the costs of every leader, main leader first.</summary>
+    public required IReadOnlyList<LeaderClaim> Leaders { get; init; }
+
+    /// <summary>Gets the participants' contributions collected by the main leader, in CHF.</summary>
+    public decimal Contributions { get; init; }
+
+    /// <summary>Gets the Casco collected by the main leader, in CHF.</summary>
+    public decimal Casco { get; init; }
+
+    /// <summary>Gets the total costs of all leaders, in CHF.</summary>
+    public decimal LeadersCosts => Leaders.Sum(l => l.Total);
+
+    /// <summary>
+    /// Gets the balance of the claim, in CHF: positive, the section pays it to the main leader; negative, the
+    /// main leader pays it to the section (art. 8e).
+    /// </summary>
+    public decimal Balance => LeadersCosts - Contributions - Casco;
+}
+
 /// <summary>Issues detected while computing a settlement.</summary>
 public enum SettlementWarning
 {
@@ -73,10 +116,22 @@ public sealed class Settlement
 
     /// <summary>Gets the number of participants who travel by their own means.</summary>
     public int IndependentCount { get; init; }
+
+    /// <summary>Gets the Casco collected by the main leader for the section, in CHF (0 when none).</summary>
+    public decimal Casco { get; init; }
+
+    /// <summary>Gets the main leader (first leader of the course), who collects the Casco and contributions; null without leader.</summary>
+    public Person? MainLeader { get; init; }
+
+    /// <summary>
+    /// Gets the claim to the section when it reimburses the leaders (<see cref="CostParameters.SectionReimbursesLeaders"/>),
+    /// or null otherwise or when the course has no leader.
+    /// </summary>
+    public SectionClaim? Claim { get; init; }
 }
 
 /// <summary>
-/// Splits the expenses of a course according to the tour rules (art. 8):
+/// Splits the expenses of a course according to the section's rules (e.g. Yverdon tour rules art. 8):
 /// each expense is paid by one person (PayerId), then split equally among the
 /// participants (or among everyone, depending on the kind and the section parameters).
 /// The resulting transfers minimise the number of transactions and are rounded to the section's step.
@@ -101,11 +156,59 @@ public static class SettlementCalculator
         var share = people.ToDictionary(x => x.Id, _ => 0m);
         var lines = new List<SettlementLine>();
 
+        // Section reimbursement mode (e.g. Neuchâtel): the first leader is the main leader, who collects the
+        // contributions and files the claim; leaders' own costs are accumulated per leader instead of being shared.
+        var sectionMode = p.SectionReimbursesLeaders;
+        var mainLeader = people.FirstOrDefault(x => x.IsLeader);
+        var leaderCosts = new Dictionary<Guid, (decimal Car, decimal Transport, decimal Lifts, decimal Overnight)>();
+        // Updates the accumulated costs of one leader (local functions cannot carry XML documentation).
+        void AddLeaderCost(Person leader, Func<(decimal Car, decimal Transport, decimal Lifts, decimal Overnight),
+            (decimal, decimal, decimal, decimal)> update) =>
+            leaderCosts[leader.Id] = update(leaderCosts.GetValueOrDefault(leader.Id));
+
         foreach (var expense in course.Expenses)
         {
             // Amounts are rounded to the centime here; rounding to the section step only applies to transfers.
             var amount = Math.Round(expense.ComputeAmount(p), 2, MidpointRounding.AwayFromZero);
             if (amount <= 0) continue;
+
+            if (sectionMode && expense is LeaderOvernightExpense or LeaderPublicTransportExpense or LeaderLiftExpense)
+            {
+                // Reimbursed by the section to the leader concerned (Neuchâtel art. 6): not shared by the group.
+                var leader = people.FirstOrDefault(x => x.Id == expense.PayerId);
+                if (leader is null)
+                {
+                    if (!warnings.Contains(SettlementWarning.ExpenseWithoutPayer))
+                        warnings.Add(SettlementWarning.ExpenseWithoutPayer);
+                    continue;
+                }
+                AddLeaderCost(leader, c => expense switch
+                {
+                    LeaderOvernightExpense => (c.Car, c.Transport, c.Lifts, c.Overnight + amount),
+                    LeaderPublicTransportExpense => (c.Car, c.Transport + amount, c.Lifts, c.Overnight),
+                    _ => (c.Car, c.Transport, c.Lifts + amount, c.Overnight),
+                });
+                continue;
+            }
+
+            if (sectionMode && expense is CarExpense)
+            {
+                // Neuchâtel aide-mémoire § 2.3 and webinar examples: the car costs are split per head among everyone
+                // who travelled, leaders included; the leaders then claim their share from the section.
+                // Participants who came by their own means did not ride in the cars and pay nothing for them.
+                var riders = people.Where(x => !x.IsIndependentParticipant).ToList();
+                var driver = people.FirstOrDefault(x => x.Id == expense.PayerId);
+                lines.Add(new SettlementLine(expense, amount, SplitGroup.Everyone, riders.Count, driver, independents.Count));
+                if (driver is null || riders.Count == 0) continue; // a car always has its driver as payer
+                paid[driver.Id] += amount;
+                var perHead = amount / riders.Count; // unrounded so that balances sum exactly to zero
+                foreach (var r in riders)
+                {
+                    share[r.Id] += perHead;
+                    if (r.IsLeader) AddLeaderCost(r, c => (c.Car + perHead, c.Transport, c.Lifts, c.Overnight));
+                }
+                continue;
+            }
 
             var group = expense.GetSplitGroup(p);
             // With no participant (leaders only), split among everyone rather than losing the expense.
@@ -144,6 +247,15 @@ public static class SettlementCalculator
             foreach (var m in members) share[m.Id] += part;
         }
 
+        SectionClaim? claim = null;
+        if (sectionMode && mainLeader is not null)
+            claim = BuildSectionClaim(course, mainLeader, participants, leaderCosts, lines, paid, share);
+        var casco = mainLeader is null ? 0m : AddCasco(course, mainLeader, lines, paid, share);
+        if (claim is not null) claim = new SectionClaim
+        {
+            MainLeader = claim.MainLeader, Leaders = claim.Leaders, Contributions = claim.Contributions, Casco = casco,
+        };
+
         var balances = people.Select(x => new PersonBalance(x, paid[x.Id], share[x.Id])).ToList();
 
         return new Settlement
@@ -155,11 +267,87 @@ public static class SettlementCalculator
             ParticipantCount = participants.Count,
             LeaderCount = people.Count - participants.Count,
             IndependentCount = independents.Count,
+            Claim = claim,
+            Casco = casco,
+            MainLeader = mainLeader,
         };
     }
 
     /// <summary>
-    /// Splits a car expense when some participants come by their own means (usage of many sections, art. 8.3):
+    /// Adds the Casco line (vehicle damage fund) owed to the main leader, who collects it for the section
+    /// (Neuchâtel aide-mémoire § 2.3, car travel): everyone who rode in the cars pays it, leaders included; the
+    /// public transport example of the Neuchâtel webinar has none, and autonomous participants did not ride.
+    /// </summary>
+    /// <param name="course">The course.</param>
+    /// <param name="mainLeader">The main leader (first leader of the course).</param>
+    /// <param name="lines">The settlement lines; the Casco line is appended.</param>
+    /// <param name="paid">The amounts advanced, by person id; updated in place.</param>
+    /// <param name="share">The shares owed, by person id; updated in place.</param>
+    /// <returns>The Casco collected, in CHF (0 when the section has none or the course has no car).</returns>
+    private static decimal AddCasco(Course course, Person mainLeader, List<SettlementLine> lines,
+        Dictionary<Guid, decimal> paid, Dictionary<Guid, decimal> share)
+    {
+        var p = course.Parameters;
+        var riders = course.People.Where(x => !x.IsIndependentParticipant).ToList();
+        if (p.CascoPerPerson <= 0 || riders.Count == 0 || !course.Expenses.OfType<CarExpense>().Any(c => c.ComputeAmount(p) > 0))
+            return 0m;
+        var cascoExpense = new CascoExpense(p.CascoPerPerson, riders.Count) { PayerId = mainLeader.Id };
+        var casco = cascoExpense.ComputeAmount(p);
+        lines.Add(new SettlementLine(cascoExpense, casco, SplitGroup.Everyone, riders.Count, mainLeader));
+        paid[mainLeader.Id] += casco;
+        foreach (var x in riders) share[x.Id] += casco / riders.Count;
+        return casco;
+    }
+
+    /// <summary>
+    /// Adds the contribution line owed to the main leader, and builds the claim to the section, without the Casco
+    /// (Neuchâtel "Règlement sur le défraiement des CdC" art. 6, 8 and 9).
+    /// </summary>
+    /// <param name="course">The course.</param>
+    /// <param name="mainLeader">The main leader (first leader of the course).</param>
+    /// <param name="participants">The participants (non-leaders).</param>
+    /// <param name="leaderCosts">The leaders' own costs accumulated so far, by person id.</param>
+    /// <param name="lines">The settlement lines; the contribution line is appended.</param>
+    /// <param name="paid">The amounts advanced, by person id; updated in place.</param>
+    /// <param name="share">The shares owed, by person id; updated in place.</param>
+    /// <returns>The claim of the main leader to the section.</returns>
+    private static SectionClaim BuildSectionClaim(Course course, Person mainLeader, List<Person> participants,
+        Dictionary<Guid, (decimal Car, decimal Transport, decimal Lifts, decimal Overnight)> leaderCosts,
+        List<SettlementLine> lines, Dictionary<Guid, decimal> paid, Dictionary<Guid, decimal> share)
+    {
+        var p = course.Parameters;
+        var people = course.People;
+
+        // Art. 9: each participant pays a fixed amount per day of a technical course to the main leader.
+        // Recorded as advanced by the main leader, so that every participant owes it to them.
+        var contributions = 0m;
+        if (course.ParticipantContribution && p.ContributionPerDay > 0 && participants.Count > 0)
+        {
+            var contribution = new ContributionExpense(p.ContributionPerDay, Math.Max(1, course.Days), participants.Count)
+                { PayerId = mainLeader.Id };
+            contributions = contribution.ComputeAmount(p);
+            lines.Add(new SettlementLine(contribution, contributions, SplitGroup.Participants, participants.Count, mainLeader));
+            paid[mainLeader.Id] += contributions;
+            foreach (var x in participants) share[x.Id] += contributions / participants.Count;
+        }
+
+        // Art. 6: same reimbursement for the main leader and the deputies; overnight stays are limited per person (6.2c).
+        var claims = people.Where(x => x.IsLeader || leaderCosts.ContainsKey(x.Id))
+            .OrderByDescending(x => x == mainLeader)
+            .Select(x =>
+            {
+                var c = leaderCosts.GetValueOrDefault(x.Id);
+                var capped = p.MaxOvernightPerPerson > 0 && c.Overnight > p.MaxOvernightPerPerson;
+                return new LeaderClaim(x, c.Car, c.Transport, c.Lifts, capped ? p.MaxOvernightPerPerson : c.Overnight, capped);
+            })
+            .ToList();
+
+        // The Casco is added afterwards (AddCasco), since it also applies when the section does not reimburse the leaders.
+        return new SectionClaim { MainLeader = mainLeader, Leaders = claims, Contributions = contributions };
+    }
+
+    /// <summary>
+    /// Splits a car expense when some participants come by their own means (usage of many sections, Yverdon art. 8.3):
     /// the cost is divided per head among the people travelling together (leaders included). Each travelling
     /// participant pays their head share; the leaders' head shares are split among <paramref name="leaderShareMembers"/>:
     /// all participants (autonomous ones then only pay that part) or only the travelling ones (they pay nothing).

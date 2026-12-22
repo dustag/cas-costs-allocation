@@ -43,6 +43,10 @@ public partial class ExpenseItemViewModel : ObservableObject
                 amount = Num(t.Amount);
                 label = t.Route ?? "";
                 break;
+            case LeaderLiftExpense l:
+                amount = Num(l.Amount);
+                label = l.Place ?? "";
+                break;
             case GuideExpense g:
                 amount = Num(g.Amount);
                 label = g.GuideName ?? "";
@@ -69,14 +73,20 @@ public partial class ExpenseItemViewModel : ObservableObject
     /// <summary>Gets whether the expense is a leader overnight stay (shows nights and price per night fields).</summary>
     public bool IsOvernight => Kind == ExpenseKind.LeaderOvernight;
 
+    /// <summary>
+    /// Gets whether the actual price per night is entered. Not when the section reimburses the leaders: it pays a
+    /// flat rate per night whatever the price (Neuchâtel art. 6.2a).
+    /// </summary>
+    public bool HasPricePerNight => IsOvernight && !_owner.Parameters.SectionReimbursesLeaders;
+
     /// <summary>Gets whether the expense has a single amount field.</summary>
-    public bool HasAmount => Kind is ExpenseKind.LeaderPublicTransport or ExpenseKind.Guide or ExpenseKind.Other;
+    public bool HasAmount => Kind is ExpenseKind.LeaderPublicTransport or ExpenseKind.LeaderLift or ExpenseKind.Guide or ExpenseKind.Other;
 
     /// <summary>Gets whether the expense is a free-form expense (shows the split selector).</summary>
     public bool IsOther => Kind == ExpenseKind.Other;
 
-    /// <summary>Gets whether the expense is a leader expense (art. 8.3/8.4), paid by a leader.</summary>
-    public bool IsLeaderExpense => Kind is ExpenseKind.LeaderOvernight or ExpenseKind.LeaderPublicTransport;
+    /// <summary>Gets whether the expense is a leader expense (Yverdon art. 8.3/8.4), paid by a leader.</summary>
+    public bool IsLeaderExpense => Kind is ExpenseKind.LeaderOvernight or ExpenseKind.LeaderPublicTransport or ExpenseKind.LeaderLift;
 
     /// <summary>Gets whether the payer can be chosen. For a car, the payer (driver) is set by the person's "car" checkbox.</summary>
     public bool CanChoosePayer => !IsCar;
@@ -89,6 +99,7 @@ public partial class ExpenseItemViewModel : ObservableObject
     {
         ExpenseKind.LeaderOvernight => T("Expense_PlacePlaceholder"),
         ExpenseKind.LeaderPublicTransport => T("Expense_RoutePlaceholder"),
+        ExpenseKind.LeaderLift => T("Expense_LiftPlaceholder"),
         ExpenseKind.Guide => T("Expense_GuidePlaceholder"),
         _ => T("Expense_LabelPlaceholder"),
     };
@@ -96,7 +107,7 @@ public partial class ExpenseItemViewModel : ObservableObject
     /// <summary>Gets the caption of the payer picker ("Leader" for leader expenses, "Paid by" otherwise).</summary>
     public string PayerLabel => IsLeaderExpense ? T("Expense_Leader") : T("Expense_PaidBy");
 
-    /// <summary>Gets the payer choices: the leaders for their own expenses (art. 8.3/8.4), otherwise everyone.</summary>
+    /// <summary>Gets the payer choices: the leaders for their own expenses (Yverdon art. 8.3/8.4), otherwise everyone.</summary>
     public ObservableCollection<PersonItemViewModel> PayerCandidates => IsLeaderExpense ? _owner.Leaders : _owner.People;
 
     /// <summary>Gets the split choices; the index matches <see cref="SplitIndex"/> (0 = participants, 1 = everyone).</summary>
@@ -139,14 +150,17 @@ public partial class ExpenseItemViewModel : ObservableObject
     {
         CarExpense c => T("Expense_CarDetail", c.Kilometers.ToString("0.##", CultureInfo.InvariantCulture), Money.FormatNumber(_owner.Parameters.RatePerKm))
                         + (c.Extras > 0 ? " + " + Money.FormatNumber(c.Extras) : ""),
+        LeaderOvernightExpense o when _owner.Parameters.SectionReimbursesLeaders =>
+            T("Expense_OvernightFlatDetail", o.Nights, Money.FormatNumber(o.EffectivePricePerNight(_owner.Parameters))) + " · " + SplitDescription,
         LeaderOvernightExpense o => T("Expense_OvernightDetail", o.Nights, Money.FormatNumber(o.EffectivePricePerNight(_owner.Parameters)))
                                     + (o.IsCapped(_owner.Parameters) ? " " + T("Expense_Capped", Money.FormatNumber(_owner.Parameters.MaxOvernightPerNight)) : ""),
         _ => SplitDescription,
     };
 
-    /// <summary>Gets the description of who shares the expense.</summary>
-    public string SplitDescription => Expense.GetSplitGroup(_owner.Parameters) == SplitGroup.Everyone
-        ? T("Split_EveryoneLong")
+    /// <summary>Gets the description of who shares the expense (or that the section reimburses a leader expense).</summary>
+    public string SplitDescription =>
+        IsLeaderExpense && _owner.Parameters.SectionReimbursesLeaders ? T("Split_SectionReimburses")
+        : Expense.GetSplitGroup(_owner.Parameters) == SplitGroup.Everyone ? T("Split_EveryoneLong")
         : T("Split_ParticipantsLong");
 
     /// <summary>Gets whether a warning must be shown (no payer selected).</summary>
@@ -190,6 +204,7 @@ public partial class ExpenseItemViewModel : ObservableObject
         switch (Expense)
         {
             case LeaderPublicTransportExpense t: t.Amount = v; break;
+            case LeaderLiftExpense l: l.Amount = v; break;
             case GuideExpense g: g.Amount = v; break;
             case OtherExpense x: x.Amount = v; break;
         }
@@ -203,6 +218,7 @@ public partial class ExpenseItemViewModel : ObservableObject
         {
             case LeaderOvernightExpense o: o.Place = value; break;
             case LeaderPublicTransportExpense t: t.Route = value; break;
+            case LeaderLiftExpense l: l.Place = value; break;
             case GuideExpense g: g.GuideName = value; break;
             case OtherExpense x: x.Label = value; break;
         }
@@ -239,6 +255,7 @@ public partial class ExpenseItemViewModel : ObservableObject
         OnPropertyChanged(nameof(Detail));
         OnPropertyChanged(nameof(SplitDescription));
         OnPropertyChanged(nameof(HasWarning));
+        OnPropertyChanged(nameof(HasPricePerNight)); // the section mode may have changed with the parameters
     }
 
     /// <summary>Gets the translated name of an expense kind.</summary>

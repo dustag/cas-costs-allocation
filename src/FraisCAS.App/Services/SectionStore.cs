@@ -12,24 +12,24 @@ public sealed class SectionStore(SettingsService settings)
     /// <summary>In-memory copy of the sections, loaded on first access.</summary>
     private List<Section>? _cache;
 
-    /// <summary>Loads all sections, creating a sample section on first use.</summary>
+    /// <summary>Loads all sections, adding the built-in sections on first use and after an update that adds some.</summary>
     /// <returns>The sections sorted by name.</returns>
     public async Task<IReadOnlyList<Section>> GetAllAsync()
     {
         if (_cache is null)
         {
             _cache = await JsonStorage.ReadAsync<List<Section>>(_path) ?? [];
-            if (_cache.Count == 0)
+            if (settings.PresetsVersion < SectionPresets.Version)
             {
-                // First use: sample section, to be adapted to the annual programme.
-                var yverdon = new Section
-                {
-                    Name = "Yverdon",
-                    Parameters = new CostParameters { RatePerKm = 0.50m, RoundingStep = 0.05m },
-                };
-                _cache.Add(yverdon);
-                settings.DefaultSectionId = yverdon.Id;
+                // Only the missing presets are added: a section with the same name (created or edited by the user)
+                // is kept as it is, and a preset deleted afterwards is not added again (the version is stored).
+                foreach (var preset in SectionPresets.Create())
+                    if (!_cache.Any(s => string.Equals(s.Name, preset.Name, StringComparison.CurrentCultureIgnoreCase)))
+                        _cache.Add(preset);
+                if (settings.DefaultSectionId is not { } id || _cache.All(s => s.Id != id))
+                    settings.DefaultSectionId = _cache.FirstOrDefault(s => s.Name == SectionPresets.YverdonName)?.Id ?? _cache[0].Id;
                 await PersistAsync();
+                settings.PresetsVersion = SectionPresets.Version;
             }
         }
         return _cache.OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase).ToList();

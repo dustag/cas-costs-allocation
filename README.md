@@ -62,8 +62,11 @@ version non packagée :
 
 ```powershell
 dotnet build src/FraisCAS.App -f net11.0-windows10.0.19041.0 -p:WindowsPackageType=None
-src\FraisCAS.App\bin\Debug\net11.0-windows10.0.19041.0\win-x64\FraisCAS.App.exe
+& "$env:LOCALAPPDATA\FraisCAS\build\FraisCAS.App\bin\Debug\net11.0-windows10.0.19041.0\win-x64\FraisCAS.App.exe"
 ```
+
+Sous Windows, `Directory.Build.props` place les dossiers `bin` et `obj` dans `%LOCALAPPDATA%\FraisCAS\build`,
+hors du dossier OneDrive, pour qu'ils ne soient pas synchronisés.
 
 Android demande en plus le SDK Android et un JDK (Visual Studio les installe, ou
 `dotnet build src/FraisCAS.App -f net11.0-android -t:InstallAndroidDependencies -p:AcceptAndroidSDKLicenses=True`).

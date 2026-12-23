@@ -22,7 +22,8 @@ The app itself is available in French, German and Italian. Interface labels belo
   car share of autonomous participants, reimbursement of the leaders by the section, Casco). Yverdon and Neuchâtel
   are built in with the settings of their rules; they are added on first launch and can be edited or deleted. They are copied into the tour, so older settlements do not change when the
   section is edited. A section can be exported to a small JSON file and sent to someone else, who imports it from
-  the section list; importing a section whose name already exists replaces its parameters only after confirmation.
+  the section list, or simply opens with Frais CAS (Android and iOS: tap the file in WhatsApp, Mail or a file
+  manager); importing a section whose name already exists replaces its parameters only after confirmation.
 - **Settlement**: details, share per person, transfers (minimal number of payments, rounded to CHF 0.05). A tour
   can instead route every payment through the main leader, who collects the debts and pays back those who advanced
   money.

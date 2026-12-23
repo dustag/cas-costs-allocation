@@ -40,6 +40,26 @@
 	<string>Choisir les participants et chefs de course depuis vos contacts. / Teilnehmende aus Ihren Kontakten wählen. / Scegliere i partecipanti dai contatti.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Enregistrer l'image du décompte. / Abrechnungsbild speichern. / Salvare l'immagine del conteggio.</string>
+	<!-- Section files exported by Frais CAS (JSON): the app is offered in "Open in…" (see IncomingFile.cs).
+	     Rank "Alternate": Frais CAS is never the default app for JSON files. -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Section Frais CAS</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.json</string>
+			</array>
+		</dict>
+	</array>
+	<!-- The file is copied into the app's Inbox folder rather than opened in place. -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>

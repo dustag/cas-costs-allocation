@@ -29,7 +29,8 @@ public sealed class SectionSummary(Section section, bool isDefault)
 /// <summary>List of the user's sections.</summary>
 /// <param name="sections">The section store.</param>
 /// <param name="settings">The settings service, used to flag the default section.</param>
-public partial class SectionsViewModel(SectionStore sections, SettingsService settings) : ObservableObject
+/// <param name="importer">The service that imports section files.</param>
+public partial class SectionsViewModel(SectionStore sections, SettingsService settings, SectionImporter importer) : ObservableObject
 {
     /// <summary>Gets the sections, sorted by name.</summary>
     public ObservableCollection<SectionSummary> Sections { get; } = [];
@@ -62,8 +63,8 @@ public partial class SectionsViewModel(SectionStore sections, SettingsService se
     });
 
     /// <summary>
-    /// Imports a section exported by another user. When a section with the same name exists, its parameters are
-    /// replaced only after confirmation; it keeps its identifier, so courses linked to it and the default choice stay.
+    /// Imports a section exported by another user, picked with the file picker. The list is reloaded by the page,
+    /// which listens to <see cref="SectionImporter.Imported"/>.
     /// </summary>
     /// <returns>A task that completes when the section is imported or the user cancelled.</returns>
     [RelayCommand]
@@ -76,34 +77,18 @@ public partial class SectionsViewModel(SectionStore sections, SettingsService se
         });
         if (file is null) return; // picker cancelled
 
-        Section imported;
+        string json;
         try
         {
             await using var stream = await file.OpenReadAsync();
-            using var reader = new StreamReader(stream);
-            imported = SectionExchange.Deserialize(await reader.ReadToEndAsync());
+            json = SectionImporter.ReadSmallText(stream);
         }
-        catch (Exception ex) when (ex is FormatException or IOException or UnauthorizedAccessException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             await Dialogs.AlertAsync(T("Sections_Import"), T("Sections_ImportInvalid", file.FileName));
             return;
         }
-
-        if (await sections.FindByNameAsync(imported.Name) is { } existing)
-        {
-            if (!await Dialogs.ConfirmAsync(T("Sections_Import"), T("Sections_ImportReplace", existing.Name), T("Sections_ImportReplaceAccept")))
-                return;
-            // Courses keep their own copy of the parameters: replacing those of the section does not change them.
-            existing.Parameters = imported.Parameters;
-            await sections.SaveAsync(existing);
-        }
-        else
-        {
-            await sections.SaveAsync(imported);
-        }
-
-        await LoadAsync();
-        await Dialogs.AlertAsync(T("Sections_Import"), T("Sections_Imported", imported.Name));
+        await importer.ImportAsync(json, file.FileName);
     }
 
     /// <summary>Opens the edit page of a section.</summary>

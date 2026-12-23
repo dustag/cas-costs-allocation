@@ -10,9 +10,11 @@
   <data name="Cars_Km" xml:space="preserve"><value>Distanza (km)</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Annulla</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="Common_Discard" xml:space="preserve"><value>Non salvare</value></data>
   <data name="Common_NoLimit" xml:space="preserve"><value>senza limite</value></data>
   <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Common_Save" xml:space="preserve"><value>Salva</value></data>
+  <data name="Common_UnsavedChanges" xml:space="preserve"><value>Salvare le modifiche?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Scegliere la sezione</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Data</value></data>
   <data name="Course_InfoHeading" xml:space="preserve"><value>Gita / corso</value></data>
@@ -82,7 +84,6 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Ai 50 centesimi</value></data>
   <data name="Rounding_1" xml:space="preserve"><value>Al franco</value></data>
   <data name="Rounding_None" xml:space="preserve"><value>Al centesimo (nessun arrotondamento)</value></data>
-  <data name="Section_Delete" xml:space="preserve"><value>Elimina la sezione</value></data>
   <data name="Section_DeleteConfirm" xml:space="preserve"><value>Eliminare la sezione «{0}»? Le gite esistenti mantengono i loro parametri.</value></data>
   <data name="Section_InvalidNumber" xml:space="preserve"><value>Un importo non è valido.</value></data>
   <data name="Section_IsDefault" xml:space="preserve"><value>Sezione predefinita per le nuove gite</value></data>

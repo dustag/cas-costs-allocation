@@ -10,9 +10,11 @@
   <data name="Cars_Km" xml:space="preserve"><value>Distance (km)</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Common_Discard" xml:space="preserve"><value>Ne pas enregistrer</value></data>
   <data name="Common_NoLimit" xml:space="preserve"><value>sans plafond</value></data>
   <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Common_Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Common_UnsavedChanges" xml:space="preserve"><value>Enregistrer les modifications ?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Choisir la section</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Date</value></data>
   <data name="Course_InfoHeading" xml:space="preserve"><value>Course / cours</value></data>
@@ -82,7 +84,6 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Aux 50 centimes</value></data>
   <data name="Rounding_1" xml:space="preserve"><value>Au franc</value></data>
   <data name="Rounding_None" xml:space="preserve"><value>Au centime (aucun arrondi)</value></data>
-  <data name="Section_Delete" xml:space="preserve"><value>Supprimer la section</value></data>
   <data name="Section_DeleteConfirm" xml:space="preserve"><value>Supprimer la section « {0} » ? Les courses existantes gardent leurs paramètres.</value></data>
   <data name="Section_InvalidNumber" xml:space="preserve"><value>Un montant n'est pas valide.</value></data>
   <data name="Section_IsDefault" xml:space="preserve"><value>Section par défaut pour les nouvelles courses</value></data>

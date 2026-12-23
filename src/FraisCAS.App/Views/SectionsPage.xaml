@@ -18,20 +18,26 @@
             </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:SectionSummary">
-                    <Border Style="{StaticResource Card}" Margin="16,6">
+                    <Border Style="{StaticResource Card}" Margin="16,6" Padding="16,0,0,0">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SectionsViewModel}}, Path=OpenCommand}"
                                                   CommandParameter="{Binding .}" />
                         </Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="2">
-                            <HorizontalStackLayout Spacing="8">
-                                <Label Text="{Binding Name}" FontFamily="HindSemiBold" FontSize="17" VerticalOptions="Center" />
-                                <Border Style="{StaticResource Chip}" IsVisible="{Binding IsDefault}">
-                                    <Label Text="{loc:Translate Sections_DefaultChip}" TextColor="White" FontSize="11" FontFamily="HindSemiBold" />
-                                </Border>
-                            </HorizontalStackLayout>
-                            <Label Text="{Binding Summary}" Style="{StaticResource Muted}" />
-                        </VerticalStackLayout>
+                        <!-- Same layout as a course card: the ⋮ button opens the actions of the section. -->
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <VerticalStackLayout Spacing="2" Padding="0,12">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="{Binding Name}" FontFamily="HindSemiBold" FontSize="17" VerticalOptions="Center" />
+                                    <Border Style="{StaticResource Chip}" IsVisible="{Binding IsDefault}">
+                                        <Label Text="{loc:Translate Sections_DefaultChip}" TextColor="White" FontSize="11" FontFamily="HindSemiBold" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Summary}" Style="{StaticResource Muted}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="⋮" Style="{StaticResource IconButton}" VerticalOptions="Center"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SectionsViewModel}}, Path=MoreCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>

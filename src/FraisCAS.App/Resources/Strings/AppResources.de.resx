@@ -10,9 +10,11 @@
   <data name="Cars_Km" xml:space="preserve"><value>Distanz (km)</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Löschen</value></data>
+  <data name="Common_Discard" xml:space="preserve"><value>Nicht speichern</value></data>
   <data name="Common_NoLimit" xml:space="preserve"><value>ohne Obergrenze</value></data>
   <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
   <data name="Common_Save" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Common_UnsavedChanges" xml:space="preserve"><value>Änderungen speichern?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Sektion wählen</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Datum</value></data>
   <data name="Course_InfoHeading" xml:space="preserve"><value>Tour / Kurs</value></data>
@@ -82,7 +84,6 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Rounding_050" xml:space="preserve"><value>Auf 50 Rappen</value></data>
   <data name="Rounding_1" xml:space="preserve"><value>Auf ganze Franken</value></data>
   <data name="Rounding_None" xml:space="preserve"><value>Auf den Rappen (keine Rundung)</value></data>
-  <data name="Section_Delete" xml:space="preserve"><value>Sektion löschen</value></data>
   <data name="Section_DeleteConfirm" xml:space="preserve"><value>Sektion «{0}» löschen? Bestehende Touren behalten ihre Parameter.</value></data>
   <data name="Section_InvalidNumber" xml:space="preserve"><value>Ein Betrag ist ungültig.</value></data>
   <data name="Section_IsDefault" xml:space="preserve"><value>Standardsektion für neue Touren</value></data>

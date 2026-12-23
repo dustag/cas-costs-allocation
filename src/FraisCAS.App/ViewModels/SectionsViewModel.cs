@@ -30,7 +30,8 @@ public sealed class SectionSummary(Section section, bool isDefault)
 /// <param name="sections">The section store.</param>
 /// <param name="settings">The settings service, used to flag the default section.</param>
 /// <param name="importer">The service that imports section files.</param>
-public partial class SectionsViewModel(SectionStore sections, SettingsService settings, SectionImporter importer) : ObservableObject
+/// <param name="share">The service used to send an exported section file.</param>
+public partial class SectionsViewModel(SectionStore sections, SettingsService settings, SectionImporter importer, ShareService share) : ObservableObject
 {
     /// <summary>Gets the sections, sorted by name.</summary>
     public ObservableCollection<SectionSummary> Sections { get; } = [];
@@ -96,4 +97,37 @@ public partial class SectionsViewModel(SectionStore sections, SettingsService se
     /// <returns>A task that completes when the navigation is done.</returns>
     [RelayCommand]
     private Task OpenAsync(SectionSummary item) => Shell.Current.GoToAsync($"section?id={item.Section.Id}");
+
+    /// <summary>Shows the actions of a section: export, duplicate or delete (same menu as the courses).</summary>
+    /// <param name="item">The section concerned.</param>
+    /// <returns>A task that completes when the chosen action is done.</returns>
+    [RelayCommand]
+    private async Task MoreAsync(SectionSummary item)
+    {
+        string export = T("Section_Export"), duplicate = T("Courses_Duplicate"), delete = T("Common_Delete");
+        var choice = await Dialogs.ChooseAsync(item.Name, delete, export, duplicate);
+
+        if (choice == export)
+        {
+            // Sends the saved section to another user (WhatsApp, e-mail…), who imports it from the section list.
+            var path = Path.Combine(FileSystem.CacheDirectory, SectionExchange.FileName(item.Name, T("Section_FilePrefix")));
+            await File.WriteAllTextAsync(path, SectionExchange.Serialize(item.Section));
+            await share.ShareFileAsync(path, T("Section_ExportTitle", item.Name), "application/json");
+        }
+        else if (choice == duplicate)
+        {
+            // A variant of an existing section (e.g. another rate): the file round trip gives a deep copy with a new Id.
+            var copy = SectionExchange.Deserialize(SectionExchange.Serialize(item.Section));
+            copy.Name = T("Courses_CopyOf", item.Name);
+            await sections.SaveAsync(copy);
+            await Shell.Current.GoToAsync($"section?id={copy.Id}");
+        }
+        else if (choice == delete &&
+                 await Dialogs.ConfirmAsync(T("Common_Delete"), T("Section_DeleteConfirm", item.Name), T("Common_Delete")))
+        {
+            // The store makes another section the default one when the default section is deleted.
+            await sections.DeleteAsync(item.Section.Id);
+            await LoadAsync();
+        }
+    }
 }

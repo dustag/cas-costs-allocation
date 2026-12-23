@@ -30,8 +30,11 @@
 			<action android:name="android.intent.action.SEND" />
 			<data android:mimeType="image/png" />
 		</intent>
-		<!-- TWINT apps (generic + banks) -->
-		<package android:name="ch.twint.payment" />
+		<!-- Launcher apps: finds every TWINT app (generic + banks, each with its own package name) -->
+		<intent>
+			<action android:name="android.intent.action.MAIN" />
+			<category android:name="android.intent.category.LAUNCHER" />
+		</intent>
 		<package android:name="com.whatsapp" />
 	</queries>
 </manifest>

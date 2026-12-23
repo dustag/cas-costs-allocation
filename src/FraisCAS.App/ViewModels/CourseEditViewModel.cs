@@ -463,7 +463,6 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
     /// <summary>Saves the course (ignored while loading).</summary>
     /// <returns>A task that completes when the course is saved.</returns>
-    [RelayCommand]
     public async Task SaveAsync()
     {
         if (_loading) return;

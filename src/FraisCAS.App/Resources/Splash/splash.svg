@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
-  <path d="M14 100 L52 38 L66 60 L82 32 L114 100 Z" fill="#FFFFFF"/>
+<svg width="128" height="128" viewBox="2.5 26.5 460 460" xmlns="http://www.w3.org/2000/svg">
+  <!-- Same drawing as the app icon (Resources/AppIcon/appiconfg.svg): mountain and coin, unscaled. -->
+  <!-- Android 12+ shows the splash image inside a circle of 2/3 of its size. The view box is a 460 square centred
+       on the drawing's bounding box (232.5, 256.5), so that the coin, at most 150 from that centre, stays inside it. -->
+  <path d="M96 318 L188 170 L222 222 L262 156 L360 318 Z" fill="#FFFFFF"/>
+  <circle cx="318" cy="306" r="46" fill="#FFFFFF" stroke="#E30613" stroke-width="10"/>
+  <circle cx="318" cy="306" r="22" fill="none" stroke="#E30613" stroke-width="8"/>
 </svg>

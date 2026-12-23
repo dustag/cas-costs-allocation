@@ -7,9 +7,7 @@
              x:DataType="vm:CourseEditViewModel"
              Title="{loc:Translate Course_Title}">
 
-    <ContentPage.ToolbarItems>
-        <ToolbarItem Text="{loc:Translate Common_Save}" Command="{Binding SaveCommand}" />
-    </ContentPage.ToolbarItems>
+    <!-- No Save button: the course is saved automatically after each change and when leaving the page. -->
 
     <Grid RowDefinitions="*,Auto">
         <ScrollView>

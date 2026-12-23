@@ -11,14 +11,16 @@ namespace FraisCAS.ViewModels;
 /// <summary>Expense parameters of a section (according to its annual programme).</summary>
 /// <param name="sections">The section store.</param>
 /// <param name="settings">The settings service, used for the default section.</param>
-/// <param name="share">The service used to send the exported section file.</param>
-public partial class SectionEditViewModel(SectionStore sections, SettingsService settings, ShareService share) : ObservableObject, IQueryAttributable
+public partial class SectionEditViewModel(SectionStore sections, SettingsService settings) : ObservableObject, IQueryAttributable
 {
     /// <summary>Rounding steps in CHF, in the same order as <see cref="RoundingOptions"/> (0 = no rounding).</summary>
     private static readonly decimal[] RoundingSteps = [0.05m, 0.10m, 0.50m, 1m, 0m];
 
     /// <summary>The section being edited.</summary>
     private Section _section = new();
+
+    /// <summary>The form as it was loaded or last saved (see <see cref="Snapshot"/>), to detect unsaved changes.</summary>
+    private string _savedForm = "";
 
     /// <summary>Gets the translated rounding choices, matching <see cref="RoundingSteps"/>.</summary>
     public string[] RoundingOptions { get; } =
@@ -63,9 +65,6 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
     /// <summary>Whether this section is the default one for new courses.</summary>
     [ObservableProperty] private bool isDefault;
 
-    /// <summary>Whether the section already exists (enables deletion).</summary>
-    [ObservableProperty] private bool isExisting;
-
     /// <summary>
     /// Receives the Shell navigation parameters: loads the section given by "id", or prepares a new
     /// section (default if it is the first one).
@@ -74,11 +73,12 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
     /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
     public async void ApplyQueryAttributes(IDictionary<string, object> query)
     {
+        var isExisting = false;
         if (query.TryGetValue("id", out var raw) && Guid.TryParse(raw?.ToString(), out var id)
             && await sections.GetAsync(id) is { } existing)
         {
             _section = existing;
-            IsExisting = true;
+            isExisting = true;
         }
         else
         {
@@ -98,40 +98,44 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         CascoPerPerson = p.CascoPerPerson > 0 ? Amount(p.CascoPerPerson) : "";
         OvernightFlatRate = Amount(p.OvernightFlatRate);
         MaxOvernightPerPerson = p.MaxOvernightPerPerson > 0 ? Amount(p.MaxOvernightPerPerson) : "";
-        // Unknown step (e.g. edited by hand): fall back to the first option.
-        RoundingIndex = Math.Max(0, Array.IndexOf(RoundingSteps, p.RoundingStep));
-        if (IsExisting) IsDefault = settings.DefaultSectionId == _section.Id;
+        // Unknown step (e.g. edited by hand): fall back to the default step, to the franc.
+        var index = Array.IndexOf(RoundingSteps, p.RoundingStep);
+        RoundingIndex = index >= 0 ? index : Array.IndexOf(RoundingSteps, new CostParameters().RoundingStep);
+        if (isExisting) IsDefault = settings.DefaultSectionId == _section.Id;
+        _savedForm = Snapshot();
     }
+
+    /// <summary>Gets whether the form differs from the section as loaded or last saved.</summary>
+    public bool HasChanges => Snapshot() != _savedForm;
+
+    /// <summary>Captures every field of the form in one string, to compare the form with its saved state.</summary>
+    /// <returns>The values of all the fields, separated by a control character that cannot be typed.</returns>
+    private string Snapshot() => string.Join('\u001f', Name, RatePerKm, MaxOvernight, LeadersShareCarCosts, LeadersShareGuideCosts,
+        AutonomousShareLeadersCarCosts, SectionReimbursesLeaders, ContributionPerDay, CascoPerPerson, OvernightFlatRate,
+        MaxOvernightPerPerson, RoundingIndex, IsDefault);
 
     /// <summary>Validates the input, saves the section and goes back.</summary>
     /// <returns>A task that completes when the section is saved or an alert has been shown.</returns>
     [RelayCommand]
     private async Task SaveAsync()
     {
-        if (await ReadFormAsync() is not { } parameters) return;
+        if (await SaveChangesAsync())
+            await Shell.Current.GoToAsync("..");
+    }
+
+    /// <summary>Validates the input and saves the section, without leaving the page.</summary>
+    /// <returns>true if the section was saved; false if the input is invalid (an alert has been shown).</returns>
+    public async Task<bool> SaveChangesAsync()
+    {
+        if (await ReadFormAsync() is not { } parameters) return false;
 
         _section.Name = Name.Trim();
         // A new parameters object: courses keep their own copy, so existing settlements are unaffected.
         _section.Parameters = parameters;
         await sections.SaveAsync(_section);
         if (IsDefault) settings.DefaultSectionId = _section.Id;
-
-        await Shell.Current.GoToAsync("..");
-    }
-
-    /// <summary>
-    /// Exports the section as shown on screen (saved or not) to a file, and opens the share sheet so that it can be
-    /// sent to another user (WhatsApp, e-mail…), who imports it from the section list.
-    /// </summary>
-    /// <returns>A task that completes when the share sheet is closed or an alert has been shown.</returns>
-    [RelayCommand]
-    private async Task ExportAsync()
-    {
-        if (await ReadFormAsync() is not { } parameters) return;
-        var exported = new Section { Name = Name.Trim(), Parameters = parameters };
-        var path = Path.Combine(FileSystem.CacheDirectory, SectionExchange.FileName(exported.Name, T("Section_FilePrefix")));
-        await File.WriteAllTextAsync(path, SectionExchange.Serialize(exported));
-        await share.ShareFileAsync(path, T("Section_ExportTitle", exported.Name), "application/json");
+        _savedForm = Snapshot();
+        return true;
     }
 
     /// <summary>Validates the form and builds the parameters it describes; shows an alert when the input is invalid.</summary>
@@ -173,15 +177,4 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
     /// <param name="value">The amount in CHF.</param>
     /// <returns>The amount with up to two decimals, invariant culture.</returns>
     private static string Amount(decimal value) => value.ToString("0.##", CultureInfo.InvariantCulture);
-
-    /// <summary>Deletes the section after confirmation and goes back.</summary>
-    /// <returns>A task that completes when the section is deleted or the user cancelled.</returns>
-    [RelayCommand]
-    private async Task DeleteAsync()
-    {
-        if (!await Dialogs.ConfirmAsync(T("Common_Delete"), T("Section_DeleteConfirm", _section.Name), T("Common_Delete")))
-            return;
-        await sections.DeleteAsync(_section.Id);
-        await Shell.Current.GoToAsync("..");
-    }
 }

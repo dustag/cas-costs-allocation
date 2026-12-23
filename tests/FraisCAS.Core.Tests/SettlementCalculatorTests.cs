@@ -63,11 +63,32 @@ public class SettlementCalculatorTests
         Assert.Equal(80m, SettlementCalculator.Compute(course).Total);
     }
 
-    /// <summary>Transfers are rounded to the default step of 5 centimes.</summary>
+    /// <summary>
+    /// By default, transfers are rounded to the nearest franc, not truncated: 16.67 gives 17 (not 16) and 16.40 gives 16
+    /// (not 17).
+    /// </summary>
+    /// <param name="amount">The leader's public transport ticket, shared by the three participants.</param>
+    /// <param name="expected">The expected transfer of each participant.</param>
+    [Theory]
+    [InlineData(50, 17)]   // 16.666… each
+    [InlineData(49.2, 16)] // 16.40 each
+    public void Transfers_are_rounded_to_the_nearest_franc_by_default(decimal amount, decimal expected)
+    {
+        var (course, leader, _, _, _) = Sample();
+        Assert.Equal(1m, new CostParameters().RoundingStep);
+        course.Expenses.Add(new LeaderPublicTransportExpense { PayerId = leader.Id, Amount = amount });
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.All(s.Transfers, t => Assert.Equal(expected, t.Amount));
+    }
+
+    /// <summary>Transfers are rounded to 5 centimes when the section uses that step.</summary>
     [Fact]
     public void Transfers_are_rounded_to_five_centimes()
     {
         var (course, leader, _, _, _) = Sample();
+        course.Parameters.RoundingStep = 0.05m;
         course.Expenses.Add(new LeaderPublicTransportExpense { PayerId = leader.Id, Amount = 50m }); // 16.666… each
 
         var s = SettlementCalculator.Compute(course);

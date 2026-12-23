@@ -90,6 +90,8 @@
             </Border>
 
             <Button Text="{loc:Translate Common_Save}" Command="{Binding SaveCommand}" />
+            <!-- Sends the parameters on screen to another user, who imports them from the section list. -->
+            <Button Text="{loc:Translate Section_Export}" Style="{StaticResource SecondaryButton}" Command="{Binding ExportCommand}" />
             <Button Text="{loc:Translate Section_Delete}" Style="{StaticResource SecondaryButton}" Command="{Binding DeleteCommand}"
                     IsVisible="{Binding IsExisting}" />
         </VerticalStackLayout>

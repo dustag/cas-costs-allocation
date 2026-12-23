@@ -88,6 +88,9 @@
                         <!-- Transfers -->
                         <Label Text="{loc:Translate Settlement_Transfers}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}"
                                Margin="0,8,0,0" IsVisible="{Binding HasTransfers}" />
+                        <!-- Course option: every transfer goes to or from the main leader. -->
+                        <Label Text="{Binding ThroughLeaderText}" IsVisible="{Binding ThroughLeaderText, Converter={StaticResource IsNotEmpty}}"
+                               TextColor="{StaticResource SacText}" FontSize="13" />
                         <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="4">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TransferItem">

@@ -29,7 +29,8 @@ public sealed class SectionSummary(Section section, bool isDefault)
 /// <summary>List of the user's sections.</summary>
 /// <param name="sections">The section store.</param>
 /// <param name="settings">The settings service, used to flag the default section.</param>
-public partial class SectionsViewModel(SectionStore sections, SettingsService settings) : ObservableObject
+/// <param name="importer">The service that imports section files.</param>
+public partial class SectionsViewModel(SectionStore sections, SettingsService settings, SectionImporter importer) : ObservableObject
 {
     /// <summary>Gets the sections, sorted by name.</summary>
     public ObservableCollection<SectionSummary> Sections { get; } = [];
@@ -48,6 +49,47 @@ public partial class SectionsViewModel(SectionStore sections, SettingsService se
     /// <returns>A task that completes when the navigation is done.</returns>
     [RelayCommand]
     private Task AddAsync() => Shell.Current.GoToAsync("section");
+
+    /// <summary>
+    /// File types offered by the file picker. A file received through WhatsApp or e-mail is not always typed as JSON
+    /// (often "application/octet-stream" on Android), so generic types are accepted too; the content is checked anyway.
+    /// </summary>
+    private static readonly FilePickerFileType SectionFileTypes = new(new Dictionary<DevicePlatform, IEnumerable<string>>
+    {
+        [DevicePlatform.Android] = (string[])["application/json", "application/octet-stream", "text/plain"],
+        [DevicePlatform.iOS] = (string[])["public.json", "public.data", "public.plain-text"],
+        [DevicePlatform.MacCatalyst] = (string[])["public.json", "public.data", "public.plain-text"],
+        [DevicePlatform.WinUI] = (string[])[SectionExchange.FileExtension],
+    });
+
+    /// <summary>
+    /// Imports a section exported by another user, picked with the file picker. The list is reloaded by the page,
+    /// which listens to <see cref="SectionImporter.Imported"/>.
+    /// </summary>
+    /// <returns>A task that completes when the section is imported or the user cancelled.</returns>
+    [RelayCommand]
+    private async Task ImportAsync()
+    {
+        var file = await FilePicker.Default.PickAsync(new PickOptions
+        {
+            PickerTitle = T("Sections_Import"),
+            FileTypes = SectionFileTypes,
+        });
+        if (file is null) return; // picker cancelled
+
+        string json;
+        try
+        {
+            await using var stream = await file.OpenReadAsync();
+            json = SectionImporter.ReadSmallText(stream);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            await Dialogs.AlertAsync(T("Sections_Import"), T("Sections_ImportInvalid", file.FileName));
+            return;
+        }
+        await importer.ImportAsync(json, file.FileName);
+    }
 
     /// <summary>Opens the edit page of a section.</summary>
     /// <param name="item">The section to open.</param>

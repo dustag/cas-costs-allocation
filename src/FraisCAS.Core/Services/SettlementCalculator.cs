@@ -120,6 +120,9 @@ public sealed class Settlement
     /// <summary>Gets the Casco collected by the main leader for the section, in CHF (0 when none).</summary>
     public decimal Casco { get; init; }
 
+    /// <summary>Gets whether every transfer goes through <see cref="MainLeader"/> (<see cref="Course.PaymentsThroughLeader"/>).</summary>
+    public bool PaymentsThroughLeader { get; init; }
+
     /// <summary>Gets the main leader (first leader of the course), who collects the Casco and contributions; null without leader.</summary>
     public Person? MainLeader { get; init; }
 
@@ -262,7 +265,9 @@ public static class SettlementCalculator
         {
             Lines = lines,
             Balances = balances,
-            Transfers = ComputeTransfers(balances, p.RoundingStep),
+            Transfers = course.PaymentsThroughLeader && mainLeader is not null
+                ? ComputeTransfersThrough(balances, mainLeader, p.RoundingStep)
+                : ComputeTransfers(balances, p.RoundingStep),
             Warnings = warnings,
             ParticipantCount = participants.Count,
             LeaderCount = people.Count - participants.Count,
@@ -270,6 +275,7 @@ public static class SettlementCalculator
             Claim = claim,
             Casco = casco,
             MainLeader = mainLeader,
+            PaymentsThroughLeader = course.PaymentsThroughLeader && mainLeader is not null,
         };
     }
 
@@ -373,6 +379,27 @@ public static class SettlementCalculator
         if (leadersPart == 0) return;
         var partOfLeaders = leadersPart / leaderShareMembers.Count;
         foreach (var m in leaderShareMembers) share[m.Id] += partOfLeaders;
+    }
+
+    /// <summary>
+    /// Transfers when every payment goes through one person (the main leader): each debtor pays the hub their whole
+    /// debt, then the hub pays each creditor their whole credit. Debts are listed first, since the hub pays back with
+    /// the money collected.
+    /// </summary>
+    /// <param name="balances">The balances of every person.</param>
+    /// <param name="hub">The person who collects and pays back; their own balance is settled by the difference.</param>
+    /// <param name="roundingStep">The rounding step applied to each transfer, in CHF (0 = round to the centime).</param>
+    /// <returns>The list of transfers, each with a positive rounded amount, largest first then by name within each direction.</returns>
+    public static IReadOnlyList<Transfer> ComputeTransfersThrough(IEnumerable<PersonBalance> balances, Person hub, decimal roundingStep)
+    {
+        // Each transfer is rounded on its own: the hub absorbs the rounding residue (a few centimes at most).
+        var others = balances.Where(b => b.Person != hub)
+            .Select(b => (b.Person, Amount: Money.Round(Math.Abs(b.Net), roundingStep), Pays: b.Net < 0))
+            .Where(x => x.Amount > 0)
+            .ToList();
+        return others.Where(x => x.Pays).OrderByDescending(x => x.Amount).ThenBy(x => x.Person.Name).Select(x => new Transfer(x.Person, hub, x.Amount))
+            .Concat(others.Where(x => !x.Pays).OrderByDescending(x => x.Amount).ThenBy(x => x.Person.Name).Select(x => new Transfer(hub, x.Person, x.Amount)))
+            .ToList();
     }
 
     /// <summary>Greedy algorithm: the largest debtor pays the largest creditor, and so on (at most n-1 transfers).</summary>

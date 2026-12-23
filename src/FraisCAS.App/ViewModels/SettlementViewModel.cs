@@ -85,6 +85,9 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
     /// <summary>Sentence telling who pays the Casco to the section, when there is no claim; empty otherwise.</summary>
     [ObservableProperty] private string cascoText = "";
 
+    /// <summary>Sentence telling that all payments go through the main leader; empty when transfers are direct.</summary>
+    [ObservableProperty] private string throughLeaderText = "";
+
     /// <summary>Course title (or placeholder).</summary>
     [ObservableProperty] private string courseTitle = "";
 
@@ -177,6 +180,9 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         Transfers.Clear();
         foreach (var t in s.Transfers) Transfers.Add(new TransferItem(t));
         HasTransfers = Transfers.Count > 0;
+        ThroughLeaderText = s.PaymentsThroughLeader && HasTransfers && s.MainLeader is not null
+            ? T("Settlement_ThroughLeader", s.MainLeader.Name)
+            : "";
 
         BuildClaim(s.Claim, p);
         // Without a claim to the section, the Casco collected by the main leader is paid to the section separately.
@@ -294,6 +300,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         {
             sb.AppendLine();
             sb.AppendLine(T("Settlement_Transfers") + colon.TrimEnd());
+            if (!string.IsNullOrEmpty(ThroughLeaderText)) sb.AppendLine(ThroughLeaderText);
             foreach (var t in Transfers) sb.AppendLine("→ " + t.Text);
         }
         if (!string.IsNullOrEmpty(CascoText))

@@ -21,8 +21,12 @@ The app itself is available in French, German and Italian. Interface labels belo
 - **Sections**: parameters specific to each section (km rate, overnight cap, rounding, whether leaders are exempt,
   car share of autonomous participants, reimbursement of the leaders by the section, Casco). Yverdon and Neuchâtel
   are built in with the settings of their rules; they are added on first launch and can be edited or deleted. They are copied into the tour, so older settlements do not change when the
-  section is edited.
-- **Settlement**: details, share per person, transfers (minimal number of payments, rounded to CHF 0.05).
+  section is edited. A section can be exported to a small JSON file and sent to someone else, who imports it from
+  the section list, or simply opens with Frais CAS (Android and iOS: tap the file in WhatsApp, Mail or a file
+  manager); importing a section whose name already exists replaces its parameters only after confirmation.
+- **Settlement**: details, share per person, transfers (minimal number of payments, rounded to CHF 0.05). A tour
+  can instead route every payment through the main leader, who collects the debts and pays back those who advanced
+  money.
 - **Sending**: image of the settlement through the share sheet (WhatsApp, Messages, e-mail…), e-mail with the
   image attached, text by WhatsApp or SMS.
 - **TWINT**: copies the amount and opens the TWINT app (see limitations below).

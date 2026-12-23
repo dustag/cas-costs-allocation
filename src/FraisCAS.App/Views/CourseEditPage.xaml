@@ -39,15 +39,27 @@
                         <VerticalStackLayout IsVisible="{Binding IsSectionReimbursing}" Spacing="6">
                             <Label Text="{loc:Translate Course_Days}" Style="{StaticResource FieldLabel}" />
                             <Entry Text="{Binding Days}" Keyboard="Numeric" Placeholder="1" />
-                            <HorizontalStackLayout Spacing="4" Margin="-8,0,0,0">
+                            <!-- A grid, not a horizontal stack: the stack does not limit the caption width, which was cut off on phones. -->
+                            <Grid ColumnDefinitions="40,*" ColumnSpacing="4" Margin="-8,0,0,0">
                                 <CheckBox IsChecked="{Binding ParticipantContribution}" MinimumWidthRequest="0" WidthRequest="40" VerticalOptions="Center" />
-                                <Label Text="{Binding ContributionText}" VerticalOptions="Center" LineBreakMode="WordWrap" MaximumWidthRequest="600">
+                                <Label Grid.Column="1" Text="{Binding ContributionText}" VerticalOptions="Center" LineBreakMode="WordWrap">
                                     <Label.GestureRecognizers>
                                         <TapGestureRecognizer Command="{Binding ToggleParticipantContributionCommand}" />
                                     </Label.GestureRecognizers>
                                 </Label>
-                            </HorizontalStackLayout>
+                            </Grid>
                         </VerticalStackLayout>
+
+                        <!-- Settlement option: the main leader (first leader) collects all debts and pays back the creditors. -->
+                        <!-- A grid, not a horizontal stack: the stack does not limit the caption width, which was cut off on phones. -->
+                        <Grid ColumnDefinitions="40,*" ColumnSpacing="4" Margin="-8,0,0,0">
+                            <CheckBox IsChecked="{Binding PaymentsThroughLeader}" MinimumWidthRequest="0" WidthRequest="40" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{loc:Translate Course_PaymentsThroughLeader}" VerticalOptions="Center" LineBreakMode="WordWrap">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding TogglePaymentsThroughLeaderCommand}" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </Grid>
 
                         <Label Text="{loc:Translate Course_Notes}" Style="{StaticResource FieldLabel}" />
                         <Editor Text="{Binding Notes}" AutoSize="TextChanges" Placeholder="{loc:Translate Course_NotesPlaceholder}" />

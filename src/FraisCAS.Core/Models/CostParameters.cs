@@ -30,8 +30,11 @@ public sealed class CostParameters
     /// </summary>
     public bool AutonomousShareLeadersCarCosts { get; set; } = true;
 
-    /// <summary>Gets or sets the rounding step of amounts to transfer, in CHF (0.05 = 5 centimes). 0 means no rounding.</summary>
-    public decimal RoundingStep { get; set; } = 0.05m;
+    /// <summary>
+    /// Gets or sets the rounding step of amounts to transfer, in CHF (1 = to the franc, 0.05 = 5 centimes); 0 means no
+    /// rounding. Amounts are rounded to the nearest step (half away from zero), never truncated.
+    /// </summary>
+    public decimal RoundingStep { get; set; } = 1m;
 
     /// <summary>
     /// Gets or sets whether the section, not the participants, reimburses the leaders' costs (e.g. Neuchâtel,

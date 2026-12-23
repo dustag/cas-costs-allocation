@@ -32,7 +32,7 @@ public static class SectionPresets
         new Section
         {
             Name = YverdonName,
-            Parameters = new CostParameters { RatePerKm = 0.50m, RoundingStep = 0.05m },
+            Parameters = new CostParameters { RatePerKm = 0.50m, RoundingStep = 1m },
         },
         new Section
         {
@@ -40,7 +40,7 @@ public static class SectionPresets
             Parameters = new CostParameters
             {
                 RatePerKm = 0.50m,
-                RoundingStep = 0.05m,
+                RoundingStep = 1m,
                 SectionReimbursesLeaders = true,
                 ContributionPerDay = 5m,
                 CascoPerPerson = 1m,

@@ -98,8 +98,9 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
         CascoPerPerson = p.CascoPerPerson > 0 ? Amount(p.CascoPerPerson) : "";
         OvernightFlatRate = Amount(p.OvernightFlatRate);
         MaxOvernightPerPerson = p.MaxOvernightPerPerson > 0 ? Amount(p.MaxOvernightPerPerson) : "";
-        // Unknown step (e.g. edited by hand): fall back to the first option.
-        RoundingIndex = Math.Max(0, Array.IndexOf(RoundingSteps, p.RoundingStep));
+        // Unknown step (e.g. edited by hand): fall back to the default step, to the franc.
+        var index = Array.IndexOf(RoundingSteps, p.RoundingStep);
+        RoundingIndex = index >= 0 ? index : Array.IndexOf(RoundingSteps, new CostParameters().RoundingStep);
         if (isExisting) IsDefault = settings.DefaultSectionId == _section.Id;
         _savedForm = Snapshot();
     }

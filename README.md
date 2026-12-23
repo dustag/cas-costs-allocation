@@ -24,7 +24,7 @@ The app itself is available in French, German and Italian. Interface labels belo
   section is edited. A section can be exported to a small JSON file and sent to someone else, who imports it from
   the section list, or simply opens with Frais CAS (Android and iOS: tap the file in WhatsApp, Mail or a file
   manager); importing a section whose name already exists replaces its parameters only after confirmation.
-- **Settlement**: details, share per person, transfers (minimal number of payments, rounded to CHF 0.05). A tour
+- **Settlement**: details, share per person, transfers (minimal number of payments, rounded to the nearest franc by default). A tour
   can instead route every payment through the main leader, who collects the debts and pays back those who advanced
   money.
 - **Sending**: image of the settlement through the share sheet (WhatsApp, Messages, e-mail…), e-mail with the

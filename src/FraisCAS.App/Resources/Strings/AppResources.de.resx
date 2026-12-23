@@ -148,6 +148,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Tab_Courses" xml:space="preserve"><value>Touren</value></data>
   <data name="Tab_Sections" xml:space="preserve"><value>Sektionen</value></data>
   <data name="Tab_Settings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="Twint_ChooseApp" xml:space="preserve"><value>Welche TWINT-App öffnen?</value></data>
   <data name="Twint_Heading" xml:space="preserve"><value>Mit TWINT bezahlen</value></data>
   <data name="Twint_Help" xml:space="preserve"><value>TWINT erlaubt anderen Apps nicht, eine Zahlung zwischen Privatpersonen vorzubereiten. Der Betrag wird kopiert und TWINT geöffnet: «Senden» oder «Anfordern» wählen, dann die Person.</value></data>
   <data name="Twint_Instructions" xml:space="preserve"><value>Betrag {0} kopiert.

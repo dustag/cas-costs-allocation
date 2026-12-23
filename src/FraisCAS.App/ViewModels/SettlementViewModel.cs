@@ -405,7 +405,19 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         if (!await Dialogs.ConfirmAsync("TWINT", message, T("Twint_Open")))
             return;
 
-        if (!await twint.PrepareAndOpenAsync(t.Amount))
+        // Several TWINT apps may be installed (generic app + banks' apps): let the user pick one.
+        var apps = twint.FindApps();
+        var app = apps.FirstOrDefault();
+        if (apps.Count > 1)
+        {
+            // Names are made unique so that the chosen button maps back to a single app.
+            var names = apps.Select(a => apps.Count(b => b.Name == a.Name) > 1 ? $"{a.Name} ({a.Id})" : a.Name).ToArray();
+            var choice = await Dialogs.ChooseAsync(T("Twint_ChooseApp"), null, names);
+            if (choice is null) return;
+            app = apps[Array.IndexOf(names, choice)];
+        }
+
+        if (!await twint.PrepareAndOpenAsync(t.Amount, app))
             await Dialogs.AlertAsync("TWINT", T("Twint_NotInstalled"));
     }
 

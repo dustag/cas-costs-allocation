@@ -148,6 +148,7 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Tab_Courses" xml:space="preserve"><value>Courses</value></data>
   <data name="Tab_Sections" xml:space="preserve"><value>Sections</value></data>
   <data name="Tab_Settings" xml:space="preserve"><value>Réglages</value></data>
+  <data name="Twint_ChooseApp" xml:space="preserve"><value>Quelle application TWINT ouvrir ?</value></data>
   <data name="Twint_Heading" xml:space="preserve"><value>Payer avec TWINT</value></data>
   <data name="Twint_Help" xml:space="preserve"><value>TWINT ne permet pas aux autres applications de préparer un paiement entre particuliers. Le montant est copié, puis TWINT s'ouvre : choisissez « Envoyer » ou « Demander », puis la personne.</value></data>
   <data name="Twint_Instructions" xml:space="preserve"><value>Montant {0} copié.

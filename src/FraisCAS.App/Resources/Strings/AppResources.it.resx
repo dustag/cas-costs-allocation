@@ -148,6 +148,7 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Tab_Courses" xml:space="preserve"><value>Gite</value></data>
   <data name="Tab_Sections" xml:space="preserve"><value>Sezioni</value></data>
   <data name="Tab_Settings" xml:space="preserve"><value>Impostazioni</value></data>
+  <data name="Twint_ChooseApp" xml:space="preserve"><value>Quale app TWINT aprire?</value></data>
   <data name="Twint_Heading" xml:space="preserve"><value>Pagare con TWINT</value></data>
   <data name="Twint_Help" xml:space="preserve"><value>TWINT non permette ad altre app di preparare un pagamento tra privati. L'importo viene copiato e TWINT si apre: scegliete «Inviare» o «Richiedere», poi la persona.</value></data>
   <data name="Twint_Instructions" xml:space="preserve"><value>Importo {0} copiato.

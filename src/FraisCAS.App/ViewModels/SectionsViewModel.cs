@@ -49,6 +49,63 @@ public partial class SectionsViewModel(SectionStore sections, SettingsService se
     [RelayCommand]
     private Task AddAsync() => Shell.Current.GoToAsync("section");
 
+    /// <summary>
+    /// File types offered by the file picker. A file received through WhatsApp or e-mail is not always typed as JSON
+    /// (often "application/octet-stream" on Android), so generic types are accepted too; the content is checked anyway.
+    /// </summary>
+    private static readonly FilePickerFileType SectionFileTypes = new(new Dictionary<DevicePlatform, IEnumerable<string>>
+    {
+        [DevicePlatform.Android] = (string[])["application/json", "application/octet-stream", "text/plain"],
+        [DevicePlatform.iOS] = (string[])["public.json", "public.data", "public.plain-text"],
+        [DevicePlatform.MacCatalyst] = (string[])["public.json", "public.data", "public.plain-text"],
+        [DevicePlatform.WinUI] = (string[])[SectionExchange.FileExtension],
+    });
+
+    /// <summary>
+    /// Imports a section exported by another user. When a section with the same name exists, its parameters are
+    /// replaced only after confirmation; it keeps its identifier, so courses linked to it and the default choice stay.
+    /// </summary>
+    /// <returns>A task that completes when the section is imported or the user cancelled.</returns>
+    [RelayCommand]
+    private async Task ImportAsync()
+    {
+        var file = await FilePicker.Default.PickAsync(new PickOptions
+        {
+            PickerTitle = T("Sections_Import"),
+            FileTypes = SectionFileTypes,
+        });
+        if (file is null) return; // picker cancelled
+
+        Section imported;
+        try
+        {
+            await using var stream = await file.OpenReadAsync();
+            using var reader = new StreamReader(stream);
+            imported = SectionExchange.Deserialize(await reader.ReadToEndAsync());
+        }
+        catch (Exception ex) when (ex is FormatException or IOException or UnauthorizedAccessException)
+        {
+            await Dialogs.AlertAsync(T("Sections_Import"), T("Sections_ImportInvalid", file.FileName));
+            return;
+        }
+
+        if (await sections.FindByNameAsync(imported.Name) is { } existing)
+        {
+            if (!await Dialogs.ConfirmAsync(T("Sections_Import"), T("Sections_ImportReplace", existing.Name), T("Sections_ImportReplaceAccept")))
+                return;
+            // Courses keep their own copy of the parameters: replacing those of the section does not change them.
+            existing.Parameters = imported.Parameters;
+            await sections.SaveAsync(existing);
+        }
+        else
+        {
+            await sections.SaveAsync(imported);
+        }
+
+        await LoadAsync();
+        await Dialogs.AlertAsync(T("Sections_Import"), T("Sections_Imported", imported.Name));
+    }
+
     /// <summary>Opens the edit page of a section.</summary>
     /// <param name="item">The section to open.</param>
     /// <returns>A task that completes when the navigation is done.</returns>

@@ -202,4 +202,14 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Section_CascoHelp" xml:space="preserve"><value>Fondo «danni ai veicoli» pagato da ogni persona in auto, capigita compresi, e incassato dal capogita per la sezione. Vuoto: nessun Casco.</value></data>
   <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
   <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} versa {1} di Casco alla sezione.</value></data>
+  <data name="Section_Export" xml:space="preserve"><value>Esporta per condividere</value></data>
+  <data name="Section_ExportTitle" xml:space="preserve"><value>Sezione {0}</value></data>
+  <data name="Section_FilePrefix" xml:space="preserve"><value>Sezione</value></data>
+  <data name="Sections_Import" xml:space="preserve"><value>Importa</value></data>
+  <data name="Sections_ImportInvalid" xml:space="preserve"><value>Il file «{0}» non è una sezione esportata da Frais CAS.</value></data>
+  <data name="Sections_ImportReplace" xml:space="preserve"><value>La sezione «{0}» esiste già. Sostituire i suoi parametri con quelli del file? Le gite esistenti mantengono i loro parametri.</value></data>
+  <data name="Sections_ImportReplaceAccept" xml:space="preserve"><value>Sostituisci</value></data>
+  <data name="Sections_Imported" xml:space="preserve"><value>La sezione «{0}» è stata importata.</value></data>
+  <data name="Course_PaymentsThroughLeader" xml:space="preserve"><value>Tutti i versamenti passano dal capogita, che poi ridistribuisce</value></data>
+  <data name="Settlement_ThroughLeader" xml:space="preserve"><value>Tutti i versamenti passano da {0} (capogita), che poi ridistribuisce.</value></data>
 </root>

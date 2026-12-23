@@ -202,4 +202,14 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Section_CascoHelp" xml:space="preserve"><value>Fonds «Fahrzeugschäden», bezahlt von jeder mitfahrenden Person, Tourenleitung inbegriffen, und von der Tourenleitung für die Sektion eingezogen. Leer: kein Casco.</value></data>
   <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
   <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} überweist der Sektion {1} Casco.</value></data>
+  <data name="Section_Export" xml:space="preserve"><value>Zum Teilen exportieren</value></data>
+  <data name="Section_ExportTitle" xml:space="preserve"><value>Sektion {0}</value></data>
+  <data name="Section_FilePrefix" xml:space="preserve"><value>Sektion</value></data>
+  <data name="Sections_Import" xml:space="preserve"><value>Importieren</value></data>
+  <data name="Sections_ImportInvalid" xml:space="preserve"><value>Die Datei «{0}» ist keine von Frais CAS exportierte Sektion.</value></data>
+  <data name="Sections_ImportReplace" xml:space="preserve"><value>Die Sektion «{0}» existiert bereits. Ihre Parameter durch jene der Datei ersetzen? Bestehende Touren behalten ihre Parameter.</value></data>
+  <data name="Sections_ImportReplaceAccept" xml:space="preserve"><value>Ersetzen</value></data>
+  <data name="Sections_Imported" xml:space="preserve"><value>Die Sektion «{0}» wurde importiert.</value></data>
+  <data name="Course_PaymentsThroughLeader" xml:space="preserve"><value>Alle Zahlungen laufen über die Tourenleitung, die das Geld danach weiterleitet</value></data>
+  <data name="Settlement_ThroughLeader" xml:space="preserve"><value>Alle Zahlungen laufen über {0} (TL), die das Geld danach weiterleitet.</value></data>
 </root>

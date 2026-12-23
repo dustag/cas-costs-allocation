@@ -40,6 +40,12 @@ public sealed class SectionStore(SettingsService settings)
     /// <returns>The section, or null if not found.</returns>
     public async Task<Section?> GetAsync(Guid id) => (await GetAllAsync()).FirstOrDefault(s => s.Id == id);
 
+    /// <summary>Finds a section by name, ignoring case (used to detect an import that would replace a section).</summary>
+    /// <param name="name">The section name.</param>
+    /// <returns>The section with this name, or null if there is none.</returns>
+    public async Task<Section?> FindByNameAsync(string name) =>
+        (await GetAllAsync()).FirstOrDefault(s => string.Equals(s.Name.Trim(), name.Trim(), StringComparison.CurrentCultureIgnoreCase));
+
     /// <summary>Gets the default section.</summary>
     /// <returns>The default section, or the first one if no default is set, or null if there is none.</returns>
     public async Task<Section?> GetDefaultAsync()

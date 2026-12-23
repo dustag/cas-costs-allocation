@@ -49,15 +49,16 @@ public sealed class ShareService
     }
 #endif
 
-    /// <summary>Opens the system share sheet with a PNG image.</summary>
-    /// <param name="path">The path of the PNG file.</param>
+    /// <summary>Opens the system share sheet with a file.</summary>
+    /// <param name="path">The path of the file.</param>
     /// <param name="title">The title of the share sheet.</param>
+    /// <param name="contentType">The MIME type of the file; a PNG image by default.</param>
     /// <returns>A task that completes when the share sheet is closed.</returns>
-    public Task ShareFileAsync(string path, string title) =>
+    public Task ShareFileAsync(string path, string title, string contentType = "image/png") =>
         Share.Default.RequestAsync(new ShareFileRequest
         {
             Title = title,
-            File = new ShareFile(path, "image/png"),
+            File = new ShareFile(path, contentType),
         });
 
     /// <summary>Opens the system share sheet with plain text.</summary>

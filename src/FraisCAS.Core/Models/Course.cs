@@ -33,6 +33,13 @@ public sealed class Course
     /// </summary>
     public bool ParticipantContribution { get; set; } = true;
 
+    /// <summary>
+    /// Gets or sets whether all payments go through the main leader (first leader of the course): everyone who owes
+    /// money pays the main leader, who then pays back everyone who advanced money. Simpler to follow than direct
+    /// transfers between participants, at the cost of more transfers. Ignored when the course has no leader.
+    /// </summary>
+    public bool PaymentsThroughLeader { get; set; }
+
     /// <summary>Gets or sets the participants and leaders of the course.</summary>
     public List<Person> People { get; set; } = [];
 

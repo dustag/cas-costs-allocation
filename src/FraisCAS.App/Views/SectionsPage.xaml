@@ -36,6 +36,10 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
-        <Button Grid.Row="1" Text="{loc:Translate Sections_Add}" Command="{Binding AddCommand}" Margin="16" />
+        <!-- Import sits beside "Add": both create a section, from scratch or from a file sent by another user. -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="16">
+            <Button Text="{loc:Translate Sections_Import}" Style="{StaticResource SecondaryButton}" Command="{Binding ImportCommand}" />
+            <Button Grid.Column="1" Text="{loc:Translate Sections_Add}" Command="{Binding AddCommand}" />
+        </Grid>
     </Grid>
 </ContentPage>

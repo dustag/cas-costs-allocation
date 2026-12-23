@@ -11,7 +11,8 @@ namespace FraisCAS.ViewModels;
 /// <summary>Expense parameters of a section (according to its annual programme).</summary>
 /// <param name="sections">The section store.</param>
 /// <param name="settings">The settings service, used for the default section.</param>
-public partial class SectionEditViewModel(SectionStore sections, SettingsService settings) : ObservableObject, IQueryAttributable
+/// <param name="share">The service used to send the exported section file.</param>
+public partial class SectionEditViewModel(SectionStore sections, SettingsService settings, ShareService share) : ObservableObject, IQueryAttributable
 {
     /// <summary>Rounding steps in CHF, in the same order as <see cref="RoundingOptions"/> (0 = no rounding).</summary>
     private static readonly decimal[] RoundingSteps = [0.05m, 0.10m, 0.50m, 1m, 0m];
@@ -107,10 +108,40 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
     [RelayCommand]
     private async Task SaveAsync()
     {
+        if (await ReadFormAsync() is not { } parameters) return;
+
+        _section.Name = Name.Trim();
+        // A new parameters object: courses keep their own copy, so existing settlements are unaffected.
+        _section.Parameters = parameters;
+        await sections.SaveAsync(_section);
+        if (IsDefault) settings.DefaultSectionId = _section.Id;
+
+        await Shell.Current.GoToAsync("..");
+    }
+
+    /// <summary>
+    /// Exports the section as shown on screen (saved or not) to a file, and opens the share sheet so that it can be
+    /// sent to another user (WhatsApp, e-mail…), who imports it from the section list.
+    /// </summary>
+    /// <returns>A task that completes when the share sheet is closed or an alert has been shown.</returns>
+    [RelayCommand]
+    private async Task ExportAsync()
+    {
+        if (await ReadFormAsync() is not { } parameters) return;
+        var exported = new Section { Name = Name.Trim(), Parameters = parameters };
+        var path = Path.Combine(FileSystem.CacheDirectory, SectionExchange.FileName(exported.Name, T("Section_FilePrefix")));
+        await File.WriteAllTextAsync(path, SectionExchange.Serialize(exported));
+        await share.ShareFileAsync(path, T("Section_ExportTitle", exported.Name), "application/json");
+    }
+
+    /// <summary>Validates the form and builds the parameters it describes; shows an alert when the input is invalid.</summary>
+    /// <returns>The parameters, or null when the name is missing or a number is invalid.</returns>
+    private async Task<CostParameters?> ReadFormAsync()
+    {
         if (string.IsNullOrWhiteSpace(Name))
         {
             await Dialogs.AlertAsync(T("Section_Title"), T("Section_NameRequired"));
-            return;
+            return null;
         }
         if (!Money.TryParse(RatePerKm, out var rate) || rate < 0 || !Money.TryParse(MaxOvernight, out var max) || max < 0
             || !Money.TryParse(ContributionPerDay, out var contribution) || contribution < 0
@@ -119,12 +150,10 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
             || !Money.TryParse(MaxOvernightPerPerson, out var maxPerPerson) || maxPerPerson < 0)
         {
             await Dialogs.AlertAsync(T("Section_Title"), T("Section_InvalidNumber"));
-            return;
+            return null;
         }
 
-        _section.Name = Name.Trim();
-        // A new parameters object: courses keep their own copy, so existing settlements are unaffected.
-        _section.Parameters = new CostParameters
+        return new CostParameters
         {
             RatePerKm = rate,
             MaxOvernightPerNight = max,
@@ -138,10 +167,6 @@ public partial class SectionEditViewModel(SectionStore sections, SettingsService
             OvernightFlatRate = flatRate,
             MaxOvernightPerPerson = maxPerPerson,
         };
-        await sections.SaveAsync(_section);
-        if (IsDefault) settings.DefaultSectionId = _section.Id;
-
-        await Shell.Current.GoToAsync("..");
     }
 
     /// <summary>Formats an amount for an entry field ("5", "0.5", "70").</summary>

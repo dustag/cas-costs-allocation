@@ -32,6 +32,10 @@ le reste de votre carnet d'adresses.
 l'application que vous choisissez, qui applique sa propre politique de confidentialité. Pour TWINT, le montant est
 copié dans le presse-papiers et l'application TWINT est ouverte : l'application ne transmet rien à TWINT.
 
+**Échange de sections.** Une section exportée est un fichier qui contient seulement son nom et ses paramètres de
+défraiement, sans aucune personne ni course ; vous choisissez à qui l'envoyer. L'application ne lit un fichier à
+importer que lorsque vous le choisissez vous-même.
+
 **Liens.** Les liens vers GitHub (signaler un problème, code source) s'ouvrent dans votre navigateur. GitHub applique
 sa propre politique de confidentialité.
 
@@ -68,6 +72,10 @@ E-Mail-Adresse des gewählten Kontakts werden in die Tour übernommen. Die App l
 gewählte App übergeben, für die deren eigene Datenschutzerklärung gilt. Für TWINT wird der Betrag in die
 Zwischenablage kopiert und die TWINT-App geöffnet: Die App übermittelt nichts an TWINT.
 
+**Austausch von Sektionen.** Eine exportierte Sektion ist eine Datei, die nur ihren Namen und ihre
+Entschädigungsparameter enthält, ohne Personen oder Touren; Sie wählen, an wen Sie sie senden. Die App liest eine zu
+importierende Datei nur, wenn Sie sie selbst auswählen.
+
 **Links.** Die Links zu GitHub (Problem melden, Quellcode) öffnen sich in Ihrem Browser. Es gilt die
 Datenschutzerklärung von GitHub.
 
@@ -102,6 +110,10 @@ il nome, il numero di telefono e l'indirizzo e-mail del contatto scelto. L'app n
 all'app che scegliete, che applica la propria informativa sulla privacy. Per TWINT, l'importo viene copiato negli
 appunti e si apre l'app TWINT: l'app non trasmette nulla a TWINT.
 
+**Scambio di sezioni.** Una sezione esportata è un file che contiene solo il suo nome e i suoi parametri di
+rimborso, senza persone né gite; siete voi a scegliere a chi inviarlo. L'app legge un file da importare solo quando
+lo scegliete voi stessi.
+
 **Link.** I link verso GitHub (segnalare un problema, codice sorgente) si aprono nel vostro browser. Si applica
 l'informativa sulla privacy di GitHub.
 
@@ -135,6 +147,9 @@ address of the contact you choose are copied into the tour. The app does not rea
 **Sharing and payment.** When you share a settlement (image, WhatsApp, e-mail, SMS), it is handed to the app you
 choose, whose own privacy policy applies. For TWINT, the amount is copied to the clipboard and the TWINT app is
 opened: the app sends nothing to TWINT.
+
+**Section exchange.** An exported section is a file that only holds its name and its reimbursement parameters, with
+no people or tours; you choose whom to send it to. The app only reads a file to import when you pick it yourself.
 
 **Links.** The links to GitHub (report a problem, source code) open in your browser. GitHub's privacy policy applies.
 

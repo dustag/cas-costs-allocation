@@ -418,4 +418,41 @@ public class SettlementCalculatorTests
             (neuchatel.RatePerKm, neuchatel.ContributionPerDay, neuchatel.CascoPerPerson, neuchatel.OvernightFlatRate, neuchatel.MaxOvernightPerPerson));
         Assert.NotEqual(presets[0].Id, presets[1].Id);
     }
+
+    /// <summary>
+    /// When payments go through the main leader, every debtor pays the leader and the leader pays back every creditor,
+    /// instead of the participants paying each other.
+    /// </summary>
+    [Fact]
+    public void Payments_through_leader_route_every_transfer_via_the_main_leader()
+    {
+        var (course, leader, a, b, c) = Sample();
+        course.Parameters.RoundingStep = 0m;
+        // A drives (120 km × 0.50 = 60.–), B pays the guide (90.–): each participant owes 50.–.
+        course.Expenses.Add(new CarExpense { PayerId = a.Id, Kilometers = 120 });
+        course.Expenses.Add(new GuideExpense { PayerId = b.Id, Amount = 90m });
+        course.PaymentsThroughLeader = true;
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.True(s.PaymentsThroughLeader);
+        Assert.All(s.Transfers, t => Assert.True(t.From == leader || t.To == leader));
+        Assert.Equal([(c, leader, 50m), (leader, b, 40m), (leader, a, 10m)],
+            s.Transfers.Select(t => (t.From, t.To, t.Amount)));
+    }
+
+    /// <summary>Without a leader, the option is ignored and the participants pay each other directly.</summary>
+    [Fact]
+    public void Payments_through_leader_is_ignored_without_leader()
+    {
+        var a = new Person { Name = "A" };
+        var b = new Person { Name = "B" };
+        var course = new Course { People = [a, b], PaymentsThroughLeader = true };
+        course.Expenses.Add(new CarExpense { PayerId = a.Id, Kilometers = 100 }); // 50.–
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.False(s.PaymentsThroughLeader);
+        Assert.Equal((b, a, 25m), s.Transfers.Single() is var t ? (t.From, t.To, t.Amount) : default);
+    }
 }

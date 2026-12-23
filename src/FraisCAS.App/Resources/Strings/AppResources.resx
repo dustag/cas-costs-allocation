@@ -202,4 +202,14 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Section_CascoHelp" xml:space="preserve"><value>Fonds « Dégâts aux véhicules » payé par chaque personne montée en voiture, CdC compris, et encaissé par le CdC pour la section. Vide : pas de Casco.</value></data>
   <data name="Course_ParametersCasco" xml:space="preserve"><value>Casco {0}</value></data>
   <data name="Settlement_CascoToSection" xml:space="preserve"><value>{0} verse {1} de Casco à la section.</value></data>
+  <data name="Section_Export" xml:space="preserve"><value>Exporter pour partager</value></data>
+  <data name="Section_ExportTitle" xml:space="preserve"><value>Section {0}</value></data>
+  <data name="Section_FilePrefix" xml:space="preserve"><value>Section</value></data>
+  <data name="Sections_Import" xml:space="preserve"><value>Importer</value></data>
+  <data name="Sections_ImportInvalid" xml:space="preserve"><value>Le fichier « {0} » n'est pas une section exportée par Frais CAS.</value></data>
+  <data name="Sections_ImportReplace" xml:space="preserve"><value>La section « {0} » existe déjà. Remplacer ses paramètres par ceux du fichier ? Les courses existantes gardent leurs paramètres.</value></data>
+  <data name="Sections_ImportReplaceAccept" xml:space="preserve"><value>Remplacer</value></data>
+  <data name="Sections_Imported" xml:space="preserve"><value>La section « {0} » a été importée.</value></data>
+  <data name="Course_PaymentsThroughLeader" xml:space="preserve"><value>Tous les versements passent par le CdC, qui reverse ensuite</value></data>
+  <data name="Settlement_ThroughLeader" xml:space="preserve"><value>Tous les versements passent par {0} (CdC), qui reverse ensuite.</value></data>
 </root>

@@ -85,6 +85,9 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>Whether participants owe the contribution per day (technical course, Neuchâtel art. 9).</summary>
     [ObservableProperty] private bool participantContribution = true;
 
+    /// <summary>Whether all payments go through the main leader, who then pays back those who advanced money.</summary>
+    [ObservableProperty] private bool paymentsThroughLeader;
+
     /// <summary>Whether the section reimburses the leaders (shows the days and the contribution).</summary>
     [ObservableProperty] private bool isSectionReimbursing;
 
@@ -130,6 +133,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Notes = _course.Notes ?? "";
         Days = Math.Max(1, _course.Days).ToString(System.Globalization.CultureInfo.InvariantCulture);
         ParticipantContribution = _course.ParticipantContribution;
+        PaymentsThroughLeader = _course.PaymentsThroughLeader;
         SelectedSection = Sections.FirstOrDefault(s => s.Id == _course.SectionId);
 
         People.Clear();
@@ -183,6 +187,14 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>Toggles the contribution flag (tap on its caption).</summary>
     [RelayCommand]
     private void ToggleParticipantContribution() => ParticipantContribution = !ParticipantContribution;
+
+    /// <summary>Copies the "payments through the main leader" flag to the model and saves.</summary>
+    /// <param name="value">The new value.</param>
+    partial void OnPaymentsThroughLeaderChanged(bool value) { _course.PaymentsThroughLeader = value; Recalculate(); }
+
+    /// <summary>Toggles the "payments through the main leader" flag (tap on its caption).</summary>
+    [RelayCommand]
+    private void TogglePaymentsThroughLeader() => PaymentsThroughLeader = !PaymentsThroughLeader;
 
     /// <summary>
     /// Applies the parameters of a newly chosen section. Selecting the same section again (or the

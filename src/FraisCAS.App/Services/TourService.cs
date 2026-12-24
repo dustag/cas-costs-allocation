@@ -51,6 +51,12 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
     /// <summary>Ticks to wait for a missing target before giving up on it (about 1.5 s).</summary>
     private const int MaxMissingTicks = 6;
 
+    /// <summary>The scroll views locked while a step is shown, with the orientation to restore.</summary>
+    private readonly List<(ScrollView View, ScrollOrientation Orientation)> _lockedScrolls = [];
+
+    /// <summary>The lists locked while a step is shown.</summary>
+    private readonly List<CollectionView> _lockedLists = [];
+
     /// <summary>Whether a step change or a refresh is in progress (the timer then skips its tick).</summary>
     private bool _busy;
 
@@ -200,10 +206,88 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
         if (target is not null && FindScrollView(target) is { } scroll)
             await BringIntoViewAsync(scroll, target);
 
+        // The page must not scroll under the tour: the hole would no longer match the highlighted element.
+        LockScrolling(page);
         _shownOn = page;
         _overlay = overlay;
         overlay.Show(T($"Tour_{step.Id}_Title"), T($"Tour_{step.Id}_Text"), Buttons(step),
             target is null ? null : Tour.GetBounds(target, overlay), step.Top);
+    }
+
+    /// <summary>Stops the user from scrolling the page (its scroll views and lists) while a step is shown.</summary>
+    /// <param name="page">The page showing the step.</param>
+    private void LockScrolling(Page page)
+    {
+        foreach (var element in Descendants(page))
+        {
+            if (element is ScrollView { Orientation: not ScrollOrientation.Neither } scroll)
+            {
+                // "Neither" disables scrolling by touch but keeps the current offset.
+                _lockedScrolls.Add((scroll, scroll.Orientation));
+                scroll.Orientation = ScrollOrientation.Neither;
+            }
+            else if (element is CollectionView list && !_lockedLists.Contains(list))
+            {
+                _lockedLists.Add(list);
+                SetListScrolling(list, false);
+            }
+        }
+    }
+
+    /// <summary>Gives back the scrolling locked by <see cref="LockScrolling"/>.</summary>
+    private void UnlockScrolling()
+    {
+        foreach (var (scroll, orientation) in _lockedScrolls) scroll.Orientation = orientation;
+        foreach (var list in _lockedLists) SetListScrolling(list, true);
+        _lockedScrolls.Clear();
+        _lockedLists.Clear();
+    }
+
+    /// <summary>
+    /// Enables or disables scrolling a list by touch (or mouse wheel). MAUI has no such property on CollectionView,
+    /// so the native list is used.
+    /// </summary>
+    /// <param name="list">The list.</param>
+    /// <param name="enabled">true to allow scrolling.</param>
+    private static void SetListScrolling(CollectionView list, bool enabled)
+    {
+#if ANDROID
+        // Suppressing the layout of the RecyclerView also stops its scrolling; nothing changes in the list meanwhile.
+        if (list.Handler?.PlatformView is AndroidX.RecyclerView.Widget.RecyclerView recycler) recycler.SuppressLayout(!enabled);
+#elif IOS || MACCATALYST
+        if (list.Handler?.PlatformView is UIKit.UIView view)
+            foreach (var scroll in NativeScrollViews(view)) scroll.ScrollEnabled = enabled;
+#elif WINDOWS
+        if (list.Handler?.PlatformView is Microsoft.UI.Xaml.FrameworkElement element)
+            Microsoft.UI.Xaml.Controls.ScrollViewer.SetVerticalScrollMode(element,
+                enabled ? Microsoft.UI.Xaml.Controls.ScrollMode.Auto : Microsoft.UI.Xaml.Controls.ScrollMode.Disabled);
+#endif
+    }
+
+#if IOS || MACCATALYST
+    /// <summary>Finds the native scroll views of a list (the view itself or its subviews).</summary>
+    /// <param name="view">The native view of the list.</param>
+    /// <returns>The scroll views found, the view itself first.</returns>
+    private static IEnumerable<UIKit.UIScrollView> NativeScrollViews(UIKit.UIView view)
+    {
+        if (view is UIKit.UIScrollView scroll) yield return scroll;
+        foreach (var child in view.Subviews)
+            foreach (var found in NativeScrollViews(child))
+                yield return found;
+    }
+#endif
+
+    /// <summary>Lists all the elements of a page, depth first.</summary>
+    /// <param name="root">The page or element to walk.</param>
+    /// <returns>The descendants of the element.</returns>
+    private static IEnumerable<Element> Descendants(Element root)
+    {
+        foreach (var child in ((IVisualTreeElement)root).GetVisualChildren())
+        {
+            if (child is not Element element) continue;
+            yield return element;
+            foreach (var descendant in Descendants(element)) yield return descendant;
+        }
     }
 
     /// <summary>Scrolls a scroll view so that a target is on screen, unless it is already fully visible.</summary>
@@ -212,9 +296,13 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
     /// <returns>A task that completes when the scroll is done.</returns>
     private static async Task BringIntoViewAsync(ScrollView scroll, VisualElement target)
     {
-        if (Tour.GetBounds(target, scroll) is { } r && r.Top >= 0 && r.Bottom <= scroll.Height) return;
+        if (Tour.GetBounds(target, scroll) is not { } r || r.Top >= 0 && r.Bottom <= scroll.Height) return;
+        // Scroll to a computed offset (target centred, or its top at the top when it is taller than the view): scrolling
+        // to the element itself did not always move the page on Android.
+        var y = scroll.ScrollY + (r.Height > scroll.Height ? r.Top : r.Center.Y - scroll.Height / 2);
+        y = Math.Clamp(y, 0, Math.Max(0, scroll.ContentSize.Height - scroll.Height));
         // ScrollToAsync may never complete when the position does not change (seen on Android): do not wait forever.
-        await Task.WhenAny(scroll.ScrollToAsync(target, ScrollToPosition.Center, true), Task.Delay(800));
+        await Task.WhenAny(scroll.ScrollToAsync(scroll.ScrollX, y, true), Task.Delay(800));
     }
 
     /// <summary>Builds the tooltip buttons of a step.</summary>
@@ -283,6 +371,7 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
     /// <summary>Hides the current step, if it is shown.</summary>
     private void HideStep()
     {
+        UnlockScrolling();
         _overlay?.Hide();
         _overlay = null;
         _shownOn = null;

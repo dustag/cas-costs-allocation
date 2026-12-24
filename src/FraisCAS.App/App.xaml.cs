@@ -1,12 +1,19 @@
+using FraisCAS.Services;
+
 namespace FraisCAS;
 
 /// <summary>The MAUI application: loads the global resources and creates the main window.</summary>
 public partial class App : Application
 {
+    /// <summary>The guided tour, started on the first launch.</summary>
+    private readonly TourService _tour;
+
     /// <summary>Initializes the application and its XAML resources.</summary>
-    public App()
+    /// <param name="tour">The guided tour service, provided by dependency injection.</param>
+    public App(TourService tour)
     {
         InitializeComponent();
+        _tour = tour;
     }
 
     /// <summary>Creates the main window hosting the <see cref="AppShell"/>.</summary>
@@ -16,9 +23,21 @@ public partial class App : Application
     {
         var window = new Window(new AppShell()) { Title = "Frais CAS" };
 #if DEBUG
-        // UI self-test, only when the FRAISCAS_SELFTEST environment variable is set.
-        SelfTest.StartIfRequested();
+        // UI self-test, only when the FRAISCAS_SELFTEST environment variable is set; the tour would cover its pages.
+        if (SelfTest.StartIfRequested()) return window;
 #endif
+        // Fire and forget: the tour waits for the first page, then starts if it was never seen.
+        window.Dispatcher.Dispatch(async () =>
+        {
+            try
+            {
+                await _tour.StartIfFirstRunAsync();
+            }
+            catch (Exception ex)
+            {
+                MauiProgram.LogCrash(ex); // must not close the app
+            }
+        });
         return window;
     }
 }

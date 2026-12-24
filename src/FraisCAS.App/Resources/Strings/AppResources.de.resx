@@ -8,6 +8,7 @@
   <data name="Cars_Extras" xml:space="preserve"><value>Parkplatz, Maut (CHF)</value></data>
   <data name="Cars_Heading" xml:space="preserve"><value>Autos</value></data>
   <data name="Cars_Km" xml:space="preserve"><value>Distanz (km)</value></data>
+  <data name="Common_And" xml:space="preserve"><value>und</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Löschen</value></data>
   <data name="Common_Discard" xml:space="preserve"><value>Nicht speichern</value></data>
@@ -214,4 +215,58 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Sections_Imported" xml:space="preserve"><value>Die Sektion «{0}» wurde importiert.</value></data>
   <data name="Course_PaymentsThroughLeader" xml:space="preserve"><value>Alle Zahlungen laufen über die Tourenleitung, die das Geld danach weiterleitet</value></data>
   <data name="Settlement_ThroughLeader" xml:space="preserve"><value>Alle Zahlungen laufen über {0} (TL), die das Geld danach weiterleitet.</value></data>
+  <data name="Settings_Tour" xml:space="preserve"><value>Rundgang durch die App</value></data>
+  <data name="Settings_TourHelp" xml:space="preserve"><value>Erfahren Sie in wenigen Schritten, wie die Kosten einer Tour aufgeteilt werden.</value></data>
+  <data name="Settings_TourStart" xml:space="preserve"><value>Rundgang starten</value></data>
+  <data name="Tour_Next" xml:space="preserve"><value>Weiter</value></data>
+  <data name="Tour_Finish" xml:space="preserve"><value>Fertig</value></data>
+  <data name="Tour_Quit" xml:space="preserve"><value>Rundgang beenden</value></data>
+  <data name="Tour_Start" xml:space="preserve"><value>Starten</value></data>
+  <data name="Tour_NotNow" xml:space="preserve"><value>Nicht jetzt</value></data>
+  <data name="Tour_SectionListed" xml:space="preserve"><value>Ja, sie ist da</value></data>
+  <data name="Tour_SectionCreate" xml:space="preserve"><value>Nein, meine Sektion erstellen</value></data>
+  <data name="Tour_CourseCreate" xml:space="preserve"><value>Tour erstellen</value></data>
+  <data name="Tour_CourseOpen" xml:space="preserve"><value>Tour öffnen</value></data>
+  <data name="Tour_welcome_Title" xml:space="preserve"><value>Willkommen bei Frais CAS</value></data>
+  <data name="Tour_welcome_Text" xml:space="preserve"><value>Dieser Rundgang zeigt Ihnen in wenigen Schritten, wie die Kosten einer Tour aufgeteilt werden: die Sektion, die Tour, dann die Abrechnung.</value></data>
+  <data name="Tour_sections_Title" xml:space="preserve"><value>Die Sektionen</value></data>
+  <data name="Tour_sections_Text" xml:space="preserve"><value>Jede Sektion hat ihre eigenen Entschädigungsregeln (Jahresprogramm). Verfügbare Sektionen: {0}. Ist Ihre Sektion in der Liste?</value></data>
+  <data name="Tour_sectionsMenu_Title" xml:space="preserve"><value>Eine Sektion verwalten</value></data>
+  <data name="Tour_sectionsMenu_Text" xml:space="preserve"><value>Tippen Sie auf eine Sektion, um ihre Regeln zu ändern. Über ihr Menü ⋮ können Sie sie zum Teilen exportieren, duplizieren oder löschen.</value></data>
+  <data name="Tour_sectionsImport_Title" xml:space="preserve"><value>Eine Sektion importieren</value></data>
+  <data name="Tour_sectionsImport_Text" xml:space="preserve"><value>Hat Ihnen jemand die Datei seiner Sektion geschickt? Importieren Sie sie hier, oder öffnen Sie sie direkt aus WhatsApp oder einer E-Mail.</value></data>
+  <data name="Tour_sectionAdd_Title" xml:space="preserve"><value>Erstellen Sie Ihre Sektion</value></data>
+  <data name="Tour_sectionAdd_Text" xml:space="preserve"><value>Tippen Sie auf «Sektion hinzufügen».</value></data>
+  <data name="Tour_sectionMain_Title" xml:space="preserve"><value>Die Beträge</value></data>
+  <data name="Tour_sectionMain_Text" xml:space="preserve"><value>Erfassen Sie den Namen der Sektion, die Kilometerentschädigung, die Obergrenze für Übernachtungen und die Rundung gemäss dem Jahresprogramm Ihrer Sektion.</value></data>
+  <data name="Tour_sectionReimbursement_Title" xml:space="preserve"><value>Entschädigung der Tourenleitung</value></data>
+  <data name="Tour_sectionReimbursement_Text" xml:space="preserve"><value>Wenn Ihre Sektion die TL selbst entschädigt (wie Neuchâtel), aktivieren Sie diese Option und erfassen Sie ihre Beträge. Sonst werden die Kosten der TL auf die Teilnehmenden aufgeteilt.</value></data>
+  <data name="Tour_sectionSave_Title" xml:space="preserve"><value>Speichern</value></data>
+  <data name="Tour_sectionSave_Text" xml:space="preserve"><value>Tippen Sie oben rechts auf «Speichern»: Sie kehren zur Liste der Sektionen zurück.</value></data>
+  <data name="Tour_coursesChoice_Title" xml:space="preserve"><value>Ihre Touren</value></data>
+  <data name="Tour_coursesChoice_Text" xml:space="preserve"><value>Sie haben schon Touren. Möchten Sie zum Ausprobieren eine neue erstellen oder eine bestehende Tour öffnen?</value></data>
+  <data name="Tour_courseOpen_Title" xml:space="preserve"><value>Öffnen Sie eine Tour</value></data>
+  <data name="Tour_courseOpen_Text" xml:space="preserve"><value>Tippen Sie auf eine Tour, um sie zu öffnen.</value></data>
+  <data name="Tour_courseNew_Title" xml:space="preserve"><value>Erstellen Sie eine Tour</value></data>
+  <data name="Tour_courseNew_Text" xml:space="preserve"><value>Tippen Sie auf «Neue Tour».</value></data>
+  <data name="Tour_courseInfo_Title" xml:space="preserve"><value>Die Tour</value></data>
+  <data name="Tour_courseInfo_Text" xml:space="preserve"><value>Geben Sie der Tour einen Namen und ein Datum. Die gewählte Sektion bestimmt die Berechnungsregeln: ihre Parameter werden in die Tour kopiert. Die Tour wird automatisch gespeichert.</value></data>
+  <data name="Tour_peopleAdd_Title" xml:space="preserve"><value>Die Teilnehmenden</value></data>
+  <data name="Tour_peopleAdd_Text" xml:space="preserve"><value>Fügen Sie mindestens eine Person hinzu, von Hand oder aus Ihren Kontakten. Fügen Sie auch sich selbst hinzu, wenn Sie die Tour leiten.</value></data>
+  <data name="Tour_peopleLeader_Title" xml:space="preserve"><value>Die Tourenleitung</value></data>
+  <data name="Tour_peopleLeader_Text" xml:space="preserve"><value>Kreuzen Sie «TL» für die Tourenleitung an. Je nach Reglement der Sektion werden ihre Kosten von den Teilnehmenden oder von der Sektion getragen.</value></data>
+  <data name="Tour_peopleCar_Title" xml:space="preserve"><value>Die Autos</value></data>
+  <data name="Tour_peopleCar_Text" xml:space="preserve"><value>Kreuzen Sie «Auto» für eine Person an, deren Auto benutzt wird: das Auto erscheint in der Liste der Autos.</value></data>
+  <data name="Tour_cars_Title" xml:space="preserve"><value>Die Kilometer</value></data>
+  <data name="Tour_cars_Text" xml:space="preserve"><value>Erfassen Sie die gefahrenen Kilometer und allfällige Kosten (Parkplatz, Maut). Die Entschädigung wird mit dem Tarif der Sektion berechnet.</value></data>
+  <data name="Tour_expenses_Title" xml:space="preserve"><value>Weitere Kosten</value></data>
+  <data name="Tour_expenses_Text" xml:space="preserve"><value>Erfassen Sie hier die weiteren Kosten: Übernachtungen der TL, öffentlicher Verkehr, Bergführer…</value></data>
+  <data name="Tour_settlementOpen_Title" xml:space="preserve"><value>Die Abrechnung</value></data>
+  <data name="Tour_settlementOpen_Text" xml:space="preserve"><value>Das Total wird bei jeder Änderung aktualisiert. Tippen Sie auf «Abrechnung», um zu sehen, wer wem wie viel schuldet.</value></data>
+  <data name="Tour_settlementSend_Title" xml:space="preserve"><value>Abrechnung senden</value></data>
+  <data name="Tour_settlementSend_Text" xml:space="preserve"><value>Senden Sie die Abrechnung per WhatsApp, E-Mail oder SMS, oder teilen Sie sie als Bild.</value></data>
+  <data name="Tour_settlementTwint_Title" xml:space="preserve"><value>Mit TWINT bezahlen</value></data>
+  <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Jede Zahlung hat ihre TWINT-Schaltfläche: der Betrag wird kopiert, dann öffnet sich die TWINT-App.</value></data>
+  <data name="Tour_end_Title" xml:space="preserve"><value>Los geht's!</value></data>
+  <data name="Tour_end_Text" xml:space="preserve"><value>Sie kennen das Wichtigste. Sie können diesen Rundgang jederzeit in den Einstellungen neu starten.</value></data>
 </root>

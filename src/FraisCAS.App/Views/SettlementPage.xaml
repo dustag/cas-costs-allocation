@@ -3,192 +3,197 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:loc="clr-namespace:FraisCAS.Localization"
              xmlns:vm="clr-namespace:FraisCAS.ViewModels"
+             xmlns:controls="clr-namespace:FraisCAS.Controls"
              x:Class="FraisCAS.Views.SettlementPage"
              x:DataType="vm:SettlementViewModel"
              Title="{loc:Translate Settlement_Title}">
 
-    <ScrollView>
-        <VerticalStackLayout Padding="16" Spacing="16">
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="16">
 
-            <!-- ===== Receipt: this area is rendered as an image for sending ===== -->
-            <Border x:Name="Receipt" BackgroundColor="White" Stroke="{StaticResource SacBorder}" StrokeThickness="1"
-                    StrokeShape="RoundRectangle 3" Padding="0">
-                <VerticalStackLayout>
-                    <!-- Red header -->
-                    <VerticalStackLayout BackgroundColor="{StaticResource SacRed}" Padding="16,14" Spacing="0">
-                        <Label Text="{Binding SectionText}" TextColor="White" FontFamily="HindSemiBold" FontSize="13" />
-                        <Label Text="{Binding CourseTitle}" TextColor="White" FontFamily="HindBold" FontSize="22" />
-                        <Label Text="{Binding DateText}" TextColor="White" FontSize="14" />
-                    </VerticalStackLayout>
-
-                    <VerticalStackLayout Padding="16" Spacing="10">
-                        <!-- Expenses -->
-                        <Label Text="{loc:Translate Settlement_Expenses}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lines}" Spacing="6">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:LineItem">
-                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                        <VerticalStackLayout>
-                                            <Label Text="{Binding Label}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
-                                            <Label Text="{Binding Detail}" TextColor="{StaticResource SacTextMuted}" FontSize="12" />
-                                        </VerticalStackLayout>
-                                        <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
-                                    </Grid>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
+                <!-- ===== Receipt: this area is rendered as an image for sending ===== -->
+                <Border x:Name="Receipt" BackgroundColor="White" Stroke="{StaticResource SacBorder}" StrokeThickness="1"
+                        StrokeShape="RoundRectangle 3" Padding="0">
+                    <VerticalStackLayout>
+                        <!-- Red header -->
+                        <VerticalStackLayout BackgroundColor="{StaticResource SacRed}" Padding="16,14" Spacing="0">
+                            <Label Text="{Binding SectionText}" TextColor="White" FontFamily="HindSemiBold" FontSize="13" />
+                            <Label Text="{Binding CourseTitle}" TextColor="White" FontFamily="HindBold" FontSize="22" />
+                            <Label Text="{Binding DateText}" TextColor="White" FontSize="14" />
                         </VerticalStackLayout>
 
-                        <BoxView Color="{StaticResource SacText}" HeightRequest="1" />
-                        <Grid ColumnDefinitions="*,Auto">
-                            <Label Text="{loc:Translate Settlement_Total}" FontFamily="HindBold" FontSize="17" TextColor="{StaticResource SacText}" />
-                            <Label Grid.Column="1" Text="{Binding TotalText}" FontFamily="HindBold" FontSize="17" TextColor="{StaticResource SacRed}" />
-                        </Grid>
-                        <Label Text="{Binding CountsText}" TextColor="{StaticResource SacTextMuted}" FontSize="13" />
-                        <Label Text="{Binding PerParticipantText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" FontSize="15" />
-
-                        <!-- Balances per person -->
-                        <Label Text="{loc:Translate Settlement_Balances}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" Margin="0,8,0,0" />
-                        <!-- Columns: name, leader chip, paid, share, net. The amounts have fixed widths so that the
-                             header and the rows line up (wide enough for "+1250.00"); the name takes what is left and wraps
-                             onto a second line rather than being truncated, so that it stays readable on narrow phones. -->
-                        <Grid ColumnDefinitions="*,Auto,62,62,72" ColumnSpacing="4">
-                            <Label Text="{loc:Translate Settlement_Person}" FontSize="12" TextColor="{StaticResource SacTextMuted}" />
-                            <Label Grid.Column="2" Text="{loc:Translate Settlement_Paid}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
-                            <Label Grid.Column="3" Text="{loc:Translate Settlement_ShareColumn}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
-                            <Label Grid.Column="4" Text="{loc:Translate Settlement_Net}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
-                        </Grid>
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Balances}" Spacing="4">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:BalanceItem">
-                                    <Grid ColumnDefinitions="*,Auto,62,62,72" ColumnSpacing="4">
-                                        <!-- The chip has its own column: in a HorizontalStackLayout next to the name, a long name
-                                             got unlimited width and pushed the chip over the amounts on narrow phones. -->
-                                        <Label Text="{Binding Name}" TextColor="{StaticResource SacText}" LineBreakMode="WordWrap" VerticalOptions="Center" />
-                                        <Border Grid.Column="1" Style="{StaticResource Chip}" IsVisible="{Binding IsLeader}" VerticalOptions="Center">
-                                            <Label Text="{loc:Translate People_LeaderChip}" TextColor="White" FontSize="10" FontFamily="HindSemiBold" />
-                                        </Border>
-                                        <Label Grid.Column="2" Text="{Binding PaidText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End" />
-                                        <Label Grid.Column="3" Text="{Binding ShareText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End" />
-                                        <Label Grid.Column="4" Text="{Binding NetText}" FontFamily="HindSemiBold" HorizontalTextAlignment="End"
-                                               TextColor="{StaticResource SacText}">
-                                            <Label.Triggers>
-                                                <DataTrigger TargetType="Label" Binding="{Binding Receives}" Value="True">
-                                                    <Setter Property="TextColor" Value="{StaticResource SacGreen}" />
-                                                </DataTrigger>
-                                                <DataTrigger TargetType="Label" Binding="{Binding Pays}" Value="True">
-                                                    <Setter Property="TextColor" Value="{StaticResource SacRed}" />
-                                                </DataTrigger>
-                                            </Label.Triggers>
-                                        </Label>
-                                    </Grid>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-
-                        <!-- Transfers -->
-                        <Label Text="{loc:Translate Settlement_Transfers}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}"
-                               Margin="0,8,0,0" IsVisible="{Binding HasTransfers}" />
-                        <!-- Course option: every transfer goes to or from the main leader. -->
-                        <Label Text="{Binding ThroughLeaderText}" IsVisible="{Binding ThroughLeaderText, Converter={StaticResource IsNotEmpty}}"
-                               TextColor="{StaticResource SacText}" FontSize="13" />
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="4">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="vm:TransferItem">
-                                    <Grid ColumnDefinitions="*,Auto">
-                                        <Label TextColor="{StaticResource SacText}">
-                                            <Label.FormattedText>
-                                                <FormattedString>
-                                                    <Span Text="{Binding FromName}" FontFamily="HindSemiBold" />
-                                                    <Span Text="  →  " TextColor="{StaticResource SacRed}" />
-                                                    <Span Text="{Binding ToName}" FontFamily="HindSemiBold" />
-                                                </FormattedString>
-                                            </Label.FormattedText>
-                                        </Label>
-                                        <Label Grid.Column="1" Text="{Binding AmountText}" FontFamily="HindBold" TextColor="{StaticResource SacText}" />
-                                    </Grid>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </VerticalStackLayout>
-
-                        <Label Text="{Binding CascoText}" IsVisible="{Binding CascoText, Converter={StaticResource IsNotEmpty}}"
-                               TextColor="{StaticResource SacText}" FontSize="13" Margin="0,4,0,0" />
-
-                        <!-- Claim to the section, laid out like the DropTour course report (section reimbursement mode). -->
-                        <VerticalStackLayout IsVisible="{Binding HasClaim}" Spacing="6" Margin="0,8,0,0">
-                            <Label Text="{loc:Translate Claim_Heading}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
-                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClaimLines}" Spacing="6">
+                        <VerticalStackLayout Padding="16" Spacing="10">
+                            <!-- Expenses -->
+                            <Label Text="{loc:Translate Settlement_Expenses}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Lines}" Spacing="6">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="vm:LineItem">
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
                                             <VerticalStackLayout>
                                                 <Label Text="{Binding Label}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
-                                                <Label Text="{Binding Detail}" TextColor="{StaticResource SacTextMuted}" FontSize="12"
-                                                       IsVisible="{Binding Detail, Converter={StaticResource IsNotEmpty}}" />
+                                                <Label Text="{Binding Detail}" TextColor="{StaticResource SacTextMuted}" FontSize="12" />
                                             </VerticalStackLayout>
                                             <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
                                         </Grid>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
                             </VerticalStackLayout>
+
                             <BoxView Color="{StaticResource SacText}" HeightRequest="1" />
                             <Grid ColumnDefinitions="*,Auto">
-                                <Label Text="{loc:Translate Claim_Total}" FontFamily="HindBold" TextColor="{StaticResource SacText}" />
-                                <Label Grid.Column="1" Text="{Binding ClaimTotalText}" FontFamily="HindBold" TextColor="{StaticResource SacRed}" />
+                                <Label Text="{loc:Translate Settlement_Total}" FontFamily="HindBold" FontSize="17" TextColor="{StaticResource SacText}" />
+                                <Label Grid.Column="1" Text="{Binding TotalText}" FontFamily="HindBold" FontSize="17" TextColor="{StaticResource SacRed}" />
                             </Grid>
-                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClaimActions}" Spacing="2">
+                            <Label Text="{Binding CountsText}" TextColor="{StaticResource SacTextMuted}" FontSize="13" />
+                            <Label Text="{Binding PerParticipantText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" FontSize="15" />
+
+                            <!-- Balances per person -->
+                            <Label Text="{loc:Translate Settlement_Balances}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" Margin="0,8,0,0" />
+                            <!-- Columns: name, leader chip, paid, share, net. The amounts have fixed widths so that the
+                                 header and the rows line up (wide enough for "+1250.00"); the name takes what is left and wraps
+                                 onto a second line rather than being truncated, so that it stays readable on narrow phones. -->
+                            <Grid ColumnDefinitions="*,Auto,62,62,72" ColumnSpacing="4">
+                                <Label Text="{loc:Translate Settlement_Person}" FontSize="12" TextColor="{StaticResource SacTextMuted}" />
+                                <Label Grid.Column="2" Text="{loc:Translate Settlement_Paid}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
+                                <Label Grid.Column="3" Text="{loc:Translate Settlement_ShareColumn}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
+                                <Label Grid.Column="4" Text="{loc:Translate Settlement_Net}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
+                            </Grid>
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Balances}" Spacing="4">
                                 <BindableLayout.ItemTemplate>
-                                    <DataTemplate x:DataType="x:String">
-                                        <Label Text="{Binding .}" TextColor="{StaticResource SacText}" FontSize="13" />
+                                    <DataTemplate x:DataType="vm:BalanceItem">
+                                        <Grid ColumnDefinitions="*,Auto,62,62,72" ColumnSpacing="4">
+                                            <!-- The chip has its own column: in a HorizontalStackLayout next to the name, a long name
+                                                 got unlimited width and pushed the chip over the amounts on narrow phones. -->
+                                            <Label Text="{Binding Name}" TextColor="{StaticResource SacText}" LineBreakMode="WordWrap" VerticalOptions="Center" />
+                                            <Border Grid.Column="1" Style="{StaticResource Chip}" IsVisible="{Binding IsLeader}" VerticalOptions="Center">
+                                                <Label Text="{loc:Translate People_LeaderChip}" TextColor="White" FontSize="10" FontFamily="HindSemiBold" />
+                                            </Border>
+                                            <Label Grid.Column="2" Text="{Binding PaidText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End" />
+                                            <Label Grid.Column="3" Text="{Binding ShareText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End" />
+                                            <Label Grid.Column="4" Text="{Binding NetText}" FontFamily="HindSemiBold" HorizontalTextAlignment="End"
+                                                   TextColor="{StaticResource SacText}">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding Receives}" Value="True">
+                                                        <Setter Property="TextColor" Value="{StaticResource SacGreen}" />
+                                                    </DataTrigger>
+                                                    <DataTrigger TargetType="Label" Binding="{Binding Pays}" Value="True">
+                                                        <Setter Property="TextColor" Value="{StaticResource SacRed}" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
+                                        </Grid>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>
                             </VerticalStackLayout>
-                        </VerticalStackLayout>
 
-                        <Label Text="{Binding WarningText}" IsVisible="{Binding HasWarning}" TextColor="{StaticResource SacRed}" FontSize="13" />
-                        <Label Text="{Binding ParametersText}" TextColor="{StaticResource SacTextMuted}" FontSize="11" Margin="0,8,0,0" />
-                        <Label Text="{Binding GeneratedText}" TextColor="{StaticResource SacTextMuted}" FontSize="11" />
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
+                            <!-- Transfers -->
+                            <Label Text="{loc:Translate Settlement_Transfers}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}"
+                                   Margin="0,8,0,0" IsVisible="{Binding HasTransfers}" />
+                            <!-- Course option: every transfer goes to or from the main leader. -->
+                            <Label Text="{Binding ThroughLeaderText}" IsVisible="{Binding ThroughLeaderText, Converter={StaticResource IsNotEmpty}}"
+                                   TextColor="{StaticResource SacText}" FontSize="13" />
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="4">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:TransferItem">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label TextColor="{StaticResource SacText}">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding FromName}" FontFamily="HindSemiBold" />
+                                                        <Span Text="  →  " TextColor="{StaticResource SacRed}" />
+                                                        <Span Text="{Binding ToName}" FontFamily="HindSemiBold" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            <Label Grid.Column="1" Text="{Binding AmountText}" FontFamily="HindBold" TextColor="{StaticResource SacText}" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
 
-            <!-- ===== Sending ===== -->
-            <Border Style="{StaticResource Card}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="{loc:Translate Settlement_SendHeading}" Style="{StaticResource SectionTitle}" />
-                    <BoxView Style="{StaticResource RedRule}" />
-                    <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
-                    <Button Text="{loc:Translate Settlement_Share}" Command="{Binding ShareImageCommand}" />
-                    <Label Text="{loc:Translate Settlement_ShareHelp}" Style="{StaticResource Muted}" />
-                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
-                        <Button Text="WhatsApp" Style="{StaticResource SecondaryButton}" Command="{Binding WhatsAppCommand}" />
-                        <Button Grid.Column="1" Text="{loc:Translate Settlement_Email}" Style="{StaticResource SecondaryButton}" Command="{Binding EmailCommand}" />
-                        <Button Grid.Column="2" Text="SMS" Style="{StaticResource SecondaryButton}" Command="{Binding SmsCommand}" />
-                    </Grid>
-                </VerticalStackLayout>
-            </Border>
+                            <Label Text="{Binding CascoText}" IsVisible="{Binding CascoText, Converter={StaticResource IsNotEmpty}}"
+                                   TextColor="{StaticResource SacText}" FontSize="13" Margin="0,4,0,0" />
 
-            <!-- ===== TWINT ===== -->
-            <Border Style="{StaticResource Card}" IsVisible="{Binding HasTransfers}">
-                <VerticalStackLayout Spacing="8">
-                    <Label Text="{loc:Translate Twint_Heading}" Style="{StaticResource SectionTitle}" />
-                    <BoxView Style="{StaticResource RedRule}" />
-                    <Label Text="{loc:Translate Twint_Help}" Style="{StaticResource Muted}" />
-                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="6">
-                        <BindableLayout.ItemTemplate>
-                            <DataTemplate x:DataType="vm:TransferItem">
-                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                                    <Label Text="{Binding Text}" VerticalOptions="Center" />
-                                    <Button Grid.Column="1" Text="TWINT" BackgroundColor="Black" TextColor="White"
-                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=TwintCommand}"
-                                            CommandParameter="{Binding .}" />
+                            <!-- Claim to the section, laid out like the DropTour course report (section reimbursement mode). -->
+                            <VerticalStackLayout IsVisible="{Binding HasClaim}" Spacing="6" Margin="0,8,0,0">
+                                <Label Text="{loc:Translate Claim_Heading}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClaimLines}" Spacing="6">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:LineItem">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <VerticalStackLayout>
+                                                    <Label Text="{Binding Label}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
+                                                    <Label Text="{Binding Detail}" TextColor="{StaticResource SacTextMuted}" FontSize="12"
+                                                           IsVisible="{Binding Detail, Converter={StaticResource IsNotEmpty}}" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <BoxView Color="{StaticResource SacText}" HeightRequest="1" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{loc:Translate Claim_Total}" FontFamily="HindBold" TextColor="{StaticResource SacText}" />
+                                    <Label Grid.Column="1" Text="{Binding ClaimTotalText}" FontFamily="HindBold" TextColor="{StaticResource SacRed}" />
                                 </Grid>
-                            </DataTemplate>
-                        </BindableLayout.ItemTemplate>
-                    </VerticalStackLayout>
-                </VerticalStackLayout>
-            </Border>
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding ClaimActions}" Spacing="2">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="x:String">
+                                            <Label Text="{Binding .}" TextColor="{StaticResource SacText}" FontSize="13" />
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
 
-            <Button Text="{loc:Translate Settlement_Edit}" Style="{StaticResource SecondaryButton}" Command="{Binding EditCommand}" />
-        </VerticalStackLayout>
-    </ScrollView>
+                            <Label Text="{Binding WarningText}" IsVisible="{Binding HasWarning}" TextColor="{StaticResource SacRed}" FontSize="13" />
+                            <Label Text="{Binding ParametersText}" TextColor="{StaticResource SacTextMuted}" FontSize="11" Margin="0,8,0,0" />
+                            <Label Text="{Binding GeneratedText}" TextColor="{StaticResource SacTextMuted}" FontSize="11" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== Sending ===== -->
+                <Border Style="{StaticResource Card}" controls:Tour.Key="SendCard">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{loc:Translate Settlement_SendHeading}" Style="{StaticResource SectionTitle}" />
+                        <BoxView Style="{StaticResource RedRule}" />
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                        <Button Text="{loc:Translate Settlement_Share}" Command="{Binding ShareImageCommand}" />
+                        <Label Text="{loc:Translate Settlement_ShareHelp}" Style="{StaticResource Muted}" />
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                            <Button Text="WhatsApp" Style="{StaticResource SecondaryButton}" Command="{Binding WhatsAppCommand}" />
+                            <Button Grid.Column="1" Text="{loc:Translate Settlement_Email}" Style="{StaticResource SecondaryButton}" Command="{Binding EmailCommand}" />
+                            <Button Grid.Column="2" Text="SMS" Style="{StaticResource SecondaryButton}" Command="{Binding SmsCommand}" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ===== TWINT ===== -->
+                <Border Style="{StaticResource Card}" IsVisible="{Binding HasTransfers}" controls:Tour.Key="TwintCard">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{loc:Translate Twint_Heading}" Style="{StaticResource SectionTitle}" />
+                        <BoxView Style="{StaticResource RedRule}" />
+                        <Label Text="{loc:Translate Twint_Help}" Style="{StaticResource Muted}" />
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="6">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="vm:TransferItem">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                        <Label Text="{Binding Text}" VerticalOptions="Center" />
+                                        <Button Grid.Column="1" Text="TWINT" BackgroundColor="Black" TextColor="White"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=TwintCommand}"
+                                                CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <Button Text="{loc:Translate Settlement_Edit}" Style="{StaticResource SecondaryButton}" Command="{Binding EditCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+        <!-- Guided tour layer: last child, over the whole page (see TourService). -->
+        <controls:TourOverlay />
+    </Grid>
 </ContentPage>

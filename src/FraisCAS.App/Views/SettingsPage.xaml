@@ -17,6 +17,17 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Restarts the guided tour, shown by itself only on the first launch. -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{loc:Translate Settings_Tour}" Style="{StaticResource SectionTitle}" />
+                    <BoxView Style="{StaticResource RedRule}" />
+                    <Label Text="{loc:Translate Settings_TourHelp}" Style="{StaticResource Muted}" />
+                    <Button Text="{loc:Translate Settings_TourStart}" Style="{StaticResource SecondaryButton}"
+                            Command="{Binding StartTourCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Links to the GitHub issue tracker, to report a problem or ask for a section's rules. -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">

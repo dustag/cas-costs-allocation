@@ -8,6 +8,7 @@
   <data name="Cars_Extras" xml:space="preserve"><value>Parking, péage (CHF)</value></data>
   <data name="Cars_Heading" xml:space="preserve"><value>Voitures</value></data>
   <data name="Cars_Km" xml:space="preserve"><value>Distance (km)</value></data>
+  <data name="Common_And" xml:space="preserve"><value>et</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
   <data name="Common_Discard" xml:space="preserve"><value>Ne pas enregistrer</value></data>
@@ -214,4 +215,58 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Sections_Imported" xml:space="preserve"><value>La section « {0} » a été importée.</value></data>
   <data name="Course_PaymentsThroughLeader" xml:space="preserve"><value>Tous les versements passent par le CdC, qui reverse ensuite</value></data>
   <data name="Settlement_ThroughLeader" xml:space="preserve"><value>Tous les versements passent par {0} (CdC), qui reverse ensuite.</value></data>
+  <data name="Settings_Tour" xml:space="preserve"><value>Visite guidée</value></data>
+  <data name="Settings_TourHelp" xml:space="preserve"><value>Découvrez en quelques étapes comment répartir les frais d'une course.</value></data>
+  <data name="Settings_TourStart" xml:space="preserve"><value>Lancer la visite</value></data>
+  <data name="Tour_Next" xml:space="preserve"><value>Suivant</value></data>
+  <data name="Tour_Finish" xml:space="preserve"><value>Terminer</value></data>
+  <data name="Tour_Quit" xml:space="preserve"><value>Quitter la visite</value></data>
+  <data name="Tour_Start" xml:space="preserve"><value>Commencer</value></data>
+  <data name="Tour_NotNow" xml:space="preserve"><value>Pas maintenant</value></data>
+  <data name="Tour_SectionListed" xml:space="preserve"><value>Oui, elle y est</value></data>
+  <data name="Tour_SectionCreate" xml:space="preserve"><value>Non, créer ma section</value></data>
+  <data name="Tour_CourseCreate" xml:space="preserve"><value>Créer une course</value></data>
+  <data name="Tour_CourseOpen" xml:space="preserve"><value>Ouvrir une course</value></data>
+  <data name="Tour_welcome_Title" xml:space="preserve"><value>Bienvenue dans Frais CAS</value></data>
+  <data name="Tour_welcome_Text" xml:space="preserve"><value>Cette visite vous montre en quelques étapes comment répartir les frais d'une course : la section, la course, puis le décompte.</value></data>
+  <data name="Tour_sections_Title" xml:space="preserve"><value>Les sections</value></data>
+  <data name="Tour_sections_Text" xml:space="preserve"><value>Chaque section a ses propres règles de défraiement (programme annuel des courses). Sections disponibles : {0}. Votre section est-elle dans la liste ?</value></data>
+  <data name="Tour_sectionsMenu_Title" xml:space="preserve"><value>Gérer une section</value></data>
+  <data name="Tour_sectionsMenu_Text" xml:space="preserve"><value>Touchez une section pour modifier ses règles. Son menu ⋮ permet de l'exporter pour la partager, de la dupliquer ou de la supprimer.</value></data>
+  <data name="Tour_sectionsImport_Title" xml:space="preserve"><value>Importer une section</value></data>
+  <data name="Tour_sectionsImport_Text" xml:space="preserve"><value>Un collègue vous a envoyé le fichier de sa section ? Importez-le ici, ou ouvrez-le directement depuis WhatsApp ou un e-mail.</value></data>
+  <data name="Tour_sectionAdd_Title" xml:space="preserve"><value>Créez votre section</value></data>
+  <data name="Tour_sectionAdd_Text" xml:space="preserve"><value>Touchez « Ajouter une section ».</value></data>
+  <data name="Tour_sectionMain_Title" xml:space="preserve"><value>Les montants</value></data>
+  <data name="Tour_sectionMain_Text" xml:space="preserve"><value>Saisissez le nom de la section, l'indemnité kilométrique, le plafond des nuitées et l'arrondi, d'après le programme annuel de votre section.</value></data>
+  <data name="Tour_sectionReimbursement_Title" xml:space="preserve"><value>Le défraiement des CdC</value></data>
+  <data name="Tour_sectionReimbursement_Text" xml:space="preserve"><value>Si votre section rembourse elle-même les CdC (comme Neuchâtel), activez cette option et saisissez ses montants. Sinon, les frais des CdC sont répartis entre les participants.</value></data>
+  <data name="Tour_sectionSave_Title" xml:space="preserve"><value>Enregistrez</value></data>
+  <data name="Tour_sectionSave_Text" xml:space="preserve"><value>Touchez « Enregistrer » en haut à droite : vous reviendrez à la liste des sections.</value></data>
+  <data name="Tour_coursesChoice_Title" xml:space="preserve"><value>Vos courses</value></data>
+  <data name="Tour_coursesChoice_Text" xml:space="preserve"><value>Vous avez déjà des courses. Voulez-vous en créer une nouvelle pour essayer, ou ouvrir une course existante ?</value></data>
+  <data name="Tour_courseOpen_Title" xml:space="preserve"><value>Ouvrez une course</value></data>
+  <data name="Tour_courseOpen_Text" xml:space="preserve"><value>Touchez une course pour l'ouvrir.</value></data>
+  <data name="Tour_courseNew_Title" xml:space="preserve"><value>Créez une course</value></data>
+  <data name="Tour_courseNew_Text" xml:space="preserve"><value>Touchez « Nouvelle course ».</value></data>
+  <data name="Tour_courseInfo_Title" xml:space="preserve"><value>La course</value></data>
+  <data name="Tour_courseInfo_Text" xml:space="preserve"><value>Donnez un nom et une date à la course. La section choisie fixe les règles de calcul : ses paramètres sont copiés dans la course. La course s'enregistre toute seule.</value></data>
+  <data name="Tour_peopleAdd_Title" xml:space="preserve"><value>Les participants</value></data>
+  <data name="Tour_peopleAdd_Text" xml:space="preserve"><value>Ajoutez au moins une personne, à la main ou depuis vos contacts. Ajoutez-vous aussi si vous êtes CdC.</value></data>
+  <data name="Tour_peopleLeader_Title" xml:space="preserve"><value>Les CdC</value></data>
+  <data name="Tour_peopleLeader_Text" xml:space="preserve"><value>Cochez « CdC » pour le chef de course. Selon le règlement de la section, ses frais sont pris en charge par les participants ou par la section.</value></data>
+  <data name="Tour_peopleCar_Title" xml:space="preserve"><value>Les voitures</value></data>
+  <data name="Tour_peopleCar_Text" xml:space="preserve"><value>Cochez « Voiture » pour une personne dont la voiture est utilisée : la voiture s'ajoute à la liste des voitures.</value></data>
+  <data name="Tour_cars_Title" xml:space="preserve"><value>Les kilomètres</value></data>
+  <data name="Tour_cars_Text" xml:space="preserve"><value>Saisissez les kilomètres parcourus et les éventuels frais (parking, péage). L'indemnité est calculée avec le tarif de la section.</value></data>
+  <data name="Tour_expenses_Title" xml:space="preserve"><value>Les autres frais</value></data>
+  <data name="Tour_expenses_Text" xml:space="preserve"><value>Ajoutez ici les autres frais : nuitées des CdC, transports publics, guide…</value></data>
+  <data name="Tour_settlementOpen_Title" xml:space="preserve"><value>Le décompte</value></data>
+  <data name="Tour_settlementOpen_Text" xml:space="preserve"><value>Le total se met à jour à chaque modification. Touchez « Décompte » pour voir qui doit combien à qui.</value></data>
+  <data name="Tour_settlementSend_Title" xml:space="preserve"><value>Envoyer le décompte</value></data>
+  <data name="Tour_settlementSend_Text" xml:space="preserve"><value>Envoyez le décompte par WhatsApp, e-mail ou SMS, ou partagez-le comme image.</value></data>
+  <data name="Tour_settlementTwint_Title" xml:space="preserve"><value>Payer avec TWINT</value></data>
+  <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Chaque versement a son bouton TWINT : le montant est copié, puis l'app TWINT s'ouvre.</value></data>
+  <data name="Tour_end_Title" xml:space="preserve"><value>C'est parti !</value></data>
+  <data name="Tour_end_Text" xml:space="preserve"><value>Vous savez l'essentiel. Vous pouvez relancer cette visite à tout moment depuis les Réglages.</value></data>
 </root>

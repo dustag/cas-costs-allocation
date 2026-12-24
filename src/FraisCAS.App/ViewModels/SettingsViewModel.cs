@@ -17,11 +17,16 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The settings service where the language is saved.</summary>
     private readonly SettingsService _settings;
 
+    /// <summary>The guided tour, restarted from this page.</summary>
+    private readonly TourService _tour;
+
     /// <summary>Creates the view model and selects the saved language.</summary>
     /// <param name="settings">The settings service.</param>
-    public SettingsViewModel(SettingsService settings)
+    /// <param name="tour">The guided tour service.</param>
+    public SettingsViewModel(SettingsService settings, TourService tour)
     {
         _settings = settings;
+        _tour = tour;
         // Set the backing field so that the initial selection does not re-apply the language.
         languageIndex = Math.Max(0, Array.IndexOf(Codes, settings.Language));
     }
@@ -39,10 +44,32 @@ public partial class SettingsViewModel : ObservableObject
     /// <param name="value">The selected index; out-of-range values (e.g. -1 while the picker resets) are ignored.</param>
     partial void OnLanguageIndexChanged(int value)
     {
-        if (value < 0 || value >= Codes.Length) return;
+        if (_refreshingLanguages || value < 0 || value >= Codes.Length) return;
         _settings.Language = Codes[value];
         LocalizationManager.Instance.SetLanguage(Codes[value]);
+
+        // The "system language" entry is translated: rebuild the list in the new language. The picker clears its
+        // selection when its items change (pushing -1 back through the binding), so restore it afterwards.
+        _refreshingLanguages = true;
+        try
+        {
+            OnPropertyChanged(nameof(Languages));
+            languageIndex = value;
+            OnPropertyChanged(nameof(LanguageIndex));
+        }
+        finally
+        {
+            _refreshingLanguages = false;
+        }
     }
+
+    /// <summary>True while <see cref="Languages"/> is being rebuilt, so the selection changes it causes are ignored.</summary>
+    private bool _refreshingLanguages;
+
+    /// <summary>Restarts the guided tour.</summary>
+    /// <returns>A task that completes when the first step of the tour is shown.</returns>
+    [RelayCommand]
+    private Task StartTourAsync() => _tour.StartAsync();
 
     /// <summary>Opens the GitHub bug report form, with the version and platform filled in.</summary>
     /// <returns>A task that completes when the browser has been asked to open the page.</returns>

@@ -24,4 +24,11 @@ public sealed class SettingsService(IPreferences preferences)
         get => Guid.TryParse(preferences.Get("defaultSection", ""), out var id) ? id : null;
         set => preferences.Set("defaultSection", value?.ToString() ?? "");
     }
+
+    /// <summary>Gets or sets whether the guided tour was seen (finished, quit or declined); it then no longer starts by itself.</summary>
+    public bool TourSeen
+    {
+        get => preferences.Get("tourSeen", false);
+        set => preferences.Set("tourSeen", value);
+    }
 }

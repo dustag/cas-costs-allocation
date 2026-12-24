@@ -14,10 +14,11 @@ namespace FraisCAS;
 internal static class SelfTest
 {
     /// <summary>Starts the self-test in the background if it was requested; otherwise does nothing.</summary>
-    public static void StartIfRequested()
+    /// <returns>true if the self-test was started (the guided tour must then stay closed).</returns>
+    public static bool StartIfRequested()
     {
         var outDir = GetRequestedOutputFolder();
-        if (outDir is null) return;
+        if (outDir is null) return false;
         Directory.CreateDirectory(outDir);
         _ = Task.Run(async () =>
         {
@@ -43,6 +44,7 @@ internal static class SelfTest
                 });
             }
         });
+        return true;
     }
 
     /// <summary>Determines whether a self-test was requested and where its output goes.</summary>

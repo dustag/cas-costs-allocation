@@ -162,11 +162,12 @@ PY
     push_private "$TMP/demo/$(basename "$f")" files/courses
   done
 
-  # App language (the "language" preference of SettingsService).
+  # App language (the "language" preference of SettingsService); "tourSeen" keeps the guided tour off the screenshots.
   cat > "$TMP/${PKG}_preferences.xml" <<XML
 <?xml version='1.0' encoding='utf-8' standalone='yes' ?>
 <map>
     <int name="presetsVersion" value="1" />
+    <boolean name="tourSeen" value="true" />
     <string name="language">$L</string>
 </map>
 XML

@@ -36,6 +36,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<TwintService>();
         builder.Services.AddSingleton<ContactPickerService>();
         builder.Services.AddSingleton<SectionImporter>();
+        builder.Services.AddSingleton<TourService>();
 
         builder.Services.AddTransient<CoursesViewModel>();
         builder.Services.AddTransient<CourseEditViewModel>();

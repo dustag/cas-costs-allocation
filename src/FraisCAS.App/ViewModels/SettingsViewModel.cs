@@ -44,10 +44,27 @@ public partial class SettingsViewModel : ObservableObject
     /// <param name="value">The selected index; out-of-range values (e.g. -1 while the picker resets) are ignored.</param>
     partial void OnLanguageIndexChanged(int value)
     {
-        if (value < 0 || value >= Codes.Length) return;
+        if (_refreshingLanguages || value < 0 || value >= Codes.Length) return;
         _settings.Language = Codes[value];
         LocalizationManager.Instance.SetLanguage(Codes[value]);
+
+        // The "system language" entry is translated: rebuild the list in the new language. The picker clears its
+        // selection when its items change (pushing -1 back through the binding), so restore it afterwards.
+        _refreshingLanguages = true;
+        try
+        {
+            OnPropertyChanged(nameof(Languages));
+            languageIndex = value;
+            OnPropertyChanged(nameof(LanguageIndex));
+        }
+        finally
+        {
+            _refreshingLanguages = false;
+        }
     }
+
+    /// <summary>True while <see cref="Languages"/> is being rebuilt, so the selection changes it causes are ignored.</summary>
+    private bool _refreshingLanguages;
 
     /// <summary>Restarts the guided tour.</summary>
     /// <returns>A task that completes when the first step of the tour is shown.</returns>

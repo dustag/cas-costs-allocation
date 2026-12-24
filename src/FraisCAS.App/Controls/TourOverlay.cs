@@ -234,7 +234,12 @@ public sealed class TourOverlay : ContentView
         else if (r.Top >= height + 2 * Gap)
             y = r.Top - Gap - height;
         else
-            y = h - r.Bottom > r.Top ? h - height - Gap : Gap;
+        {
+            // No room on either side: put it where it hides the least of the hole.
+            var hiddenIfTop = Math.Max(0, Gap + height - r.Top);
+            var hiddenIfBottom = Math.Max(0, r.Bottom - (h - height - Gap));
+            y = hiddenIfTop <= hiddenIfBottom ? Gap : h - height - Gap;
+        }
         y = Math.Clamp(y, Gap, Math.Max(Gap, h - height - Gap));
         AbsoluteLayout.SetLayoutBounds(_tooltip, new Rect((w - width) / 2, y, width, AbsoluteLayout.AutoSize));
     }
@@ -250,7 +255,9 @@ public sealed class TourOverlay : ContentView
     /// <returns>The button.</returns>
     private static Button CreateButton(TourButton b)
     {
-        var button = new Button { Text = b.Text, Margin = new Thickness(6, 4, 0, 0) };
+        var button = new Button { Text = b.Text, Margin = new Thickness(6, 4, 0, 0), LineBreakMode = LineBreakMode.WordWrap };
+        // Long labels (German) go to the next line instead of being squeezed and cut.
+        FlexLayout.SetShrink(button, 0);
         var key = b.Style switch
         {
             TourButtonStyle.Secondary => "SecondaryButton",

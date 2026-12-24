@@ -21,32 +21,56 @@ public static class Tour
     public static void SetKey(BindableObject view, string? value) => view.SetValue(KeyProperty, value);
 
     /// <summary>
-    /// Finds the first visible element carrying one of the given keys, in the order of the keys: "SectionCard|SectionList"
-    /// highlights the first section card, or the whole list when its items cannot be reached.
+    /// Finds the elements to highlight. <paramref name="keys"/> lists alternatives separated by "|", tried in order:
+    /// "SectionCard*|SectionList" highlights all the section cards on screen ("*": every element with that key), or the
+    /// whole list when its items cannot be reached; without "*", only the first element with the key is used.
     /// </summary>
     /// <param name="root">The element to search (usually the page).</param>
-    /// <param name="keys">One key, or several separated by "|".</param>
-    /// <returns>The element, or null when none is shown.</returns>
-    public static VisualElement? Find(Element root, string keys)
+    /// <param name="keys">The alternatives, separated by "|".</param>
+    /// <returns>The elements found, in tree order (top first for a list); empty when none is shown.</returns>
+    public static IReadOnlyList<VisualElement> Find(Element root, string keys)
     {
-        foreach (var key in keys.Split('|'))
-            if (FindKey(root, key) is { } found)
-                return found;
-        return null;
+        foreach (var alternative in keys.Split('|'))
+        {
+            var all = alternative.EndsWith('*');
+            var found = new List<VisualElement>();
+            Collect(root, all ? alternative[..^1] : alternative, found, all);
+            if (found.Count > 0) return found;
+        }
+        return [];
     }
 
-    /// <summary>Searches the visual tree, depth first, for a shown element with the given key.</summary>
+    /// <summary>Searches the visual tree, depth first, for the shown elements with the given key.</summary>
     /// <param name="element">The element to search.</param>
     /// <param name="key">The key.</param>
-    /// <returns>The first element in tree order (the topmost on screen for a list), or null.</returns>
-    private static VisualElement? FindKey(Element element, string key)
+    /// <param name="found">The list receiving the elements, in tree order.</param>
+    /// <param name="all">true to collect every element with the key; false to stop at the first one.</param>
+    private static void Collect(Element element, string key, List<VisualElement> found, bool all)
     {
-        if (element is VisualElement { IsVisible: false }) return null; // hidden branch: nothing to highlight in it
-        if (element is VisualElement v && GetKey(v) == key && v.Width > 0 && v.Handler is not null) return v;
+        if (element is VisualElement { IsVisible: false }) return; // hidden branch: nothing to highlight in it
+        if (element is VisualElement v && GetKey(v) == key && v.Width > 0 && v.Handler is not null)
+        {
+            found.Add(v);
+            return; // a target's children are inside its bounds anyway
+        }
         foreach (var child in ((IVisualTreeElement)element).GetVisualChildren())
-            if (child is Element e && FindKey(e, key) is { } found)
-                return found;
-        return null;
+        {
+            if (!all && found.Count > 0) return;
+            if (child is Element e) Collect(e, key, found, all);
+        }
+    }
+
+    /// <summary>Computes the bounds enclosing several elements, relative to another one.</summary>
+    /// <param name="targets">The elements to enclose.</param>
+    /// <param name="reference">The element whose top-left corner is the origin (the tour overlay).</param>
+    /// <returns>The union of the bounds of the elements on screen, or null if none has a native view.</returns>
+    public static Rect? GetBounds(IReadOnlyList<VisualElement> targets, VisualElement reference)
+    {
+        Rect? union = null;
+        foreach (var target in targets)
+            if (GetBounds(target, reference) is { } r)
+                union = union is { } u ? u.Union(r) : r;
+        return union;
     }
 
     /// <summary>Computes the bounds of an element relative to another one (both must be on screen).</summary>

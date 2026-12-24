@@ -18,8 +18,9 @@ namespace FraisCAS.Services;
 /// </remarks>
 /// <param name="settings">The settings, which remember that the tour was seen.</param>
 /// <param name="courses">The course store, to offer opening an existing course.</param>
+/// <param name="sections">The section store, to name the sections of the list in the tour texts.</param>
 /// <param name="importer">The section importer, to avoid covering an import started by opening a shared file.</param>
-public sealed class TourService(SettingsService settings, CourseStore courses, SectionImporter importer)
+public sealed class TourService(SettingsService settings, CourseStore courses, SectionStore sections, SectionImporter importer)
 {
     /// <summary>Identifier of the pseudo-step that ends the tour.</summary>
     private const string End = "";
@@ -182,15 +183,15 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
 
         var overlay = FindOverlay(page);
         if (overlay is null) return;
-        var target = step.Target is null ? null : Tour.Find(page, step.Target);
+        var targets = step.Target is null ? [] : Tour.Find(page, step.Target);
 
         if (_shownOn == page && _overlay == overlay)
         {
-            overlay.UpdateTarget(target is null ? null : Tour.GetBounds(target, overlay));
+            overlay.UpdateTarget(Tour.GetBounds(targets, overlay));
             return;
         }
 
-        if (step.Target is not null && target is null)
+        if (step.Target is not null && targets.Count == 0)
         {
             // A page that has just appeared is not laid out yet: give its target a moment to show up.
             if (++_missingTicks < MaxMissingTicks) return;
@@ -203,15 +204,18 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
             // An awaited action is still explained, without a hole.
         }
 
-        if (target is not null && FindScrollView(target) is { } scroll)
-            await BringIntoViewAsync(scroll, target);
+        if (targets.Count > 0 && FindScrollView(targets[0]) is { } scroll)
+            await BringIntoViewAsync(scroll, targets[0]);
 
         // The page must not scroll under the tour: the hole would no longer match the highlighted element.
         LockScrolling(page);
         _shownOn = page;
         _overlay = overlay;
-        overlay.Show(T($"Tour_{step.Id}_Title"), T($"Tour_{step.Id}_Text"), Buttons(step),
-            target is null ? null : Tour.GetBounds(target, overlay), step.Top);
+        var text = step.TextArgument is null
+            ? T($"Tour_{step.Id}_Text")
+            : T($"Tour_{step.Id}_Text", await step.TextArgument(sections));
+        overlay.Show(T($"Tour_{step.Id}_Title"), text, Buttons(step),
+            Tour.GetBounds(targets, overlay), step.Top);
     }
 
     /// <summary>Stops the user from scrolling the page (its scroll views and lists) while a step is shown.</summary>
@@ -394,6 +398,16 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
         return null;
     }
 
+    /// <summary>Joins names as in a sentence: "A", "A et B", "A, B et C" (the word "and" in the current language).</summary>
+    /// <param name="names">The names, in display order.</param>
+    /// <returns>The names joined.</returns>
+    private static string JoinNames(IReadOnlyList<string> names) => names.Count switch
+    {
+        0 => "",
+        1 => names[0],
+        _ => $"{string.Join(", ", names.Take(names.Count - 1))} {T("Common_And")} {names[^1]}",
+    };
+
     /// <summary>Gets the view model of the course page on screen.</summary>
     /// <param name="page">The current page.</param>
     /// <returns>The view model, or null if the page is not the course page.</returns>
@@ -413,12 +427,14 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
         };
 
         // ----- Sections: use a ready-made one, or create one's own -----
-        yield return new("sections", typeof(SectionsPage), TourStepKind.Choice, "SectionCard|SectionList")
+        // The text names the sections of the list, all of which are highlighted (not only the built-in ones).
+        yield return new("sections", typeof(SectionsPage), TourStepKind.Choice, "SectionCard*|SectionList")
         {
+            TextArgument = async store => JoinNames((await store.GetAllAsync()).Select(s => s.Name).ToList()),
             Enter = () => Shell.Current.GoToAsync("//sections"),
             Choices = [new("Tour_SectionListed", "sectionsMenu"), new("Tour_SectionCreate", "sectionAdd")],
         };
-        yield return new("sectionsMenu", typeof(SectionsPage), TourStepKind.Info, "SectionCard|SectionList") { Next = "sectionsImport" };
+        yield return new("sectionsMenu", typeof(SectionsPage), TourStepKind.Info, "SectionCard*|SectionList") { Next = "sectionsImport" };
         yield return new("sectionsImport", typeof(SectionsPage), TourStepKind.Info, "ImportSection") { Next = "courses" };
         yield return new("sectionAdd", typeof(SectionsPage), TourStepKind.Action, "AddSection")
         {
@@ -441,12 +457,12 @@ public sealed class TourService(SettingsService settings, CourseStore courses, S
             Enter = () => Shell.Current.GoToAsync("//courses"),
             Redirect = async store => (await store.GetAllAsync()).Count > 0 ? "coursesChoice" : "courseNew",
         };
-        yield return new("coursesChoice", typeof(CoursesPage), TourStepKind.Choice, "CourseCard|CourseList")
+        yield return new("coursesChoice", typeof(CoursesPage), TourStepKind.Choice, "CourseCard*|CourseList")
         {
             Choices = [new("Tour_CourseCreate", "courseNew"), new("Tour_CourseOpen", "courseOpen")],
         };
-        // The whole list: any course can be opened, not only the first one.
-        yield return new("courseOpen", typeof(CoursesPage), TourStepKind.Action, "CourseList")
+        // All the courses on screen: any of them can be opened, not only the first one.
+        yield return new("courseOpen", typeof(CoursesPage), TourStepKind.Action, "CourseCard*|CourseList")
         {
             Done = page => page is CourseEditPage,
             Next = "courseInfo",
@@ -511,7 +527,10 @@ internal sealed record TourChoice(string TextKey, string Next);
 /// <param name="Id">The identifier, also used in the resource keys of its texts.</param>
 /// <param name="Page">The type of the page the step is shown on.</param>
 /// <param name="Kind">How the step moves on.</param>
-/// <param name="Target">The <c>Tour.Key</c> of the element to highlight ("A|B": A, or B if A is not shown); null for none.</param>
+/// <param name="Target">
+/// The <c>Tour.Key</c> of the element to highlight ("A|B": A, or B if A is not shown; "A*": all the elements with key A);
+/// null for none.
+/// </param>
 internal sealed record TourStep(string Id, Type Page, TourStepKind Kind, string? Target = null)
 {
     /// <summary>Gets the next step (null: the tour ends after this step).</summary>
@@ -528,6 +547,9 @@ internal sealed record TourStep(string Id, Type Page, TourStepKind Kind, string?
 
     /// <summary>Gets the choice of the real next step, for a step that only redirects.</summary>
     public Func<CourseStore, Task<string>>? Redirect { get; init; }
+
+    /// <summary>Gets the value inserted in the text (as "{0}"), computed when the step is shown; null for a fixed text.</summary>
+    public Func<SectionStore, Task<string>>? TextArgument { get; init; }
 
     /// <summary>Gets whether the tooltip goes to the top of the page (the step refers to the top bar).</summary>
     public bool Top { get; init; }

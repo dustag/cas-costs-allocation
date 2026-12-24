@@ -8,6 +8,7 @@
   <data name="Cars_Extras" xml:space="preserve"><value>Parkplatz, Maut (CHF)</value></data>
   <data name="Cars_Heading" xml:space="preserve"><value>Autos</value></data>
   <data name="Cars_Km" xml:space="preserve"><value>Distanz (km)</value></data>
+  <data name="Common_And" xml:space="preserve"><value>und</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Abbrechen</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Löschen</value></data>
   <data name="Common_Discard" xml:space="preserve"><value>Nicht speichern</value></data>
@@ -229,7 +230,7 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Tour_welcome_Title" xml:space="preserve"><value>Willkommen bei Frais CAS</value></data>
   <data name="Tour_welcome_Text" xml:space="preserve"><value>Dieser Rundgang zeigt Ihnen in wenigen Schritten, wie die Kosten einer Tour aufgeteilt werden: die Sektion, die Tour, dann die Abrechnung.</value></data>
   <data name="Tour_sections_Title" xml:space="preserve"><value>Die Sektionen</value></data>
-  <data name="Tour_sections_Text" xml:space="preserve"><value>Jede Sektion hat ihre eigenen Entschädigungsregeln (Jahresprogramm). Yverdon und Neuchâtel sind schon bereit. Ist Ihre Sektion in der Liste?</value></data>
+  <data name="Tour_sections_Text" xml:space="preserve"><value>Jede Sektion hat ihre eigenen Entschädigungsregeln (Jahresprogramm). Verfügbare Sektionen: {0}. Ist Ihre Sektion in der Liste?</value></data>
   <data name="Tour_sectionsMenu_Title" xml:space="preserve"><value>Eine Sektion verwalten</value></data>
   <data name="Tour_sectionsMenu_Text" xml:space="preserve"><value>Tippen Sie auf eine Sektion, um ihre Regeln zu ändern. Über ihr Menü ⋮ können Sie sie zum Teilen exportieren, duplizieren oder löschen.</value></data>
   <data name="Tour_sectionsImport_Title" xml:space="preserve"><value>Eine Sektion importieren</value></data>

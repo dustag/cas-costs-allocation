@@ -8,6 +8,7 @@
   <data name="Cars_Extras" xml:space="preserve"><value>Parking, péage (CHF)</value></data>
   <data name="Cars_Heading" xml:space="preserve"><value>Voitures</value></data>
   <data name="Cars_Km" xml:space="preserve"><value>Distance (km)</value></data>
+  <data name="Common_And" xml:space="preserve"><value>et</value></data>
   <data name="Common_Cancel" xml:space="preserve"><value>Annuler</value></data>
   <data name="Common_Delete" xml:space="preserve"><value>Supprimer</value></data>
   <data name="Common_Discard" xml:space="preserve"><value>Ne pas enregistrer</value></data>
@@ -229,7 +230,7 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Tour_welcome_Title" xml:space="preserve"><value>Bienvenue dans Frais CAS</value></data>
   <data name="Tour_welcome_Text" xml:space="preserve"><value>Cette visite vous montre en quelques étapes comment répartir les frais d'une course : la section, la course, puis le décompte.</value></data>
   <data name="Tour_sections_Title" xml:space="preserve"><value>Les sections</value></data>
-  <data name="Tour_sections_Text" xml:space="preserve"><value>Chaque section a ses propres règles de défraiement (programme annuel des courses). Yverdon et Neuchâtel sont déjà prêtes. Votre section est-elle dans la liste ?</value></data>
+  <data name="Tour_sections_Text" xml:space="preserve"><value>Chaque section a ses propres règles de défraiement (programme annuel des courses). Sections disponibles : {0}. Votre section est-elle dans la liste ?</value></data>
   <data name="Tour_sectionsMenu_Title" xml:space="preserve"><value>Gérer une section</value></data>
   <data name="Tour_sectionsMenu_Text" xml:space="preserve"><value>Touchez une section pour modifier ses règles. Son menu ⋮ permet de l'exporter pour la partager, de la dupliquer ou de la supprimer.</value></data>
   <data name="Tour_sectionsImport_Title" xml:space="preserve"><value>Importer une section</value></data>

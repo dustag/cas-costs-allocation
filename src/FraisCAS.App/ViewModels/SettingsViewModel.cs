@@ -17,11 +17,16 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The settings service where the language is saved.</summary>
     private readonly SettingsService _settings;
 
+    /// <summary>The guided tour, restarted from this page.</summary>
+    private readonly TourService _tour;
+
     /// <summary>Creates the view model and selects the saved language.</summary>
     /// <param name="settings">The settings service.</param>
-    public SettingsViewModel(SettingsService settings)
+    /// <param name="tour">The guided tour service.</param>
+    public SettingsViewModel(SettingsService settings, TourService tour)
     {
         _settings = settings;
+        _tour = tour;
         // Set the backing field so that the initial selection does not re-apply the language.
         languageIndex = Math.Max(0, Array.IndexOf(Codes, settings.Language));
     }
@@ -43,6 +48,11 @@ public partial class SettingsViewModel : ObservableObject
         _settings.Language = Codes[value];
         LocalizationManager.Instance.SetLanguage(Codes[value]);
     }
+
+    /// <summary>Restarts the guided tour.</summary>
+    /// <returns>A task that completes when the first step of the tour is shown.</returns>
+    [RelayCommand]
+    private Task StartTourAsync() => _tour.StartAsync();
 
     /// <summary>Opens the GitHub bug report form, with the version and platform filled in.</summary>
     /// <returns>A task that completes when the browser has been asked to open the page.</returns>

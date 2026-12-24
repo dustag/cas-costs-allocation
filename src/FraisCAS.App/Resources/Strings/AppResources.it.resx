@@ -214,4 +214,58 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Sections_Imported" xml:space="preserve"><value>La sezione «{0}» è stata importata.</value></data>
   <data name="Course_PaymentsThroughLeader" xml:space="preserve"><value>Tutti i versamenti passano dal capogita, che poi ridistribuisce</value></data>
   <data name="Settlement_ThroughLeader" xml:space="preserve"><value>Tutti i versamenti passano da {0} (capogita), che poi ridistribuisce.</value></data>
+  <data name="Settings_Tour" xml:space="preserve"><value>Visita guidata</value></data>
+  <data name="Settings_TourHelp" xml:space="preserve"><value>Scoprite in pochi passi come ripartire le spese di una gita.</value></data>
+  <data name="Settings_TourStart" xml:space="preserve"><value>Avvia la visita</value></data>
+  <data name="Tour_Next" xml:space="preserve"><value>Avanti</value></data>
+  <data name="Tour_Finish" xml:space="preserve"><value>Fine</value></data>
+  <data name="Tour_Quit" xml:space="preserve"><value>Esci dalla visita</value></data>
+  <data name="Tour_Start" xml:space="preserve"><value>Inizia</value></data>
+  <data name="Tour_NotNow" xml:space="preserve"><value>Non ora</value></data>
+  <data name="Tour_SectionListed" xml:space="preserve"><value>Sì, c'è</value></data>
+  <data name="Tour_SectionCreate" xml:space="preserve"><value>No, crea la mia sezione</value></data>
+  <data name="Tour_CourseCreate" xml:space="preserve"><value>Crea una gita</value></data>
+  <data name="Tour_CourseOpen" xml:space="preserve"><value>Apri una gita</value></data>
+  <data name="Tour_welcome_Title" xml:space="preserve"><value>Benvenuti in Frais CAS</value></data>
+  <data name="Tour_welcome_Text" xml:space="preserve"><value>Questa visita vi mostra in pochi passi come ripartire le spese di una gita: la sezione, la gita, poi il conteggio.</value></data>
+  <data name="Tour_sections_Title" xml:space="preserve"><value>Le sezioni</value></data>
+  <data name="Tour_sections_Text" xml:space="preserve"><value>Ogni sezione ha le proprie regole di rimborso (programma annuale delle gite). Yverdon e Neuchâtel sono già pronte. La vostra sezione è nell'elenco?</value></data>
+  <data name="Tour_sectionsMenu_Title" xml:space="preserve"><value>Gestire una sezione</value></data>
+  <data name="Tour_sectionsMenu_Text" xml:space="preserve"><value>Toccate una sezione per modificarne le regole. Il suo menu ⋮ permette di esportarla per condividerla, di duplicarla o di eliminarla.</value></data>
+  <data name="Tour_sectionsImport_Title" xml:space="preserve"><value>Importare una sezione</value></data>
+  <data name="Tour_sectionsImport_Text" xml:space="preserve"><value>Qualcuno vi ha inviato il file della sua sezione? Importatelo qui, oppure apritelo direttamente da WhatsApp o da un'e-mail.</value></data>
+  <data name="Tour_sectionAdd_Title" xml:space="preserve"><value>Create la vostra sezione</value></data>
+  <data name="Tour_sectionAdd_Text" xml:space="preserve"><value>Toccate «Aggiungi una sezione».</value></data>
+  <data name="Tour_sectionMain_Title" xml:space="preserve"><value>Gli importi</value></data>
+  <data name="Tour_sectionMain_Text" xml:space="preserve"><value>Inserite il nome della sezione, l'indennità chilometrica, il tetto per i pernottamenti e l'arrotondamento, secondo il programma annuale della vostra sezione.</value></data>
+  <data name="Tour_sectionReimbursement_Title" xml:space="preserve"><value>Rimborso dei capigita</value></data>
+  <data name="Tour_sectionReimbursement_Text" xml:space="preserve"><value>Se la vostra sezione rimborsa direttamente i capigita (come Neuchâtel), attivate questa opzione e inseritene gli importi. Altrimenti le spese dei capigita sono ripartite tra i partecipanti.</value></data>
+  <data name="Tour_sectionSave_Title" xml:space="preserve"><value>Salvate</value></data>
+  <data name="Tour_sectionSave_Text" xml:space="preserve"><value>Toccate «Salva» in alto a destra: tornerete all'elenco delle sezioni.</value></data>
+  <data name="Tour_coursesChoice_Title" xml:space="preserve"><value>Le vostre gite</value></data>
+  <data name="Tour_coursesChoice_Text" xml:space="preserve"><value>Avete già delle gite. Volete crearne una nuova per provare, oppure aprire una gita esistente?</value></data>
+  <data name="Tour_courseOpen_Title" xml:space="preserve"><value>Aprite una gita</value></data>
+  <data name="Tour_courseOpen_Text" xml:space="preserve"><value>Toccate una gita per aprirla.</value></data>
+  <data name="Tour_courseNew_Title" xml:space="preserve"><value>Create una gita</value></data>
+  <data name="Tour_courseNew_Text" xml:space="preserve"><value>Toccate «Nuova gita».</value></data>
+  <data name="Tour_courseInfo_Title" xml:space="preserve"><value>La gita</value></data>
+  <data name="Tour_courseInfo_Text" xml:space="preserve"><value>Date un nome e una data alla gita. La sezione scelta fissa le regole di calcolo: i suoi parametri sono copiati nella gita. La gita si salva da sola.</value></data>
+  <data name="Tour_peopleAdd_Title" xml:space="preserve"><value>I partecipanti</value></data>
+  <data name="Tour_peopleAdd_Text" xml:space="preserve"><value>Aggiungete almeno una persona, a mano o dai vostri contatti. Aggiungete anche voi stessi se siete capogita.</value></data>
+  <data name="Tour_peopleLeader_Title" xml:space="preserve"><value>I capigita</value></data>
+  <data name="Tour_peopleLeader_Text" xml:space="preserve"><value>Selezionate «Capogita» per chi guida la gita. Secondo il regolamento della sezione, le sue spese sono a carico dei partecipanti o della sezione.</value></data>
+  <data name="Tour_peopleCar_Title" xml:space="preserve"><value>Le auto</value></data>
+  <data name="Tour_peopleCar_Text" xml:space="preserve"><value>Selezionate «Auto» per una persona di cui si usa l'auto: l'auto si aggiunge all'elenco delle auto.</value></data>
+  <data name="Tour_cars_Title" xml:space="preserve"><value>I chilometri</value></data>
+  <data name="Tour_cars_Text" xml:space="preserve"><value>Inserite i chilometri percorsi ed eventuali spese (parcheggio, pedaggio). L'indennità è calcolata con la tariffa della sezione.</value></data>
+  <data name="Tour_expenses_Title" xml:space="preserve"><value>Altre spese</value></data>
+  <data name="Tour_expenses_Text" xml:space="preserve"><value>Aggiungete qui le altre spese: pernottamenti dei capigita, trasporti pubblici, guida…</value></data>
+  <data name="Tour_settlementOpen_Title" xml:space="preserve"><value>Il conteggio</value></data>
+  <data name="Tour_settlementOpen_Text" xml:space="preserve"><value>Il totale si aggiorna a ogni modifica. Toccate «Conteggio» per vedere chi deve quanto a chi.</value></data>
+  <data name="Tour_settlementSend_Title" xml:space="preserve"><value>Inviare il conteggio</value></data>
+  <data name="Tour_settlementSend_Text" xml:space="preserve"><value>Inviate il conteggio via WhatsApp, e-mail o SMS, oppure condividetelo come immagine.</value></data>
+  <data name="Tour_settlementTwint_Title" xml:space="preserve"><value>Pagare con TWINT</value></data>
+  <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Ogni versamento ha il suo pulsante TWINT: l'importo viene copiato, poi si apre l'app TWINT.</value></data>
+  <data name="Tour_end_Title" xml:space="preserve"><value>Si parte!</value></data>
+  <data name="Tour_end_Text" xml:space="preserve"><value>Conoscete l'essenziale. Potete riavviare questa visita in qualsiasi momento dalle Impostazioni.</value></data>
 </root>

@@ -30,6 +30,9 @@ The app itself is available in French, German and Italian. Interface labels belo
 - **Sending**: image of the settlement through the share sheet (WhatsApp, Messages, e-mail…), e-mail with the
   image attached, text by WhatsApp or SMS.
 - **TWINT**: copies the amount and opens the TWINT app (see limitations below).
+- **Guided tour**: on the first launch (or from Settings), the screen is dimmed except the element being explained;
+  the tour asks the user to create their section if it is missing, then a tour with a participant, a CdC and a car,
+  and ends on the settlement.
 - **Languages**: French, German, Italian (or the device language).
 - **Style**: colours and font of sac-cas.ch (red `#E30613`, grey `#333333`/`#706F6F`, Hind font).
 

@@ -103,6 +103,9 @@ public sealed class SectionImporter(SectionStore sections)
         });
     }
 
+    /// <summary>Gets whether a received file is waiting to be imported or being imported (its dialogs may be open).</summary>
+    public bool IsBusy => _pending is not null || _processing;
+
     /// <summary>Imports the pending file, if any, after showing the section list.</summary>
     /// <returns>A task that completes when the import is done or cancelled.</returns>
     private async Task ProcessPendingAsync()

@@ -3,12 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:loc="clr-namespace:FraisCAS.Localization"
              xmlns:vm="clr-namespace:FraisCAS.ViewModels"
+             xmlns:controls="clr-namespace:FraisCAS.Controls"
              x:Class="FraisCAS.Views.SectionsPage"
              x:DataType="vm:SectionsViewModel"
              Title="{loc:Translate Sections_Title}">
 
     <Grid RowDefinitions="*,Auto">
-        <CollectionView ItemsSource="{Binding Sections}" SelectionMode="None" Margin="0,8,0,0">
+        <CollectionView ItemsSource="{Binding Sections}" SelectionMode="None" Margin="0,8,0,0" controls:Tour.Key="SectionList">
             <CollectionView.Header>
                 <VerticalStackLayout Padding="16,8" Spacing="4">
                     <Label Text="{loc:Translate Sections_Heading}" Style="{StaticResource PageTitle}" />
@@ -18,7 +19,7 @@
             </CollectionView.Header>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:SectionSummary">
-                    <Border Style="{StaticResource Card}" Margin="16,6" Padding="16,0,0,0">
+                    <Border Style="{StaticResource Card}" Margin="16,6" Padding="16,0,0,0" controls:Tour.Key="SectionCard">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SectionsViewModel}}, Path=OpenCommand}"
                                                   CommandParameter="{Binding .}" />
@@ -44,8 +45,10 @@
         </CollectionView>
         <!-- Import sits beside "Add": both create a section, from scratch or from a file sent by another user. -->
         <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="8" Margin="16">
-            <Button Text="{loc:Translate Sections_Import}" Style="{StaticResource SecondaryButton}" Command="{Binding ImportCommand}" />
-            <Button Grid.Column="1" Text="{loc:Translate Sections_Add}" Command="{Binding AddCommand}" />
+            <Button Text="{loc:Translate Sections_Import}" Style="{StaticResource SecondaryButton}" Command="{Binding ImportCommand}" controls:Tour.Key="ImportSection" />
+            <Button Grid.Column="1" Text="{loc:Translate Sections_Add}" Command="{Binding AddCommand}" controls:Tour.Key="AddSection" />
         </Grid>
+        <!-- Guided tour layer: last child, over the whole page (see TourService). -->
+        <controls:TourOverlay Grid.RowSpan="2" />
     </Grid>
 </ContentPage>

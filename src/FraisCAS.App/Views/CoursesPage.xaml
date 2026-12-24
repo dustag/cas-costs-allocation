@@ -3,12 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:loc="clr-namespace:FraisCAS.Localization"
              xmlns:vm="clr-namespace:FraisCAS.ViewModels"
+             xmlns:controls="clr-namespace:FraisCAS.Controls"
              x:Class="FraisCAS.Views.CoursesPage"
              x:DataType="vm:CoursesViewModel"
              Title="{loc:Translate Courses_Title}">
 
     <Grid RowDefinitions="*,Auto">
-        <CollectionView ItemsSource="{Binding Courses}" SelectionMode="None" Margin="0,8,0,0">
+        <CollectionView ItemsSource="{Binding Courses}" SelectionMode="None" Margin="0,8,0,0" controls:Tour.Key="CourseList">
             <CollectionView.Header>
                 <VerticalStackLayout Padding="16,8,16,8" Spacing="4">
                     <Label Text="{loc:Translate Courses_Heading}" Style="{StaticResource PageTitle}" />
@@ -22,7 +23,7 @@
             </CollectionView.EmptyView>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:CourseSummary">
-                    <Border Style="{StaticResource Card}" Margin="16,6" Padding="0">
+                    <Border Style="{StaticResource Card}" Margin="16,6" Padding="0" controls:Tour.Key="CourseCard">
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CoursesViewModel}}, Path=OpenCommand}"
                                                   CommandParameter="{Binding .}" />
@@ -47,6 +48,8 @@
             </CollectionView.Footer>
         </CollectionView>
 
-        <Button Grid.Row="1" Text="{loc:Translate Courses_New}" Command="{Binding AddCommand}" Margin="16" />
+        <Button Grid.Row="1" Text="{loc:Translate Courses_New}" Command="{Binding AddCommand}" Margin="16" controls:Tour.Key="AddCourse" />
+        <!-- Guided tour layer: last child, over the whole page (see TourService). -->
+        <controls:TourOverlay Grid.RowSpan="2" />
     </Grid>
 </ContentPage>

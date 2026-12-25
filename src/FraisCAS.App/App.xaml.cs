@@ -14,6 +14,10 @@ public partial class App : Application
     {
         InitializeComponent();
         _tour = tour;
+        // Widths of the amount columns of the settlement table, sized for "+1250.00" at the system text size.
+        var scale = Controls.FontScale.Factor;
+        Resources["AmountColumnWidth"] = new GridLength(Math.Ceiling(62 * scale));
+        Resources["NetColumnWidth"] = new GridLength(Math.Ceiling(72 * scale));
     }
 
     /// <summary>Creates the main window hosting the <see cref="AppShell"/>.</summary>

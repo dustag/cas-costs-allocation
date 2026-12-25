@@ -17,7 +17,7 @@ public enum TourButtonStyle
     /// <summary>Other choice (outlined button).</summary>
     Secondary,
 
-    /// <summary>Discreet action, such as quitting the tour (text link).</summary>
+    /// <summary>Discreet action, quitting the tour: shown as a close button (✕) next to the title.</summary>
     Link,
 }
 
@@ -39,7 +39,7 @@ public sealed class TourOverlay : ContentView
     private const double MaxCircleTarget = 140;
 
     /// <summary>Gap between the hole and the tooltip, and between the tooltip and the edges of the page.</summary>
-    private const double Gap = 12;
+    private const double Gap = 8;
 
     /// <summary>Width of the tooltip on wide screens (tablets, Windows).</summary>
     private const double MaxTooltipWidth = 440;
@@ -65,8 +65,14 @@ public sealed class TourOverlay : ContentView
     /// <summary>The tooltip text.</summary>
     private readonly Label _text;
 
-    /// <summary>The tooltip buttons.</summary>
-    private readonly FlexLayout _buttons;
+    /// <summary>The close button (✕) next to the title, running the <see cref="TourButtonStyle.Link"/> button.</summary>
+    private readonly Button _close;
+
+    /// <summary>The tooltip action buttons, one equal column each.</summary>
+    private readonly Grid _buttons;
+
+    /// <summary>The action of the close button, or null when the step has none.</summary>
+    private Action? _closeAction;
 
     /// <summary>The current hole (target bounds plus padding, clamped to the page), or null for a full dim layer.</summary>
     private Rect? _hole;
@@ -93,21 +99,27 @@ public sealed class TourOverlay : ContentView
             _layer.Add(blocker);
         }
 
-        _title = new Label { FontFamily = "HindBold", FontSize = 18 };
+        _title = new Label { FontFamily = "HindBold", FontSize = 18, VerticalOptions = LayoutOptions.Center };
         _text = new Label { FontSize = 15 };
-        _buttons = new FlexLayout
-        {
-            Wrap = FlexWrap.Wrap,
-            JustifyContent = FlexJustify.End,
-            AlignItems = FlexAlignItems.Center,
-            Margin = new Thickness(0, 8, 0, 0),
-        };
+        _close = new Button { Text = "✕", VerticalOptions = LayoutOptions.Start, Margin = new Thickness(0, -8, -8, 0) };
+        if (Application.Current?.Resources.TryGetValue("IconButton", out var icon) == true && icon is Style iconStyle)
+            _close.Style = iconStyle;
+        _close.Clicked += (_, _) => _closeAction?.Invoke();
+        // Quitting is a close button beside the title rather than a third button: the tooltip stays one button row
+        // high, which matters on small screens where it has to share the page with the highlighted element.
+        var header = new Grid { ColumnDefinitions = [new(GridLength.Star), new(GridLength.Auto)], ColumnSpacing = 8 };
+        header.Add(_title);
+        header.Add(_close, 1);
+        _buttons = new Grid { ColumnSpacing = 8, Margin = new Thickness(0, 8, 0, 0) };
         _tooltip = new Border
         {
-            Content = new VerticalStackLayout { Spacing = 6, Children = { _title, _text, _buttons } },
+            Content = new VerticalStackLayout { Spacing = 6, Children = { header, _text, _buttons } },
         };
         if (Application.Current?.Resources.TryGetValue("Card", out var card) == true && card is Style style)
             _tooltip.Style = style;
+        // A little tighter than a page card: on a small screen every unit of height counts to keep the tooltip off
+        // the highlighted element.
+        _tooltip.Padding = new Thickness(14, 12);
         _tooltip.SizeChanged += (_, _) => Relayout();
         _layer.Add(_tooltip);
 
@@ -126,8 +138,7 @@ public sealed class TourOverlay : ContentView
         _title.Text = title;
         _text.Text = text;
         _top = top;
-        _buttons.Children.Clear();
-        foreach (var b in buttons) _buttons.Children.Add(CreateButton(b));
+        SetButtons(buttons);
 
         var wasVisible = IsVisible && Opacity > 0;
         var from = _drawable.Hole;
@@ -250,21 +261,41 @@ public sealed class TourOverlay : ContentView
     private static void Place(View view, Rect bounds) =>
         AbsoluteLayout.SetLayoutBounds(view, new Rect(bounds.X, bounds.Y, Math.Max(0, bounds.Width), Math.Max(0, bounds.Height)));
 
-    /// <summary>Creates a tooltip button with the app style matching its kind.</summary>
+    /// <summary>Fills the close button and the action row from the buttons of a step.</summary>
+    /// <param name="buttons">The buttons, in display order.</param>
+    /// <remarks>
+    /// The actions share the row in equal columns (a lone "Next" keeps its natural width, at the right), so their
+    /// width never depends on how a wrapping layout measures text: with a large system font or a long German label,
+    /// the label wraps inside its button instead of pushing the button out of the tooltip.
+    /// </remarks>
+    private void SetButtons(IReadOnlyList<TourButton> buttons)
+    {
+        var link = buttons.FirstOrDefault(b => b.Style == TourButtonStyle.Link);
+        _closeAction = link?.Clicked;
+        _close.IsVisible = link is not null;
+        SemanticProperties.SetDescription(_close, link?.Text ?? "");
+        ToolTipProperties.SetText(_close, link?.Text ?? "");
+
+        _buttons.Children.Clear();
+        _buttons.ColumnDefinitions.Clear();
+        var actions = buttons.Where(b => b.Style != TourButtonStyle.Link).ToList();
+        for (var i = 0; i < actions.Count; i++)
+        {
+            var button = CreateButton(actions[i]);
+            if (actions.Count == 1) button.HorizontalOptions = LayoutOptions.End;
+            _buttons.ColumnDefinitions.Add(new ColumnDefinition(GridLength.Star));
+            _buttons.Add(button, i);
+        }
+    }
+
+    /// <summary>Creates a tooltip action button with the app style matching its kind.</summary>
     /// <param name="b">The button description.</param>
     /// <returns>The button.</returns>
     private static Button CreateButton(TourButton b)
     {
-        var button = new Button { Text = b.Text, Margin = new Thickness(6, 4, 0, 0), LineBreakMode = LineBreakMode.WordWrap };
-        // Long labels (German) go to the next line instead of being squeezed and cut.
-        FlexLayout.SetShrink(button, 0);
-        var key = b.Style switch
-        {
-            TourButtonStyle.Secondary => "SecondaryButton",
-            TourButtonStyle.Link => "LinkButton",
-            _ => null,
-        };
-        if (key is not null && Application.Current?.Resources.TryGetValue(key, out var s) == true && s is Style style)
+        var button = new Button { Text = b.Text, Padding = new Thickness(12, 8), MinimumHeightRequest = 40 };
+        if (b.Style == TourButtonStyle.Secondary
+            && Application.Current?.Resources.TryGetValue("SecondaryButton", out var s) == true && s is Style style)
             button.Style = style;
         button.Clicked += (_, _) => b.Clicked();
         return button;

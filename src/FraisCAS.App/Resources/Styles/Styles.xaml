@@ -55,8 +55,11 @@
     </Style>
 
     <!-- Primary button: SAC red, barely rounded corners, as on sac-cas.ch -->
+    <!-- WordWrap: a label too long for its button (large system font, narrow screen, German) goes to a second line
+         instead of being cut; Android only grows the button to the wrapped text in this mode. -->
     <Style TargetType="Button">
         <Setter Property="FontFamily" Value="HindSemiBold" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="TextColor" Value="White" />
         <Setter Property="BackgroundColor" Value="{StaticResource SacRed}" />
@@ -87,6 +90,7 @@
 
     <Style x:Key="SecondaryButton" TargetType="Button">
         <Setter Property="FontFamily" Value="HindSemiBold" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="FontSize" Value="15" />
         <Setter Property="TextColor" Value="{StaticResource SacRed}" />
         <Setter Property="BackgroundColor" Value="Transparent" />
@@ -99,6 +103,7 @@
 
     <Style x:Key="LinkButton" TargetType="Button">
         <Setter Property="FontFamily" Value="HindSemiBold" />
+        <Setter Property="LineBreakMode" Value="WordWrap" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="TextColor" Value="{StaticResource SacRed}" />
         <Setter Property="BackgroundColor" Value="Transparent" />

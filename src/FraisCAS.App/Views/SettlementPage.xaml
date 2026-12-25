@@ -51,10 +51,21 @@
                             <!-- Balances per person -->
                             <Label Text="{loc:Translate Settlement_Balances}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" Margin="0,8,0,0" />
                             <!-- Columns: name, leader chip, paid, share, net. The amounts have fixed widths so that the
-                                 header and the rows line up (wide enough for "+1250.00"); the name takes what is left and wraps
-                                 onto a second line rather than being truncated, so that it stays readable on narrow phones. -->
-                            <Grid ColumnDefinitions="*,Auto,62,62,72" ColumnSpacing="4">
-                                <Label Text="{loc:Translate Settlement_Person}" FontSize="12" TextColor="{StaticResource SacTextMuted}" />
+                                 header and the rows line up (wide enough for "+1250.00" at the system text size, see App);
+                                 the name takes what is left and wraps onto a second line rather than being truncated. When
+                                 too little is left for it (narrow phone, large text), each row puts the name on its own
+                                 line above the chip and the amounts (CompactBalances). -->
+                            <Grid ColumnSpacing="4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="{StaticResource AmountColumnWidth}" />
+                                    <ColumnDefinition Width="{StaticResource AmountColumnWidth}" />
+                                    <ColumnDefinition Width="{StaticResource NetColumnWidth}" />
+                                </Grid.ColumnDefinitions>
+                                <!-- In compact rows the names have their own line: no column for their heading. -->
+                                <Label Text="{loc:Translate Settlement_Person}" FontSize="12" TextColor="{StaticResource SacTextMuted}"
+                                       IsVisible="{Binding CompactBalances, Converter={StaticResource InvertedBool}}" />
                                 <Label Grid.Column="2" Text="{loc:Translate Settlement_Paid}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
                                 <Label Grid.Column="3" Text="{loc:Translate Settlement_ShareColumn}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
                                 <Label Grid.Column="4" Text="{loc:Translate Settlement_Net}" FontSize="12" TextColor="{StaticResource SacTextMuted}" HorizontalTextAlignment="End" />
@@ -62,17 +73,43 @@
                             <VerticalStackLayout BindableLayout.ItemsSource="{Binding Balances}" Spacing="4">
                                 <BindableLayout.ItemTemplate>
                                     <DataTemplate x:DataType="vm:BalanceItem">
-                                        <Grid ColumnDefinitions="*,Auto,62,62,72" ColumnSpacing="4">
+                                        <Grid ColumnSpacing="4" RowDefinitions="Auto,Auto">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="{StaticResource AmountColumnWidth}" />
+                                                <ColumnDefinition Width="{StaticResource AmountColumnWidth}" />
+                                                <ColumnDefinition Width="{StaticResource NetColumnWidth}" />
+                                            </Grid.ColumnDefinitions>
                                             <!-- The chip has its own column: in a HorizontalStackLayout next to the name, a long name
                                                  got unlimited width and pushed the chip over the amounts on narrow phones. -->
-                                            <Label Text="{Binding Name}" TextColor="{StaticResource SacText}" LineBreakMode="WordWrap" VerticalOptions="Center" />
+                                            <Label Text="{Binding Name}" TextColor="{StaticResource SacText}" LineBreakMode="WordWrap" VerticalOptions="Center">
+                                                <Label.Triggers>
+                                                    <DataTrigger TargetType="Label" Value="True"
+                                                                 Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=CompactBalances}">
+                                                        <Setter Property="Grid.ColumnSpan" Value="4" />
+                                                    </DataTrigger>
+                                                </Label.Triggers>
+                                            </Label>
                                             <Border Grid.Column="1" Style="{StaticResource Chip}" IsVisible="{Binding IsLeader}" VerticalOptions="Center">
+                                                <Border.Triggers>
+                                                    <!-- Compact row: the chip stays on the name line, at the right above the balance (the
+                                                         amount line has no room left for it). -->
+                                                    <DataTrigger TargetType="Border" Value="True"
+                                                                 Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=CompactBalances}">
+                                                        <Setter Property="Grid.Column" Value="4" />
+                                                        <Setter Property="HorizontalOptions" Value="End" />
+                                                    </DataTrigger>
+                                                </Border.Triggers>
                                                 <Label Text="{loc:Translate People_LeaderChip}" TextColor="White" FontSize="10" FontFamily="HindSemiBold" />
                                             </Border>
-                                            <Label Grid.Column="2" Text="{Binding PaidText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End" />
-                                            <Label Grid.Column="3" Text="{Binding ShareText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End" />
+                                            <Label Grid.Column="2" Text="{Binding PaidText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End"
+                                                   Grid.Row="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=CompactBalances, Converter={StaticResource BoolToRow}}" />
+                                            <Label Grid.Column="3" Text="{Binding ShareText}" TextColor="{StaticResource SacText}" HorizontalTextAlignment="End"
+                                                   Grid.Row="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=CompactBalances, Converter={StaticResource BoolToRow}}" />
                                             <Label Grid.Column="4" Text="{Binding NetText}" FontFamily="HindSemiBold" HorizontalTextAlignment="End"
-                                                   TextColor="{StaticResource SacText}">
+                                                   TextColor="{StaticResource SacText}"
+                                                   Grid.Row="{Binding Source={RelativeSource AncestorType={x:Type vm:SettlementViewModel}}, Path=CompactBalances, Converter={StaticResource BoolToRow}}">
                                                 <Label.Triggers>
                                                     <DataTrigger TargetType="Label" Binding="{Binding Receives}" Value="True">
                                                         <Setter Property="TextColor" Value="{StaticResource SacGreen}" />

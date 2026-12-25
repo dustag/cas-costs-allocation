@@ -224,7 +224,7 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Tour_Start" xml:space="preserve"><value>Starten</value></data>
   <data name="Tour_NotNow" xml:space="preserve"><value>Nicht jetzt</value></data>
   <data name="Tour_SectionListed" xml:space="preserve"><value>Ja, sie ist da</value></data>
-  <data name="Tour_SectionCreate" xml:space="preserve"><value>Nein, meine Sektion erstellen</value></data>
+  <data name="Tour_SectionCreate" xml:space="preserve"><value>Nein, erstellen</value></data>
   <data name="Tour_CourseCreate" xml:space="preserve"><value>Tour erstellen</value></data>
   <data name="Tour_CourseOpen" xml:space="preserve"><value>Tour öffnen</value></data>
   <data name="Tour_welcome_Title" xml:space="preserve"><value>Willkommen bei Frais CAS</value></data>

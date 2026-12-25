@@ -12,6 +12,7 @@
             <conv:InvertedBoolConverter x:Key="InvertedBool" />
             <conv:IsNotEmptyConverter x:Key="IsNotEmpty" />
             <conv:IsEmptyConverter x:Key="IsEmpty" />
+            <conv:BoolToRowConverter x:Key="BoolToRow" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

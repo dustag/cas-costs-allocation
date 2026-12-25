@@ -76,3 +76,26 @@ public sealed class IsEmptyConverter : IValueConverter
     public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+
+/// <summary>Converts a boolean to a grid row: true gives the second row (1), anything else the first (0).</summary>
+/// <remarks>Used to move cells to a second line in a compact layout (e.g. the amounts of the balance table).</remarks>
+public sealed class BoolToRowConverter : IValueConverter
+{
+    /// <summary>Gives the row matching the value.</summary>
+    /// <param name="value">The bound value.</param>
+    /// <param name="targetType">The target type (unused).</param>
+    /// <param name="parameter">The converter parameter (unused).</param>
+    /// <param name="culture">The culture (unused).</param>
+    /// <returns>1 if <paramref name="value"/> is true; otherwise 0.</returns>
+    public object? Convert(object? value, Type targetType, object? parameter, CultureInfo culture) => value is true ? 1 : 0;
+
+    /// <summary>Not supported: the row is only displayed.</summary>
+    /// <param name="value">The value from the target (unused).</param>
+    /// <param name="targetType">The source type (unused).</param>
+    /// <param name="parameter">The converter parameter (unused).</param>
+    /// <param name="culture">The culture (unused).</param>
+    /// <returns>Never returns.</returns>
+    /// <exception cref="NotSupportedException">Always.</exception>
+    public object? ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
+        throw new NotSupportedException();
+}

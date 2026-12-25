@@ -76,6 +76,12 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
     /// <summary>Gets what remains to do after the claim: who pays whom (section, main leader, deputies).</summary>
     public ObservableCollection<string> ClaimActions { get; } = [];
 
+    /// <summary>
+    /// Whether the rows of the balance table put the name on its own line, above the amounts: set by the page when the
+    /// screen is too narrow (or the system text too large) to show the name beside the amounts.
+    /// </summary>
+    [ObservableProperty] private bool compactBalances;
+
     /// <summary>Whether a claim to the section is shown.</summary>
     [ObservableProperty] private bool hasClaim;
 

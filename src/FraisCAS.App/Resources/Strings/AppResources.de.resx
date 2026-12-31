@@ -115,6 +115,13 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
   <data name="Settings_Support" xml:space="preserve"><value>Projekt unterstützen</value></data>
   <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS ist kostenlos, ohne Werbung und ohne Konto. Wenn sie Ihnen nützt, hilft eine Spende, die Gebühren für die Veröffentlichung in den Stores zu bezahlen.</value></data>
+  <data name="Tip_Small" xml:space="preserve"><value>Ein Kaffee</value></data>
+  <data name="Tip_Medium" xml:space="preserve"><value>Ein Essen</value></data>
+  <data name="Tip_Large" xml:space="preserve"><value>Eine Hüttenübernachtung</value></data>
+  <data name="Tip_WithPrice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tip_Thanks" xml:space="preserve"><value>Vielen Dank für Ihre Unterstützung! Sie hilft, die Gebühren der Stores zu bezahlen.</value></data>
+  <data name="Tip_Pending" xml:space="preserve"><value>Die Zahlung wartet auf eine Bestätigung. Vielen Dank für Ihre Unterstützung!</value></data>
+  <data name="Tip_Unavailable" xml:space="preserve"><value>Die Zahlung ist auf diesem Gerät im Moment nicht verfügbar. Versuchen Sie es später erneut.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Sprache des Telefons</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>

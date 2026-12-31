@@ -115,6 +115,13 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Codice sorgente su GitHub</value></data>
   <data name="Settings_Support" xml:space="preserve"><value>Sostenere il progetto</value></data>
   <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS è gratuita, senza pubblicità né account. Se vi è utile, una donazione aiuta a pagare le spese di pubblicazione negli store.</value></data>
+  <data name="Tip_Small" xml:space="preserve"><value>Un caffè</value></data>
+  <data name="Tip_Medium" xml:space="preserve"><value>Un pasto</value></data>
+  <data name="Tip_Large" xml:space="preserve"><value>Una notte in capanna</value></data>
+  <data name="Tip_WithPrice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tip_Thanks" xml:space="preserve"><value>Grazie mille per il vostro sostegno! Aiuta a pagare le spese degli store.</value></data>
+  <data name="Tip_Pending" xml:space="preserve"><value>Il pagamento attende una conferma. Grazie per il vostro sostegno!</value></data>
+  <data name="Tip_Unavailable" xml:space="preserve"><value>Il pagamento non è disponibile al momento su questo dispositivo. Riprovate più tardi.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Lingua</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Lingua del telefono</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>

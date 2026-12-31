@@ -194,11 +194,14 @@ Report a problem or ask for an adaptation (for example the rules of your section
 
 ## Support
 
-Frais CAS is free, with no ads and no account. Donations through
-[GitHub Sponsors](https://github.com/sponsors/dustag) help pay the store fees (Google Play, Apple Developer Program).
-`.github/FUNDING.yml` adds the "Sponsor" button to the repository. The "Soutenir le projet" button in Settings ›
-Feedback opens the same page; it is hidden on iOS, where the App Store only accepts tips to a developer through
-in-app purchase (App Review Guidelines 3.1.1).
+Frais CAS is free, with no ads and no account. Tips help pay the store fees (Google Play, Apple Developer Program):
+
+- **Android and iOS**: Settings › Feedback offers three tips through the store's in-app purchase ("Un café",
+  "Un repas", "Une nuitée en cabane"), because Google Play and the App Store require their own billing for money
+  given to the developer inside an app. They are consumable products that unlock nothing, with the ids `tip_small`,
+  `tip_medium` and `tip_large`, to be created in the Play Console and in App Store Connect (`TipService`).
+- **Windows and the repository**: [GitHub Sponsors](https://github.com/sponsors/dustag); `.github/FUNDING.yml` adds
+  the "Sponsor" button to the repository.
 
 ## Known limitations
 

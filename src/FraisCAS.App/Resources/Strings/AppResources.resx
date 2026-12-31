@@ -115,6 +115,13 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Code source sur GitHub</value></data>
   <data name="Settings_Support" xml:space="preserve"><value>Soutenir le projet</value></data>
   <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS est gratuite, sans publicité ni compte. Si elle vous rend service, un don aide à payer les frais de publication sur les stores.</value></data>
+  <data name="Tip_Small" xml:space="preserve"><value>Un café</value></data>
+  <data name="Tip_Medium" xml:space="preserve"><value>Un repas</value></data>
+  <data name="Tip_Large" xml:space="preserve"><value>Une nuitée en cabane</value></data>
+  <data name="Tip_WithPrice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tip_Thanks" xml:space="preserve"><value>Merci beaucoup pour votre soutien ! Il aide à payer les frais des stores.</value></data>
+  <data name="Tip_Pending" xml:space="preserve"><value>Le paiement attend une confirmation. Merci pour votre soutien !</value></data>
+  <data name="Tip_Unavailable" xml:space="preserve"><value>Le paiement n'est pas disponible pour l'instant sur cet appareil. Réessayez plus tard.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du téléphone</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Réglages</value></data>

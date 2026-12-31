@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Localization;
@@ -18,10 +19,22 @@ public partial class SettingsViewModel : ObservableObject
     private const string SponsorsUrl = "https://github.com/sponsors/dustag";
 
     /// <summary>
-    /// Whether the button to support the project is shown: everywhere but iOS, where the App Store only accepts tips
-    /// to a developer through in-app purchase (App Review Guidelines 3.1.1).
+    /// Whether the GitHub Sponsors button is shown: only where the app is not sold through a store (Windows). Google
+    /// Play and the App Store require their own billing for money given to the developer inside the app.
     /// </summary>
-    public bool ShowSupport => DeviceInfo.Current.Platform != DevicePlatform.iOS;
+    public bool ShowSponsors => !TipService.IsSupported;
+
+    /// <summary>Whether the in-app purchase tips are shown (Android, iOS).</summary>
+    public bool ShowTips => TipService.IsSupported;
+
+    /// <summary>The tip buttons, with the store price once it is known.</summary>
+    public ObservableCollection<TipButton> Tips { get; } = [];
+
+    /// <summary>The store tips.</summary>
+    private readonly TipService _tips;
+
+    /// <summary>Whether the tip prices were already asked to the store (once per page).</summary>
+    private bool _tipsLoaded;
 
     /// <summary>The settings service where the language is saved.</summary>
     private readonly SettingsService _settings;
@@ -36,14 +49,63 @@ public partial class SettingsViewModel : ObservableObject
     /// <param name="settings">The settings service.</param>
     /// <param name="tour">The guided tour service.</param>
     /// <param name="online">The online mode service.</param>
-    public SettingsViewModel(SettingsService settings, TourService tour, OnlineService online)
+    /// <param name="tips">The store tips service.</param>
+    public SettingsViewModel(SettingsService settings, TourService tour, OnlineService online, TipService tips)
     {
+        _tips = tips;
         _settings = settings;
         _tour = tour;
         _online = online;
         // Set the backing fields so that the initial values do not re-apply the language or re-ask the consent.
         languageIndex = Math.Max(0, Array.IndexOf(Codes, settings.Language));
         onlineMode = online.IsEnabled;
+        // The buttons show at once with their names; LoadTipsAsync adds the prices.
+        if (ShowTips) SetTips(TipService.ProductIds.Select(id => new TipProduct(id, null)));
+    }
+
+    /// <summary>Asks the store for the tip prices, the first time the page appears (Android, iOS).</summary>
+    /// <returns>A task that completes when the buttons show the prices, or when the store did not answer.</returns>
+    public async Task LoadTipsAsync()
+    {
+        if (!ShowTips || _tipsLoaded) return;
+        _tipsLoaded = true;
+        SetTips(await _tips.GetProductsAsync());
+    }
+
+    /// <summary>Replaces the tip buttons.</summary>
+    /// <param name="products">The tips, with or without their prices.</param>
+    private void SetTips(IEnumerable<TipProduct> products)
+    {
+        Tips.Clear();
+        foreach (var product in products)
+        {
+            var name = LocalizationManager.T(product.ProductId switch
+            {
+                TipService.Small => "Tip_Small",
+                TipService.Medium => "Tip_Medium",
+                _ => "Tip_Large",
+            });
+            Tips.Add(new TipButton(product.ProductId,
+                product.Price is null ? name : LocalizationManager.T("Tip_WithPrice", name, product.Price)));
+        }
+    }
+
+    /// <summary>Pays a tip through the store, then thanks the user or explains why it did not work.</summary>
+    /// <param name="productId">The product id of the tip.</param>
+    /// <returns>A task that completes when the store sheet is closed and the message shown.</returns>
+    [RelayCommand]
+    private async Task BuyTipAsync(string productId)
+    {
+        var result = await _tips.BuyAsync(productId);
+        var message = result switch
+        {
+            TipResult.Thanks => "Tip_Thanks",
+            TipResult.Pending => "Tip_Pending",
+            TipResult.Unavailable => "Tip_Unavailable",
+            _ => null, // cancelled: the user closed the store sheet on purpose, nothing to say
+        };
+        if (message is not null)
+            await Dialogs.AlertAsync(LocalizationManager.T("Settings_Support"), LocalizationManager.T(message));
     }
 
     /// <summary>Whether the online mode is on, as shown by the switch.</summary>
@@ -150,3 +212,8 @@ public partial class SettingsViewModel : ObservableObject
         return Launcher.Default.TryOpenAsync(new Uri(url));
     }
 }
+
+/// <summary>A tip button of the Settings page.</summary>
+/// <param name="ProductId">The product id of the tip, passed to the purchase command.</param>
+/// <param name="Text">The button text: the tip's name and, once known, its price.</param>
+public sealed record TipButton(string ProductId, string Text);

@@ -23,7 +23,7 @@ montants, kilomètres, paramètres de la section) et le rôle de chaque personne
 un numéro. Les noms, numéros de téléphone, adresses e-mail, le titre, les remarques et les autres textes sont
 chiffrés de bout en bout sur le téléphone avec une clé qui ne voyage que dans les codes QR : seuls les membres de la
 course peuvent les lire, ni le serveur, ni Cloudflare, ni l'auteur. Les codes d'accès sont conservés sous forme
-d'empreintes (hachage SHA-256). Une course partagée est supprimée du serveur après 6 mois sans modification ; celui
+d'empreintes (hachage SHA-256). Une course partagée est supprimée du serveur après 90 jours sans modification ; celui
 qui l'a mise en ligne peut la supprimer à tout moment, notamment en désactivant le mode en ligne. Celui qui partage
 une course confirme que ses participants acceptent que leurs coordonnées soient visibles par les autres membres.
 Cloudflare voit, comme tout hébergeur, l'adresse IP des appareils qui se connectent.
@@ -78,7 +78,7 @@ Kilometer, Parameter der Sektion) und die Rolle jeder Person (TL oder Teilnehmer
 bezeichnet wird. Namen, Telefonnummern, E-Mail-Adressen, Titel, Bemerkungen und andere Texte werden auf dem Telefon
 Ende-zu-Ende verschlüsselt, mit einem Schlüssel, der nur in den QR-Codes übertragen wird: Nur die Mitglieder der Tour
 können sie lesen, weder der Server noch Cloudflare noch der Autor. Die Zugangscodes werden nur als Prüfsummen
-(SHA-256) gespeichert. Eine geteilte Tour wird nach 6 Monaten ohne Änderung vom Server gelöscht; wer sie online
+(SHA-256) gespeichert. Eine geteilte Tour wird nach 90 Tagen ohne Änderung vom Server gelöscht; wer sie online
 gestellt hat, kann sie jederzeit löschen, auch beim Ausschalten des Online-Modus. Wer eine Tour teilt, bestätigt,
 dass deren Teilnehmende einverstanden sind, dass ihre Kontaktdaten für die anderen Mitglieder sichtbar sind.
 Cloudflare sieht wie jeder Hosting-Anbieter die IP-Adresse der Geräte, die sich verbinden.
@@ -130,7 +130,7 @@ chilometri, parametri della sezione) e il ruolo di ogni persona (capogita o part
 Nomi, numeri di telefono, indirizzi e-mail, titolo, osservazioni e altri testi sono cifrati end-to-end sul telefono
 con una chiave che viaggia solo nei codici QR: solo i membri della gita possono leggerli, né il server, né
 Cloudflare, né l'autore. I codici di accesso sono conservati solo come impronte (SHA-256). Una gita condivisa viene
-cancellata dal server dopo 6 mesi senza modifiche; chi l'ha messa online può cancellarla in qualsiasi momento, anche
+cancellata dal server dopo 90 giorni senza modifiche; chi l'ha messa online può cancellarla in qualsiasi momento, anche
 disattivando la modalità online. Chi condivide una gita conferma che i partecipanti accettano che i loro recapiti
 siano visibili agli altri membri. Come ogni fornitore di hosting, Cloudflare vede l'indirizzo IP dei dispositivi che
 si collegano.
@@ -179,7 +179,7 @@ and D1). The server only receives numbers in clear (dates, amounts, kilometres, 
 each person (tour leader or participant), identified by a number. Names, phone numbers, e-mail addresses, the title,
 notes and other texts are end-to-end encrypted on the phone with a key that only travels in the QR codes: only the
 members of the tour can read them, not the server, Cloudflare or the author. Access codes are kept as SHA-256 hashes
-only. A shared tour is deleted from the server after 6 months without changes; whoever put it online can delete it at
+only. A shared tour is deleted from the server after 90 days without changes; whoever put it online can delete it at
 any time, including when turning the online mode off. Whoever shares a tour confirms that its participants agree to
 have their contact details visible to the other members. Like any host, Cloudflare sees the IP address of the
 devices that connect.

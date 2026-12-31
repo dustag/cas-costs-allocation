@@ -280,7 +280,7 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
 
 Condividendo una gita, confermate che i partecipanti accettano che i loro recapiti siano visibili agli altri membri.
 
-Una gita condivisa viene cancellata dal server dopo 6 mesi senza modifiche. Potete disattivare la modalità online in qualsiasi momento.</value></data>
+Una gita condivisa viene cancellata dal server dopo 90 giorni senza modifiche. Potete disattivare la modalità online in qualsiasi momento.</value></data>
   <data name="Online_ConsentAccept" xml:space="preserve"><value>Accetto</value></data>
   <data name="Online_DisableTitle" xml:space="preserve"><value>Avete messo online {0} gita/e. Cosa fare sul server?</value></data>
   <data name="Online_DisableDelete" xml:space="preserve"><value>Cancellarle dal server</value></data>
@@ -308,7 +308,7 @@ Una gita condivisa viene cancellata dal server dopo 6 mesi senza modifiche. Pote
   <data name="Sync_Offline" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Il server ha rifiutato l'operazione. Riprovate più tardi.</value></data>
   <data name="Sync_Revoked" xml:space="preserve"><value>Non avete più accesso a questa gita condivisa (persona rimossa o nuovo codice QR). L'ultima versione resta su questo telefono, in sola lettura.</value></data>
-  <data name="Sync_GoneOwner" xml:space="preserve"><value>Questa gita non è più sul server (cancellata dopo 6 mesi senza modifiche). Resta su questo telefono; mostrate un codice QR per condividerla di nuovo.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Questa gita non è più sul server (cancellata dopo 90 giorni senza modifiche). Resta su questo telefono; mostrate un codice QR per condividerla di nuovo.</value></data>
   <data name="Sync_LinkTitle" xml:space="preserve"><value>Gita condivisa</value></data>
   <data name="Sync_LinkInvalid" xml:space="preserve"><value>Questo link a una gita condivisa non è valido.</value></data>
   <data name="Sync_LinkExpired" xml:space="preserve"><value>Questo link non è più valido: chiedete un nuovo codice QR a un capogita.</value></data>

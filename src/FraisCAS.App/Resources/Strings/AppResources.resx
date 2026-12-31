@@ -280,7 +280,7 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
 
 En partageant une course, vous confirmez que ses participants acceptent que leurs coordonnées soient visibles par les autres membres.
 
-Une course partagée est supprimée du serveur après 6 mois sans modification. Vous pouvez désactiver le mode en ligne à tout moment.</value></data>
+Une course partagée est supprimée du serveur après 90 jours sans modification. Vous pouvez désactiver le mode en ligne à tout moment.</value></data>
   <data name="Online_ConsentAccept" xml:space="preserve"><value>J'accepte</value></data>
   <data name="Online_DisableTitle" xml:space="preserve"><value>Vous avez mis {0} course(s) en ligne. Que faire sur le serveur ?</value></data>
   <data name="Online_DisableDelete" xml:space="preserve"><value>Les supprimer du serveur</value></data>
@@ -308,7 +308,7 @@ Une course partagée est supprimée du serveur après 6 mois sans modification. 
   <data name="Sync_Offline" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Le serveur a refusé l'opération. Réessayez plus tard.</value></data>
   <data name="Sync_Revoked" xml:space="preserve"><value>Vous n'avez plus accès à cette course partagée (personne retirée ou nouveau code QR). La dernière version reste sur ce téléphone, en lecture seule.</value></data>
-  <data name="Sync_GoneOwner" xml:space="preserve"><value>Cette course n'est plus sur le serveur (supprimée après 6 mois sans modification). Elle reste sur ce téléphone ; affichez un code QR pour la partager à nouveau.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Cette course n'est plus sur le serveur (supprimée après 90 jours sans modification). Elle reste sur ce téléphone ; affichez un code QR pour la partager à nouveau.</value></data>
   <data name="Sync_LinkTitle" xml:space="preserve"><value>Course partagée</value></data>
   <data name="Sync_LinkInvalid" xml:space="preserve"><value>Ce lien de course partagée n'est pas valable.</value></data>
   <data name="Sync_LinkExpired" xml:space="preserve"><value>Ce lien n'est plus valable : demandez un nouveau code QR à un CdC.</value></data>

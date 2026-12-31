@@ -9,7 +9,7 @@ CREATE TABLE courses (
   private_blob TEXT NOT NULL,      -- encrypted texts (names, contacts, title...), readable by every member
   editor_blob TEXT,                -- encrypted people's tokens, readable by the CdC only
   owner_hash TEXT NOT NULL,        -- SHA-256 of the owner's token (the phone that put the course online)
-  updated_at INTEGER NOT NULL      -- last change, ms since the epoch (deleted after 180 days without change)
+  updated_at INTEGER NOT NULL      -- last change, ms since the epoch (deleted after 90 days without change)
 );
 
 CREATE TABLE tokens (

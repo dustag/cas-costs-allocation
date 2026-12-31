@@ -280,7 +280,7 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
 
 Mit dem Teilen einer Tour bestätigen Sie, dass deren Teilnehmende einverstanden sind, dass ihre Kontaktdaten für die anderen Mitglieder sichtbar sind.
 
-Eine geteilte Tour wird nach 6 Monaten ohne Änderung vom Server gelöscht. Sie können den Online-Modus jederzeit deaktivieren.</value></data>
+Eine geteilte Tour wird nach 90 Tagen ohne Änderung vom Server gelöscht. Sie können den Online-Modus jederzeit deaktivieren.</value></data>
   <data name="Online_ConsentAccept" xml:space="preserve"><value>Einverstanden</value></data>
   <data name="Online_DisableTitle" xml:space="preserve"><value>Sie haben {0} Tour(en) online gestellt. Was soll auf dem Server geschehen?</value></data>
   <data name="Online_DisableDelete" xml:space="preserve"><value>Vom Server löschen</value></data>
@@ -308,7 +308,7 @@ Eine geteilte Tour wird nach 6 Monaten ohne Änderung vom Server gelöscht. Sie 
   <data name="Sync_Offline" xml:space="preserve"><value>Der Server ist nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Der Server hat den Vorgang abgelehnt. Versuchen Sie es später erneut.</value></data>
   <data name="Sync_Revoked" xml:space="preserve"><value>Sie haben keinen Zugang mehr zu dieser geteilten Tour (Person entfernt oder neuer QR-Code). Die letzte Version bleibt auf diesem Telefon, schreibgeschützt.</value></data>
-  <data name="Sync_GoneOwner" xml:space="preserve"><value>Diese Tour ist nicht mehr auf dem Server (nach 6 Monaten ohne Änderung gelöscht). Sie bleibt auf diesem Telefon; zeigen Sie einen QR-Code an, um sie erneut zu teilen.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Diese Tour ist nicht mehr auf dem Server (nach 90 Tagen ohne Änderung gelöscht). Sie bleibt auf diesem Telefon; zeigen Sie einen QR-Code an, um sie erneut zu teilen.</value></data>
   <data name="Sync_LinkTitle" xml:space="preserve"><value>Geteilte Tour</value></data>
   <data name="Sync_LinkInvalid" xml:space="preserve"><value>Dieser Link zu einer geteilten Tour ist ungültig.</value></data>
   <data name="Sync_LinkExpired" xml:space="preserve"><value>Dieser Link ist nicht mehr gültig: Bitten Sie die TL um einen neuen QR-Code.</value></data>

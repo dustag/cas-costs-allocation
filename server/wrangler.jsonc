@@ -13,7 +13,7 @@
       "migrations_dir": "migrations"
     }
   ],
-  // Daily clean-up of the courses unchanged for 180 days (03:17 UTC, off the hour to avoid the rush).
+  // Daily clean-up of the courses unchanged for 90 days (03:17 UTC, off the hour to avoid the rush).
   "triggers": { "crons": ["17 3 * * *"] },
   "vars": {
     // SHA-256 fingerprints of the certificates allowed to open the links (Android App Links), comma-separated:

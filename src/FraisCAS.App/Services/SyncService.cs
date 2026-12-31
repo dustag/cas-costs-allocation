@@ -312,7 +312,7 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
 
     /// <summary>
     /// Deletes from the server a course this phone put online, when the course is deleted from this phone. Best effort:
-    /// a course that cannot be deleted now disappears after 6 months without changes.
+    /// a course that cannot be deleted now disappears after 90 days without changes.
     /// </summary>
     /// <param name="course">The deleted course.</param>
     /// <returns>A task that completes when the server answered or could not be reached.</returns>
@@ -538,7 +538,7 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
         string message;
         if (s.Role == ShareRole.Owner)
         {
-            // The server no longer has the course (6 months without changes): it becomes a course of this phone only.
+            // The server no longer has the course (90 days without changes): it becomes a course of this phone only.
             course.Sharing = null;
             message = T("Sync_GoneOwner");
         }

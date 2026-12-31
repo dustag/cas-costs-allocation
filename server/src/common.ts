@@ -27,8 +27,8 @@ export const MAX_BLOB = 128 * 1024;
 /** Most people in a course. */
 export const MAX_PEOPLE = 100;
 
-/** A course unchanged for this long is deleted by the daily clean-up (180 days, in ms). */
-export const RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
+/** A course unchanged for this long is deleted by the daily clean-up (90 days, in ms). */
+export const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
 
 /**
  * Deletes the courses unchanged since before now − retention.

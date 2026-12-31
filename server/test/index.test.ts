@@ -182,7 +182,7 @@ describe("validation", () => {
 });
 
 describe("retention", () => {
-  it("deletes the courses unchanged for 180 days, with their tokens, and keeps the others", async () => {
+  it("deletes the courses unchanged for 90 days, with their tokens, and keeps the others", async () => {
     const old = await createSample();
     const recent = await createSample();
     const now = Date.now();

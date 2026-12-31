@@ -46,6 +46,16 @@ public class MainActivity : MauiAppCompatActivity
         HandleIntent(intent);
     }
 
+    /// <summary>Passes the result of the contact picker to <see cref="ContactPicker"/>, and any other result to MAUI.</summary>
+    /// <param name="requestCode">The request code the activity was started with.</param>
+    /// <param name="resultCode">The result code it returned.</param>
+    /// <param name="data">The data it returned.</param>
+    protected override void OnActivityResult(int requestCode, Result resultCode, Intent? data)
+    {
+        base.OnActivityResult(requestCode, resultCode, data);
+        ContactPicker.OnActivityResult(this, requestCode, resultCode, data);
+    }
+
     /// <summary>Hands an intent to the link handler, or else to the file import.</summary>
     /// <param name="intent">The intent the activity was started or resumed with.</param>
     private void HandleIntent(Intent? intent)

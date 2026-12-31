@@ -36,8 +36,6 @@
 		<string>de</string>
 		<string>it</string>
 	</array>
-	<key>NSContactsUsageDescription</key>
-	<string>Choisir les participants et chefs de course depuis vos contacts. / Teilnehmende aus Ihren Kontakten wählen. / Scegliere i partecipanti dai contatti.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Enregistrer l'image du décompte. / Abrechnungsbild speichern. / Salvare l'immagine del conteggio.</string>
 	<!-- Section files exported by Frais CAS (JSON): the app is offered in "Open in…" (see IncomingFile.cs).

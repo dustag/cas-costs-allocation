@@ -472,10 +472,6 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
             }
             AddPerson(person);
         }
-        catch (PermissionException)
-        {
-            await Dialogs.AlertAsync(T("People_FromContacts"), T("People_ContactsDenied"));
-        }
         // The contacts picker is not implemented on every platform/device: report it instead of crashing.
         catch (Exception ex) when (ex is FeatureNotSupportedException or NotImplementedException or NotSupportedException)
         {

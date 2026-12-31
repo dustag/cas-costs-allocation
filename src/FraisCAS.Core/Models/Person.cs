@@ -6,6 +6,12 @@ public sealed class Person
     /// <summary>Gets or sets the unique identifier of the person.</summary>
     public Guid Id { get; set; } = Guid.NewGuid();
 
+    /// <summary>
+    /// Gets or sets the number of the person in a shared course (1, 2, 3…, unique within the course only), or null
+    /// while the course is not shared. The server knows people by this number and their access token, never by name.
+    /// </summary>
+    public int? ShareId { get; set; }
+
     /// <summary>Gets or sets the display name.</summary>
     public string Name { get; set; } = "";
 

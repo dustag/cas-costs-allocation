@@ -67,6 +67,9 @@ public sealed class Course : IJsonOnDeserialized
     /// <summary>Gets or sets the expenses of the course.</summary>
     public List<Expense> Expenses { get; set; } = [];
 
+    /// <summary>Gets or sets the online sharing state of the course, or null for a course kept on this phone only.</summary>
+    public CourseSharing? Sharing { get; set; }
+
     /// <summary>Gets or sets the creation timestamp (local time).</summary>
     public DateTime CreatedAt { get; set; } = DateTime.Now;
 

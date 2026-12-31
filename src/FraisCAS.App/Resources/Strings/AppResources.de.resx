@@ -107,7 +107,7 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sektionen</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Tourenleitung, Bergführer/in und weitere Kosten.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät, ausser den Touren, die Sie im Online-Modus teilen; deren Namen und Kontaktdaten sind Ende-zu-Ende verschlüsselt.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Alle Rechte vorbehalten.</value></data>
   <data name="Settings_Feedback" xml:space="preserve"><value>Rückmeldungen</value></data>
   <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Ein Problem, ein Rechenfehler oder das Reglement Ihrer Sektion, das übernommen werden soll? Eröffnen Sie ein Ticket auf GitHub (kostenloses Konto erforderlich).</value></data>
@@ -271,4 +271,20 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Course_EndDate" xml:space="preserve"><value>Enddatum (optional)</value></data>
   <data name="Course_ClearEndDate" xml:space="preserve"><value>Enddatum löschen</value></data>
   <data name="Courses_Archive" xml:space="preserve"><value>Archiv</value></data>
+  <data name="Online_Title" xml:space="preserve"><value>Online-Modus</value></data>
+  <data name="Online_Help" xml:space="preserve"><value>Teilen Sie eine Tour mit den Teilnehmenden: Mit einem persönlichen QR-Code sieht sie jede Person auf ihrem Telefon. Nur die TL können sie ändern.</value></data>
+  <data name="Online_ConsentTitle" xml:space="preserve"><value>Online-Modus aktivieren?</value></data>
+  <data name="Online_ConsentText" xml:space="preserve"><value>Die Touren, die Sie teilen, werden auf einem Server von Cloudflare gespeichert.
+
+• Unverschlüsselt: nur Zahlen (Daten, Beträge, Kilometer) und die Rolle jeder Person (TL oder Teilnehmer/in), ohne Namen.
+• Ende-zu-Ende verschlüsselt: Namen, Telefonnummern, E-Mail-Adressen und Texte. Nur die Mitglieder der Tour können sie mit ihrem QR-Code lesen, weder der Server noch der Autor der App.
+
+Mit dem Teilen einer Tour bestätigen Sie, dass deren Teilnehmende einverstanden sind, dass ihre Kontaktdaten für die anderen Mitglieder sichtbar sind.
+
+Eine geteilte Tour wird nach 6 Monaten ohne Änderung vom Server gelöscht. Sie können den Online-Modus jederzeit deaktivieren.</value></data>
+  <data name="Online_ConsentAccept" xml:space="preserve"><value>Einverstanden</value></data>
+  <data name="Online_DisableTitle" xml:space="preserve"><value>Sie haben {0} Tour(en) online gestellt. Was soll auf dem Server geschehen?</value></data>
+  <data name="Online_DisableDelete" xml:space="preserve"><value>Vom Server löschen</value></data>
+  <data name="Online_DisableKeep" xml:space="preserve"><value>Den Teilnehmenden lassen</value></data>
+  <data name="Online_DeleteFailed" xml:space="preserve"><value>Der Server ist nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
 </root>

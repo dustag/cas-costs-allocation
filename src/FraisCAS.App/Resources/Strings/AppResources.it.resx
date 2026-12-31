@@ -107,7 +107,7 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sezioni</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Informazioni</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcola la ripartizione delle spese di gita: auto, pernottamenti e trasporti dei capigita, guida e altre spese.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, né pubblicata né sostenuta dal Club Alpino Svizzero CAS o dalle sue sezioni. Gli importi sono calcolati a titolo indicativo in base ai parametri inseriti: verificateli, così come il regolamento della vostra sezione, prima di comunicarli. L’app è fornita «così com’è», senza alcuna garanzia; l’autore declina ogni responsabilità per errori di calcolo, pagamenti effettuati o perdite di dati. TWINT è un marchio di TWINT SA, che non è associata a questa app. I vostri dati restano sul vostro dispositivo.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, né pubblicata né sostenuta dal Club Alpino Svizzero CAS o dalle sue sezioni. Gli importi sono calcolati a titolo indicativo in base ai parametri inseriti: verificateli, così come il regolamento della vostra sezione, prima di comunicarli. L’app è fornita «così com’è», senza alcuna garanzia; l’autore declina ogni responsabilità per errori di calcolo, pagamenti effettuati o perdite di dati. TWINT è un marchio di TWINT SA, che non è associata a questa app. I vostri dati restano sul vostro dispositivo, tranne le gite che condividete in modalità online, i cui nomi e recapiti sono cifrati end-to-end.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tutti i diritti riservati.</value></data>
   <data name="Settings_Feedback" xml:space="preserve"><value>Commenti</value></data>
   <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problema, un errore di calcolo o il regolamento della vostra sezione da integrare? Aprite un ticket su GitHub (account gratuito richiesto).</value></data>
@@ -271,4 +271,20 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Course_EndDate" xml:space="preserve"><value>Data di fine (facoltativa)</value></data>
   <data name="Course_ClearEndDate" xml:space="preserve"><value>Cancella la data di fine</value></data>
   <data name="Courses_Archive" xml:space="preserve"><value>Archivio</value></data>
+  <data name="Online_Title" xml:space="preserve"><value>Modalità online</value></data>
+  <data name="Online_Help" xml:space="preserve"><value>Condividete una gita con i partecipanti: grazie a un codice QR personale, ognuno la vede sul proprio telefono. Solo i capogita possono modificarla.</value></data>
+  <data name="Online_ConsentTitle" xml:space="preserve"><value>Attivare la modalità online?</value></data>
+  <data name="Online_ConsentText" xml:space="preserve"><value>Le gite che condividete sono salvate su un server Cloudflare.
+
+• In chiaro: solo numeri (date, importi, chilometri) e il ruolo di ogni persona (capogita o partecipante), senza nomi.
+• Cifrati end-to-end: nomi, numeri di telefono, indirizzi e-mail e testi. Solo i membri della gita, con il loro codice QR, possono leggerli; né il server né l'autore dell'app.
+
+Condividendo una gita, confermate che i partecipanti accettano che i loro recapiti siano visibili agli altri membri.
+
+Una gita condivisa viene cancellata dal server dopo 6 mesi senza modifiche. Potete disattivare la modalità online in qualsiasi momento.</value></data>
+  <data name="Online_ConsentAccept" xml:space="preserve"><value>Accetto</value></data>
+  <data name="Online_DisableTitle" xml:space="preserve"><value>Avete messo online {0} gita/e. Cosa fare sul server?</value></data>
+  <data name="Online_DisableDelete" xml:space="preserve"><value>Cancellarle dal server</value></data>
+  <data name="Online_DisableKeep" xml:space="preserve"><value>Lasciarle ai partecipanti</value></data>
+  <data name="Online_DeleteFailed" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
 </root>

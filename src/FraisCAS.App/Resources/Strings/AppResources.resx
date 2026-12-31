@@ -107,7 +107,7 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sections</value></data>
   <data name="Settings_About" xml:space="preserve"><value>À propos</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcule la répartition des frais de course : voitures, nuitées et transports des CdC, guide et autres frais.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, ni publiée ni soutenue par le Club Alpin Suisse CAS ou ses sections. Les montants sont calculés à titre indicatif d’après les paramètres saisis : vérifiez-les, ainsi que le règlement de votre section, avant de les communiquer. L’application est fournie « en l’état », sans aucune garantie ; l’auteur décline toute responsabilité pour les erreurs de calcul, les paiements effectués ou les pertes de données. TWINT est une marque de TWINT SA, qui n’est pas associée à cette application. Vos données restent sur votre appareil.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, ni publiée ni soutenue par le Club Alpin Suisse CAS ou ses sections. Les montants sont calculés à titre indicatif d’après les paramètres saisis : vérifiez-les, ainsi que le règlement de votre section, avant de les communiquer. L’application est fournie « en l’état », sans aucune garantie ; l’auteur décline toute responsabilité pour les erreurs de calcul, les paiements effectués ou les pertes de données. TWINT est une marque de TWINT SA, qui n’est pas associée à cette application. Vos données restent sur votre appareil, sauf les courses que vous partagez en mode en ligne, dont les noms et coordonnées sont chiffrés de bout en bout.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tous droits réservés.</value></data>
   <data name="Settings_Feedback" xml:space="preserve"><value>Commentaires</value></data>
   <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problème, une erreur de calcul ou le règlement de votre section à intégrer ? Ouvrez un ticket sur GitHub (compte gratuit requis).</value></data>
@@ -271,4 +271,20 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Course_EndDate" xml:space="preserve"><value>Date de fin (facultatif)</value></data>
   <data name="Course_ClearEndDate" xml:space="preserve"><value>Effacer la date de fin</value></data>
   <data name="Courses_Archive" xml:space="preserve"><value>Archives</value></data>
+  <data name="Online_Title" xml:space="preserve"><value>Mode en ligne</value></data>
+  <data name="Online_Help" xml:space="preserve"><value>Partagez une course avec ses participants : chacun la voit sur son téléphone grâce à un code QR personnel. Seuls les CdC peuvent la modifier.</value></data>
+  <data name="Online_ConsentTitle" xml:space="preserve"><value>Activer le mode en ligne ?</value></data>
+  <data name="Online_ConsentText" xml:space="preserve"><value>Les courses que vous partagez sont enregistrées sur un serveur Cloudflare.
+
+• En clair : uniquement des nombres (dates, montants, kilomètres) et le rôle de chaque personne (CdC ou participant), sans nom.
+• Chiffrés de bout en bout : les noms, numéros de téléphone, adresses e-mail et textes. Seuls les membres de la course, avec leur code QR, peuvent les lire ; ni le serveur ni l'auteur de l'app.
+
+En partageant une course, vous confirmez que ses participants acceptent que leurs coordonnées soient visibles par les autres membres.
+
+Une course partagée est supprimée du serveur après 6 mois sans modification. Vous pouvez désactiver le mode en ligne à tout moment.</value></data>
+  <data name="Online_ConsentAccept" xml:space="preserve"><value>J'accepte</value></data>
+  <data name="Online_DisableTitle" xml:space="preserve"><value>Vous avez mis {0} course(s) en ligne. Que faire sur le serveur ?</value></data>
+  <data name="Online_DisableDelete" xml:space="preserve"><value>Les supprimer du serveur</value></data>
+  <data name="Online_DisableKeep" xml:space="preserve"><value>Les laisser aux participants</value></data>
+  <data name="Online_DeleteFailed" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
 </root>

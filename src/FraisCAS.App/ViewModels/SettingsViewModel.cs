@@ -5,7 +5,7 @@ using FraisCAS.Services;
 
 namespace FraisCAS.ViewModels;
 
-/// <summary>Application settings: language, feedback links and version information.</summary>
+/// <summary>Application settings: language, online mode, guided tour, feedback links and version information.</summary>
 public partial class SettingsViewModel : ObservableObject
 {
     /// <summary>Language codes, in the same order as <see cref="Languages"/> ("" = system language).</summary>
@@ -20,15 +20,53 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The guided tour, restarted from this page.</summary>
     private readonly TourService _tour;
 
+    /// <summary>The online mode, switched on and off from this page.</summary>
+    private readonly OnlineService _online;
+
     /// <summary>Creates the view model and selects the saved language.</summary>
     /// <param name="settings">The settings service.</param>
     /// <param name="tour">The guided tour service.</param>
-    public SettingsViewModel(SettingsService settings, TourService tour)
+    /// <param name="online">The online mode service.</param>
+    public SettingsViewModel(SettingsService settings, TourService tour, OnlineService online)
     {
         _settings = settings;
         _tour = tour;
-        // Set the backing field so that the initial selection does not re-apply the language.
+        _online = online;
+        // Set the backing fields so that the initial values do not re-apply the language or re-ask the consent.
         languageIndex = Math.Max(0, Array.IndexOf(Codes, settings.Language));
+        onlineMode = online.IsEnabled;
+    }
+
+    /// <summary>Whether the online mode is on, as shown by the switch.</summary>
+    [ObservableProperty] private bool onlineMode;
+
+    /// <summary>True while the switch is being set back to the real state, so that this change is not handled again.</summary>
+    private bool _syncingOnlineMode;
+
+    /// <summary>
+    /// Asks for the consent (on) or what to do with the courses put online (off) when the switch is toggled. The switch
+    /// shows the real state afterwards: back off if the consent was declined, back on if switching off was cancelled.
+    /// </summary>
+    /// <param name="value">The new position of the switch.</param>
+    partial void OnOnlineModeChanged(bool value)
+    {
+        if (_syncingOnlineMode || value == _online.IsEnabled) return;
+        // The dialogs cannot be awaited inside the property setter: run them next, then align the switch.
+        MainThread.BeginInvokeOnMainThread(async () =>
+        {
+            try
+            {
+                if (value) await _online.EnableAsync();
+                else await _online.DisableAsync();
+            }
+            catch (Exception ex)
+            {
+                MauiProgram.LogCrash(ex); // must not close the app
+            }
+            _syncingOnlineMode = true;
+            OnlineMode = _online.IsEnabled;
+            _syncingOnlineMode = false;
+        });
     }
 
     /// <summary>Gets the language names, each in its own language (they do not depend on the chosen language), except the translated "system" entry.</summary>

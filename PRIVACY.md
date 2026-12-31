@@ -2,7 +2,7 @@
 
 [Français](#français) · [Deutsch](#deutsch) · [Italiano](#italiano) · [English](#english)
 
-Dernière mise à jour / Letzte Aktualisierung / Ultimo aggiornamento / Last updated: 22.12.2026
+Dernière mise à jour / Letzte Aktualisierung / Ultimo aggiornamento / Last updated: 31.12.2026
 
 ---
 
@@ -12,8 +12,21 @@ Frais CAS est une application indépendante qui calcule la répartition des frai
 Antoine Gardiol, qui est responsable du traitement au sens de la loi fédérale sur la protection des données (LPD)
 et du RGPD.
 
-**Aucune donnée n'est collectée par l'auteur.** L'application n'a ni compte, ni serveur, ni publicité, ni outil de
-statistiques ou de suivi des plantages. Elle n'envoie aucune donnée à l'auteur ni à des tiers.
+**Aucune donnée n'est collectée par l'auteur.** L'application n'a ni compte, ni publicité, ni outil de statistiques
+ou de suivi des plantages. Sans le mode en ligne, qui est désactivé par défaut, elle n'envoie aucune donnée à
+l'auteur ni à des tiers.
+
+**Mode en ligne (facultatif).** Si vous l'activez dans les Réglages, après avoir donné votre accord, vous pouvez
+partager une course avec ses membres grâce à un code QR personnel. La course est alors enregistrée sur un serveur de
+l'auteur hébergé par Cloudflare (Cloudflare Workers et D1). Le serveur ne reçoit en clair que des nombres (dates,
+montants, kilomètres, paramètres de la section) et le rôle de chaque personne (CdC ou participant), identifiée par
+un numéro. Les noms, numéros de téléphone, adresses e-mail, le titre, les remarques et les autres textes sont
+chiffrés de bout en bout sur le téléphone avec une clé qui ne voyage que dans les codes QR : seuls les membres de la
+course peuvent les lire, ni le serveur, ni Cloudflare, ni l'auteur. Les codes d'accès sont conservés sous forme
+d'empreintes (hachage SHA-256). Une course partagée est supprimée du serveur après 6 mois sans modification ; celui
+qui l'a mise en ligne peut la supprimer à tout moment, notamment en désactivant le mode en ligne. Celui qui partage
+une course confirme que ses participants acceptent que leurs coordonnées soient visibles par les autres membres.
+Cloudflare voit, comme tout hébergeur, l'adresse IP des appareils qui se connectent.
 
 **Données enregistrées sur votre appareil.** Les courses, les sections et les personnes que vous saisissez (nom et,
 si vous les indiquez, numéro de téléphone et adresse e-mail), les frais et les décomptes sont enregistrés uniquement
@@ -39,10 +52,10 @@ importer que lorsque vous le choisissez vous-même.
 **Liens.** Les liens vers GitHub (signaler un problème, code source) s'ouvrent dans votre navigateur. GitHub applique
 sa propre politique de confidentialité.
 
-**Enfants.** L'application ne s'adresse pas spécifiquement aux enfants et ne collecte aucune donnée.
+**Enfants.** L'application ne s'adresse pas spécifiquement aux enfants.
 
-**Vos droits et contact.** Comme aucune donnée n'est transmise à l'auteur, vous gérez vous-même vos données dans
-l'application. Pour toute question, ouvrez un ticket sur
+**Vos droits et contact.** Vous gérez vous-même vos données dans l'application ; une course partagée peut être
+supprimée du serveur par celui qui l'a mise en ligne. Pour toute question, ouvrez un ticket sur
 https://github.com/dustag/cas-costs-allocation/issues.
 
 **Modifications.** Toute modification de cette politique est publiée sur cette page.
@@ -54,8 +67,21 @@ https://github.com/dustag/cas-costs-allocation/issues.
 Frais CAS ist eine unabhängige App, die die Aufteilung von Tourenkosten berechnet. Sie wird von Antoine Gardiol
 herausgegeben, der Verantwortlicher im Sinne des Datenschutzgesetzes (DSG) und der DSGVO ist.
 
-**Der Autor erhebt keine Daten.** Die App hat kein Konto, keinen Server, keine Werbung und kein Statistik- oder
-Absturzanalyse-Werkzeug. Sie sendet keine Daten an den Autor oder an Dritte.
+**Der Autor erhebt keine Daten.** Die App hat kein Konto, keine Werbung und kein Statistik- oder
+Absturzanalyse-Werkzeug. Ohne den Online-Modus, der standardmässig ausgeschaltet ist, sendet sie keine Daten an den
+Autor oder an Dritte.
+
+**Online-Modus (freiwillig).** Wenn Sie ihn in den Einstellungen nach Ihrer Zustimmung aktivieren, können Sie eine
+Tour mit ihren Mitgliedern über einen persönlichen QR-Code teilen. Die Tour wird dann auf einem Server des Autors bei
+Cloudflare (Cloudflare Workers und D1) gespeichert. Der Server erhält unverschlüsselt nur Zahlen (Daten, Beträge,
+Kilometer, Parameter der Sektion) und die Rolle jeder Person (TL oder Teilnehmer/in), die durch eine Nummer
+bezeichnet wird. Namen, Telefonnummern, E-Mail-Adressen, Titel, Bemerkungen und andere Texte werden auf dem Telefon
+Ende-zu-Ende verschlüsselt, mit einem Schlüssel, der nur in den QR-Codes übertragen wird: Nur die Mitglieder der Tour
+können sie lesen, weder der Server noch Cloudflare noch der Autor. Die Zugangscodes werden nur als Prüfsummen
+(SHA-256) gespeichert. Eine geteilte Tour wird nach 6 Monaten ohne Änderung vom Server gelöscht; wer sie online
+gestellt hat, kann sie jederzeit löschen, auch beim Ausschalten des Online-Modus. Wer eine Tour teilt, bestätigt,
+dass deren Teilnehmende einverstanden sind, dass ihre Kontaktdaten für die anderen Mitglieder sichtbar sind.
+Cloudflare sieht wie jeder Hosting-Anbieter die IP-Adresse der Geräte, die sich verbinden.
 
 **Auf Ihrem Gerät gespeicherte Daten.** Die Touren, Sektionen und Personen, die Sie erfassen (Name und, falls
 angegeben, Telefonnummer und E-Mail-Adresse), die Kosten und die Abrechnungen werden nur im Speicher der App auf
@@ -79,10 +105,10 @@ importierende Datei nur, wenn Sie sie selbst auswählen.
 **Links.** Die Links zu GitHub (Problem melden, Quellcode) öffnen sich in Ihrem Browser. Es gilt die
 Datenschutzerklärung von GitHub.
 
-**Kinder.** Die App richtet sich nicht speziell an Kinder und erhebt keine Daten.
+**Kinder.** Die App richtet sich nicht speziell an Kinder.
 
-**Ihre Rechte und Kontakt.** Da keine Daten an den Autor übermittelt werden, verwalten Sie Ihre Daten selbst in der
-App. Bei Fragen eröffnen Sie ein Ticket auf https://github.com/dustag/cas-costs-allocation/issues.
+**Ihre Rechte und Kontakt.** Sie verwalten Ihre Daten selbst in der App; eine geteilte Tour kann von der Person,
+die sie online gestellt hat, vom Server gelöscht werden. Bei Fragen eröffnen Sie ein Ticket auf https://github.com/dustag/cas-costs-allocation/issues.
 
 **Änderungen.** Änderungen dieser Erklärung werden auf dieser Seite veröffentlicht.
 
@@ -93,8 +119,21 @@ App. Bei Fragen eröffnen Sie ein Ticket auf https://github.com/dustag/cas-costs
 Frais CAS è un'app indipendente che calcola la ripartizione delle spese di gita. È pubblicata da Antoine Gardiol,
 titolare del trattamento ai sensi della legge federale sulla protezione dei dati (LPD) e del GDPR.
 
-**L'autore non raccoglie alcun dato.** L'app non ha account, server, pubblicità né strumenti di statistica o di
-analisi degli arresti anomali. Non invia dati all'autore né a terzi.
+**L'autore non raccoglie alcun dato.** L'app non ha account, pubblicità né strumenti di statistica o di analisi
+degli arresti anomali. Senza la modalità online, disattivata per impostazione predefinita, non invia dati all'autore
+né a terzi.
+
+**Modalità online (facoltativa).** Se la attivate nelle Impostazioni, dopo aver dato il vostro consenso, potete
+condividere una gita con i suoi membri tramite un codice QR personale. La gita viene allora salvata su un server
+dell'autore ospitato da Cloudflare (Cloudflare Workers e D1). Il server riceve in chiaro solo numeri (date, importi,
+chilometri, parametri della sezione) e il ruolo di ogni persona (capogita o partecipante), identificata da un numero.
+Nomi, numeri di telefono, indirizzi e-mail, titolo, osservazioni e altri testi sono cifrati end-to-end sul telefono
+con una chiave che viaggia solo nei codici QR: solo i membri della gita possono leggerli, né il server, né
+Cloudflare, né l'autore. I codici di accesso sono conservati solo come impronte (SHA-256). Una gita condivisa viene
+cancellata dal server dopo 6 mesi senza modifiche; chi l'ha messa online può cancellarla in qualsiasi momento, anche
+disattivando la modalità online. Chi condivide una gita conferma che i partecipanti accettano che i loro recapiti
+siano visibili agli altri membri. Come ogni fornitore di hosting, Cloudflare vede l'indirizzo IP dei dispositivi che
+si collegano.
 
 **Dati salvati sul vostro dispositivo.** Le gite, le sezioni e le persone che inserite (nome e, se indicati, numero
 di telefono e indirizzo e-mail), le spese e i conteggi sono salvati solo nella memoria dell'app sul vostro
@@ -117,10 +156,10 @@ lo scegliete voi stessi.
 **Link.** I link verso GitHub (segnalare un problema, codice sorgente) si aprono nel vostro browser. Si applica
 l'informativa sulla privacy di GitHub.
 
-**Minori.** L'app non si rivolge specificamente ai minori e non raccoglie dati.
+**Minori.** L'app non si rivolge specificamente ai minori.
 
-**I vostri diritti e contatto.** Poiché nessun dato viene trasmesso all'autore, gestite voi stessi i vostri dati
-nell'app. Per domande, aprite un ticket su https://github.com/dustag/cas-costs-allocation/issues.
+**I vostri diritti e contatto.** Gestite voi stessi i vostri dati nell'app; una gita condivisa può essere
+cancellata dal server da chi l'ha messa online. Per domande, aprite un ticket su https://github.com/dustag/cas-costs-allocation/issues.
 
 **Modifiche.** Le modifiche di questa informativa sono pubblicate su questa pagina.
 
@@ -131,8 +170,19 @@ nell'app. Per domande, aprite un ticket su https://github.com/dustag/cas-costs-a
 Frais CAS is an independent app that splits the costs of a mountain tour. It is published by Antoine Gardiol, the
 controller under the Swiss Federal Act on Data Protection (FADP) and the GDPR.
 
-**The author collects no data.** The app has no account, no server, no advertising and no analytics or crash
-reporting tool. It sends no data to the author or to third parties.
+**The author collects no data.** The app has no account, no advertising and no analytics or crash reporting tool.
+Without the online mode, which is off by default, it sends no data to the author or to third parties.
+
+**Online mode (optional).** If you turn it on in Settings, after agreeing, you can share a tour with its members
+through a personal QR code. The tour is then stored on a server of the author hosted by Cloudflare (Cloudflare Workers
+and D1). The server only receives numbers in clear (dates, amounts, kilometres, section parameters) and the role of
+each person (tour leader or participant), identified by a number. Names, phone numbers, e-mail addresses, the title,
+notes and other texts are end-to-end encrypted on the phone with a key that only travels in the QR codes: only the
+members of the tour can read them, not the server, Cloudflare or the author. Access codes are kept as SHA-256 hashes
+only. A shared tour is deleted from the server after 6 months without changes; whoever put it online can delete it at
+any time, including when turning the online mode off. Whoever shares a tour confirms that its participants agree to
+have their contact details visible to the other members. Like any host, Cloudflare sees the IP address of the
+devices that connect.
 
 **Data stored on your device.** The tours, sections and people you enter (name and, if you add them, phone number
 and e-mail address), the expenses and the settlements are stored only in the app's storage on your device. They are
@@ -153,9 +203,10 @@ no people or tours; you choose whom to send it to. The app only reads a file to 
 
 **Links.** The links to GitHub (report a problem, source code) open in your browser. GitHub's privacy policy applies.
 
-**Children.** The app is not aimed at children and collects no data.
+**Children.** The app is not aimed at children.
 
-**Your rights and contact.** As no data is sent to the author, you manage your data yourself in the app. For any
+**Your rights and contact.** You manage your data yourself in the app; a shared tour can be deleted from the server
+by whoever put it online. For any
 question, open an issue at https://github.com/dustag/cas-costs-allocation/issues.
 
 **Changes.** Any change to this policy is published on this page.

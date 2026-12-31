@@ -37,6 +37,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<ContactPickerService>();
         builder.Services.AddSingleton<SectionImporter>();
         builder.Services.AddSingleton<TourService>();
+        builder.Services.AddSingleton<OnlineApi>();
+        builder.Services.AddSingleton<OnlineService>();
 
         builder.Services.AddTransient<CoursesViewModel>();
         builder.Services.AddTransient<CourseEditViewModel>();

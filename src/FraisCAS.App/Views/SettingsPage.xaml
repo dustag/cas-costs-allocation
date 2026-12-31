@@ -17,6 +17,18 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Online mode: off by default; switching it on asks for the consent to share data (OnlineService). -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label Text="{loc:Translate Online_Title}" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding OnlineMode}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource RedRule}" />
+                    <Label Text="{loc:Translate Online_Help}" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Restarts the guided tour, shown by itself only on the first launch. -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">

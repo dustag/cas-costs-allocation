@@ -18,7 +18,7 @@
   <data name="Common_UnsavedChanges" xml:space="preserve"><value>Änderungen speichern?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Sektion wählen</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Datum</value></data>
-  <data name="Course_InfoHeading" xml:space="preserve"><value>Tour / Kurs</value></data>
+  <data name="Course_InfoHeading" xml:space="preserve"><value>Die Tour</value></data>
   <data name="Course_Name" xml:space="preserve"><value>Name der Tour</value></data>
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>z. B. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Bemerkungen</value></data>

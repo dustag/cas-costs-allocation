@@ -59,7 +59,7 @@ jobs:
       # Deploys only from master, and only once the Cloudflare account is set up (secrets present).
       - name: Apply database migrations
         if: github.event_name == 'push' && github.ref == 'refs/heads/master' && env.CLOUDFLARE_API_TOKEN != ''
-        run: npx wrangler d1 migrations apply fraiscas --remote
+        run: npx wrangler d1 migrations apply DB --remote
       - name: Deploy
         if: github.event_name == 'push' && github.ref == 'refs/heads/master' && env.CLOUDFLARE_API_TOKEN != ''
         run: npx wrangler deploy

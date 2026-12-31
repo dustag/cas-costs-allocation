@@ -1,14 +1,14 @@
 {
   // Frais CAS online mode: shared courses on Cloudflare Workers + D1 (free plan).
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "fraiscas",
+  "name": "cas-costs-allocation",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "fraiscas",
-      // Set when the database is created ("wrangler d1 create fraiscas").
+      "database_name": "cas-costs-allocation",
+      // Set when the database is created ("wrangler d1 create cas-costs-allocation").
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }

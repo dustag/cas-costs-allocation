@@ -1,5 +1,5 @@
 {
-  "name": "fraiscas-server",
+  "name": "cas-costs-allocation-server",
   "private": true,
   "description": "Frais CAS online mode: stores shared courses (numbers and encrypted blobs only) on Cloudflare Workers + D1.",
   "type": "module",

@@ -2,7 +2,7 @@
 import { SELF } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
-import { deleteExpired, MAX_PEOPLE, RETENTION_MS, sha256 } from "../src/index";
+import { deleteExpired, MAX_PEOPLE, RETENTION_MS, sha256 } from "../src/common";
 
 const BASE = "https://fraiscas.example";
 

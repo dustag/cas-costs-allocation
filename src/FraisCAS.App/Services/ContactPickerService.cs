@@ -3,24 +3,25 @@ using Microsoft.Maui.ApplicationModel.Communication;
 
 namespace FraisCAS.Services;
 
-/// <summary>Picks a person from the device address book.</summary>
+/// <summary>
+/// Picks a person from the device address book with the system picker, which gives access to the chosen contact
+/// only: the app never asks for permission to read the whole address book.
+/// </summary>
 public sealed class ContactPickerService
 {
     /// <summary>Opens the address book and converts the chosen contact into a <see cref="Person"/>.</summary>
-    /// <returns>The chosen person (name, first phone number and e-mail), or null if the user cancelled.</returns>
-    /// <exception cref="PermissionException">Thrown on Android/iOS when the contacts permission is denied.</exception>
+    /// <returns>
+    /// The chosen person (name, first phone number and e-mail; no e-mail before Android 17), or null if the user
+    /// cancelled.
+    /// </returns>
+    /// <exception cref="FeatureNotSupportedException">Thrown when the device has no contact picker.</exception>
     public async Task<Person?> PickAsync()
     {
-        // Only mobile platforms require the runtime contacts permission.
-        if (DeviceInfo.Platform == DevicePlatform.Android || DeviceInfo.Platform == DevicePlatform.iOS)
-        {
-            var status = await Permissions.CheckStatusAsync<Permissions.ContactsRead>();
-            if (status != PermissionStatus.Granted)
-                status = await Permissions.RequestAsync<Permissions.ContactsRead>();
-            if (status != PermissionStatus.Granted)
-                throw new PermissionException("ContactsRead");
-        }
-
+#if ANDROID
+        // MAUI's picker needs READ_CONTACTS to read the phone numbers and e-mails: use the system pickers instead.
+        return await ContactPicker.PickAsync();
+#else
+        // iOS (CNContactPickerViewController) and Windows (ContactPicker) pickers need no permission.
         Contact? contact;
         try
         {
@@ -29,7 +30,7 @@ public sealed class ContactPickerService
         }
         catch (OperationCanceledException)
         {
-            // MAUI reports a picker closed without a choice as a cancelled task (Android).
+            // A picker closed without a choice may be reported as a cancelled task.
             return null;
         }
         if (contact is null) return null;
@@ -45,5 +46,6 @@ public sealed class ContactPickerService
             Phone = contact.Phones.FirstOrDefault()?.PhoneNumber,
             Email = contact.Emails.FirstOrDefault()?.EmailAddress,
         };
+#endif
     }
 }

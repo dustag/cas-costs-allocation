@@ -42,8 +42,22 @@
         <Setter Property="MinimumHeightRequest" Value="44" />
     </Style>
 
+    <!-- A disabled check box (read-only shared course) turns grey: Android keeps the tint colour otherwise,
+         so it would look tappable. MAUI applies the Disabled state also when a parent is disabled. -->
     <Style TargetType="CheckBox">
         <Setter Property="Color" Value="{StaticResource SacRed}" />
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <VisualStateGroupList>
+                <VisualStateGroup x:Name="CommonStates">
+                    <VisualState x:Name="Normal" />
+                    <VisualState x:Name="Disabled">
+                        <VisualState.Setters>
+                            <Setter Property="Color" Value="{AppThemeBinding Light={StaticResource SacTextMuted}, Dark={StaticResource DarkTextMuted}}" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateGroupList>
+        </Setter>
     </Style>
 
     <Style TargetType="Switch">

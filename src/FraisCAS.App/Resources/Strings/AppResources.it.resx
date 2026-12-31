@@ -18,7 +18,7 @@
   <data name="Common_UnsavedChanges" xml:space="preserve"><value>Salvare le modifiche?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Scegliere la sezione</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Data</value></data>
-  <data name="Course_InfoHeading" xml:space="preserve"><value>Gita / corso</value></data>
+  <data name="Course_InfoHeading" xml:space="preserve"><value>La gita</value></data>
   <data name="Course_Name" xml:space="preserve"><value>Nome della gita</value></data>
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>p. es. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Osservazioni</value></data>
@@ -69,7 +69,6 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="People_AddManual" xml:space="preserve"><value>+ Inserire una persona</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} è già nell'elenco.</value></data>
   <data name="People_ContactCompleted" xml:space="preserve"><value>Recapiti di {0} completati.</value></data>
-  <data name="People_ContactsDenied" xml:space="preserve"><value>L'accesso ai contatti è stato negato. Potete autorizzarlo nelle impostazioni del telefono.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>La rubrica non è disponibile su questo dispositivo.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Dai contatti</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
@@ -107,13 +106,22 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sezioni</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Informazioni</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcola la ripartizione delle spese di gita: auto, pernottamenti e trasporti dei capigita, guida e altre spese.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, né pubblicata né sostenuta dal Club Alpino Svizzero CAS o dalle sue sezioni. Gli importi sono calcolati a titolo indicativo in base ai parametri inseriti: verificateli, così come il regolamento della vostra sezione, prima di comunicarli. L’app è fornita «così com’è», senza alcuna garanzia; l’autore declina ogni responsabilità per errori di calcolo, pagamenti effettuati o perdite di dati. TWINT è un marchio di TWINT SA, che non è associata a questa app. I vostri dati restano sul vostro dispositivo.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>App indipendente, né pubblicata né sostenuta dal Club Alpino Svizzero CAS o dalle sue sezioni. Gli importi sono calcolati a titolo indicativo in base ai parametri inseriti: verificateli, così come il regolamento della vostra sezione, prima di comunicarli. L’app è fornita «così com’è», senza alcuna garanzia; l’autore declina ogni responsabilità per errori di calcolo, pagamenti effettuati o perdite di dati. TWINT è un marchio di TWINT SA, che non è associata a questa app. I vostri dati restano sul vostro dispositivo, tranne le gite che condividete in modalità online, i cui nomi e recapiti sono cifrati end-to-end.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tutti i diritti riservati.</value></data>
   <data name="Settings_Feedback" xml:space="preserve"><value>Commenti</value></data>
   <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problema, un errore di calcolo o il regolamento della vostra sezione da integrare? Aprite un ticket su GitHub (account gratuito richiesto).</value></data>
   <data name="Settings_ReportBug" xml:space="preserve"><value>Segnalare un problema</value></data>
   <data name="Settings_RequestFeature" xml:space="preserve"><value>Richiedere un adattamento</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Codice sorgente su GitHub</value></data>
+  <data name="Settings_Support" xml:space="preserve"><value>Sostenere il progetto</value></data>
+  <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS è gratuita, senza pubblicità né account. Se vi è utile, una donazione aiuta a pagare le spese di pubblicazione negli store.</value></data>
+  <data name="Tip_Small" xml:space="preserve"><value>Un caffè</value></data>
+  <data name="Tip_Medium" xml:space="preserve"><value>Un pasto</value></data>
+  <data name="Tip_Large" xml:space="preserve"><value>Una notte in capanna</value></data>
+  <data name="Tip_WithPrice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tip_Thanks" xml:space="preserve"><value>Grazie mille per il vostro sostegno! Aiuta a pagare le spese degli store.</value></data>
+  <data name="Tip_Pending" xml:space="preserve"><value>Il pagamento attende una conferma. Grazie per il vostro sostegno!</value></data>
+  <data name="Tip_Unavailable" xml:space="preserve"><value>Il pagamento non è disponibile al momento su questo dispositivo. Riprovate più tardi.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Lingua</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Lingua del telefono</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>
@@ -184,8 +192,7 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco per persona in auto (CHF)</value></data>
   <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Forfait per pernottamento capogita (CHF)</value></data>
   <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Massimo pernottamenti per capogita e gita (CHF)</value></data>
-  <data name="Course_Days" xml:space="preserve"><value>Numero di giorni</value></data>
-  <data name="Course_Contribution" xml:space="preserve"><value>Gita tecnica: contributo di {0} per partecipante e giorno</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Gita tecnica: contributo di {0} per partecipante e giorno ({1} g.)</value></data>
   <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · capigita rimborsati dalla sezione (pernottamento {1}, contributo {2}/giorno)</value></data>
   <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} giorno/i × {2} partecipante/i</value></data>
   <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} persona/e in auto</value></data>
@@ -269,4 +276,59 @@ In TWINT, {1} sceglie «Inviare» a {2} (oppure {2} sceglie «Richiedere» a {1}
   <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Ogni versamento ha il suo pulsante TWINT: l'importo viene copiato, poi si apre l'app TWINT.</value></data>
   <data name="Tour_end_Title" xml:space="preserve"><value>Si parte!</value></data>
   <data name="Tour_end_Text" xml:space="preserve"><value>Conoscete l'essenziale. Potete riavviare questa visita in qualsiasi momento dalle Impostazioni.</value></data>
+  <data name="Course_EndDate" xml:space="preserve"><value>Data di fine (facoltativa)</value></data>
+  <data name="Course_ClearEndDate" xml:space="preserve"><value>Cancella la data di fine</value></data>
+  <data name="Courses_Archive" xml:space="preserve"><value>Archivio</value></data>
+  <data name="Online_Title" xml:space="preserve"><value>Modalità online</value></data>
+  <data name="Online_Help" xml:space="preserve"><value>Condividete una gita con i partecipanti: grazie a un codice QR personale, ognuno la vede sul proprio telefono. Solo i capogita possono modificarla.</value></data>
+  <data name="Online_ConsentTitle" xml:space="preserve"><value>Attivare la modalità online?</value></data>
+  <data name="Online_ConsentText" xml:space="preserve"><value>Le gite che condividete sono salvate su un server Cloudflare.
+
+• In chiaro: solo numeri (date, importi, chilometri) e il ruolo di ogni persona (capogita o partecipante), senza nomi.
+• Cifrati end-to-end: nomi, numeri di telefono, indirizzi e-mail e testi. Solo i membri della gita, con il loro codice QR, possono leggerli; né il server né l'autore dell'app.
+
+Condividendo una gita, confermate che i partecipanti accettano che i loro recapiti siano visibili agli altri membri.
+
+Una gita condivisa viene cancellata dal server dopo 90 giorni senza modifiche. Potete disattivare la modalità online in qualsiasi momento.</value></data>
+  <data name="Online_ConsentAccept" xml:space="preserve"><value>Accetto</value></data>
+  <data name="Online_DisableTitle" xml:space="preserve"><value>Avete messo online {0} gita/e. Cosa fare sul server?</value></data>
+  <data name="Online_DisableDelete" xml:space="preserve"><value>Cancellarle dal server</value></data>
+  <data name="Online_DisableKeep" xml:space="preserve"><value>Lasciarle ai partecipanti</value></data>
+  <data name="Online_DeleteFailed" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="People_Menu" xml:space="preserve"><value>Azioni sulla persona</value></data>
+  <data name="People_ShowQr" xml:space="preserve"><value>Codice QR</value></data>
+  <data name="People_NewQr" xml:space="preserve"><value>Nuovo codice QR</value></data>
+  <data name="People_NewQrConfirm" xml:space="preserve"><value>Il vecchio codice QR di {0} non funzionerà più: bisognerà scansionare quello nuovo.</value></data>
+  <data name="People_NewQrAccept" xml:space="preserve"><value>Nuovo codice</value></data>
+  <data name="People_Call" xml:space="preserve"><value>Chiamare</value></data>
+  <data name="People_Sms" xml:space="preserve"><value>Inviare un SMS</value></data>
+  <data name="People_Email" xml:space="preserve"><value>Scrivere un'e-mail</value></data>
+  <data name="People_ContactUnavailable" xml:space="preserve"><value>Nessuna app può aprire questo contatto su questo dispositivo.</value></data>
+  <data name="Qr_Title" xml:space="preserve"><value>Codice QR di {0}</value></data>
+  <data name="Qr_Editor" xml:space="preserve"><value>Capogita: può modificare la gita.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Può consultare la gita e il conteggio, senza modificarli.</value></data>
+  <data name="Qr_Help" xml:space="preserve"><value>Da scansionare con la fotocamera del telefono: il link apre Frais CAS, o la pagina di download se l'app non è installata. Questo codice è personale: mostratelo solo a questa persona.</value></data>
+  <data name="Qr_ShareLink" xml:space="preserve"><value>Condividere il link</value></data>
+  <data name="Qr_ImageDescription" xml:space="preserve"><value>Codice QR del link personale</value></data>
+  <data name="Sync_ShareTitle" xml:space="preserve"><value>Mettere online la gita</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Per mostrare i codici QR, la gita viene salvata sul server di Frais CAS. Ogni persona riceve un codice personale: i capigita possono modificare la gita, gli altri la consultano. Nomi e recapiti restano cifrati.</value></data>
+  <data name="Sync_ShareAccept" xml:space="preserve"><value>Mettere online</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Il server ha rifiutato l'operazione. Riprovate più tardi.</value></data>
+  <data name="Sync_Revoked" xml:space="preserve"><value>Non avete più accesso a questa gita condivisa (persona rimossa o nuovo codice QR). L'ultima versione resta su questo telefono, in sola lettura.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Questa gita non è più sul server (cancellata dopo 90 giorni senza modifiche). Resta su questo telefono; mostrate un codice QR per condividerla di nuovo.</value></data>
+  <data name="Sync_LinkTitle" xml:space="preserve"><value>Gita condivisa</value></data>
+  <data name="Sync_LinkInvalid" xml:space="preserve"><value>Questo link a una gita condivisa non è valido.</value></data>
+  <data name="Sync_LinkExpired" xml:space="preserve"><value>Questo link non è più valido: chiedete un nuovo codice QR a un capogita.</value></data>
+  <data name="Sync_StatusShared" xml:space="preserve"><value>Gita condivisa</value></data>
+  <data name="Sync_StatusReader" xml:space="preserve"><value>Gita condivisa, sola lettura</value></data>
+  <data name="Sync_StatusAt" xml:space="preserve"><value>sincronizzata alle {0}</value></data>
+  <data name="Sync_StatusPending" xml:space="preserve"><value>modifiche da inviare</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>offline</value></data>
+  <data name="Sync_StatusModeOff" xml:space="preserve"><value>modalità online disattivata</value></data>
+  <data name="Sync_StatusDetached" xml:space="preserve"><value>Copia locale: non avete più accesso alla gita condivisa.</value></data>
+  <data name="Courses_SharedChip" xml:space="preserve"><value>Condivisa</value></data>
+  <data name="Courses_ReaderChip" xml:space="preserve"><value>Sola lettura</value></data>
+  <data name="Courses_DetachedChip" xml:space="preserve"><value>Copia locale</value></data>
 </root>

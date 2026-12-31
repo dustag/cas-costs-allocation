@@ -158,7 +158,7 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         var s = _settlement = SettlementCalculator.Compute(c);
 
         CourseTitle = string.IsNullOrWhiteSpace(c.Title) ? T("Course_Untitled") : c.Title;
-        DateText = c.Date.ToString("D", Instance.Culture);
+        DateText = CourseTimeline.FormatDates(c, Instance.Culture, oneDayFormat: "D");
         SectionText = T("Settlement_Section", c.SectionName);
         ParametersText = ParameterTexts.Summary(p);
         TotalText = Money.Format(s.Total);

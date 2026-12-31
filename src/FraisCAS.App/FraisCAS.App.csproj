@@ -26,8 +26,8 @@
     <Copyright>© 2026 Antoine Gardiol</Copyright>
     <!-- No separator inside the last segment: Android rejects '-' and iOS rejects '_' in application ids. -->
     <ApplicationId>ch.dustag.cascostsallocation</ApplicationId>
-    <ApplicationDisplayVersion>0.4.1</ApplicationDisplayVersion>
-    <ApplicationVersion>6</ApplicationVersion>
+    <ApplicationDisplayVersion>0.5.0</ApplicationDisplayVersion>
+    <ApplicationVersion>7</ApplicationVersion>
 
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'ios'">15.0</SupportedOSPlatformVersion>
     <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">24.0</SupportedOSPlatformVersion>
@@ -45,6 +45,13 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.*" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
+    <!-- Tips through the stores' in-app purchase (Google Play Billing, StoreKit); Windows links to GitHub Sponsors. -->
+    <PackageReference Include="Plugin.InAppBilling" Version="11.0.1"
+                      Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'android' Or '$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'ios'" />
+    <!-- Google Play Billing pulls AndroidX Fragment 1.9 while MAUI brings Fragment.Ktx 1.8: align it (NU1608). -->
+    <PackageReference Include="Xamarin.AndroidX.Fragment.Ktx" Version="1.9.0"
+                      Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' == 'android'" />
   </ItemGroup>
 
   <ItemGroup>

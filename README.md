@@ -7,7 +7,13 @@ The app itself is available in French, German and Italian. Interface labels belo
 
 ## Features
 
-- **Courses (tours)**: each settlement is saved (one JSON file per tour) and can be duplicated or deleted.
+- **Courses (tours)**: each settlement is saved (one JSON file per tour) and can be duplicated or deleted. A tour can
+  last several days (optional end date). The list shows the upcoming tours first, the next one at the top, and the
+  past ones in an archive section below.
+- **Online mode** (optional, off by default, asks for consent): a tour can be shared with its members through a
+  personal QR code per person; only the CdC can change it. The server ([server/](server/), Cloudflare Workers + D1)
+  only stores numbers and roles: names, contacts and texts are end-to-end encrypted with a key that travels in the
+  QR codes only.
 - **People**: typed in or picked from the address book; checkboxes « CdC » (tour leader), « Voiture » (car) and
   « Autonome » (travels to the start on their own). The « + Saisir une personne » button opens a form
   (name, phone, e-mail).
@@ -147,8 +153,9 @@ Each upload to Google Play needs a higher build number: increase `ApplicationVer
 
 ## Privacy
 
-The app collects no data: see [PRIVACY.md](PRIVACY.md) (French, German, Italian, English), which is also the privacy
-policy URL of the Play Store listing.
+The app collects no data; the optional online mode stores shared tours with their personal data end-to-end
+encrypted. See [PRIVACY.md](PRIVACY.md) (French, German, Italian, English), which is also the privacy policy URL of
+the Play Store listing.
 
 ## Google Play listing
 
@@ -184,6 +191,17 @@ Crashes are logged to `crash.log`, in the app's data folder.
 Report a problem or ask for an adaptation (for example the rules of your section) by opening an
 [issue](https://github.com/dustag/cas-costs-allocation/issues/new/choose). The two issue forms are in
 `.github/ISSUE_TEMPLATE`. The buttons in Settings › Feedback open them, with the app version and platform already filled in.
+
+## Support
+
+Frais CAS is free, with no ads and no account. Tips help pay the store fees (Google Play, Apple Developer Program):
+
+- **Android and iOS**: Settings › Feedback offers three tips through the store's in-app purchase ("Un café",
+  "Un repas", "Une nuitée en cabane"), because Google Play and the App Store require their own billing for money
+  given to the developer inside an app. They are consumable products that unlock nothing, with the ids `tip_small`,
+  `tip_medium` and `tip_large`, to be created in the Play Console and in App Store Connect (`TipService`).
+- **Windows and the repository**: [GitHub Sponsors](https://github.com/sponsors/dustag); `.github/FUNDING.yml` adds
+  the "Sponsor" button to the repository.
 
 ## Known limitations
 

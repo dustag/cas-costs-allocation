@@ -18,7 +18,7 @@
   <data name="Common_UnsavedChanges" xml:space="preserve"><value>Enregistrer les modifications ?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Choisir la section</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Date</value></data>
-  <data name="Course_InfoHeading" xml:space="preserve"><value>Course / cours</value></data>
+  <data name="Course_InfoHeading" xml:space="preserve"><value>La course</value></data>
   <data name="Course_Name" xml:space="preserve"><value>Nom de la course</value></data>
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>ex. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Remarques</value></data>
@@ -69,7 +69,6 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="People_AddManual" xml:space="preserve"><value>+ Saisir une personne</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} est déjà dans la liste.</value></data>
   <data name="People_ContactCompleted" xml:space="preserve"><value>Coordonnées de {0} complétées.</value></data>
-  <data name="People_ContactsDenied" xml:space="preserve"><value>L'accès aux contacts a été refusé. Vous pouvez l'autoriser dans les réglages du téléphone.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>Le carnet d'adresses n'est pas disponible sur cet appareil.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Depuis les contacts</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Voiture</value></data>
@@ -107,13 +106,22 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sections</value></data>
   <data name="Settings_About" xml:space="preserve"><value>À propos</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS calcule la répartition des frais de course : voitures, nuitées et transports des CdC, guide et autres frais.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, ni publiée ni soutenue par le Club Alpin Suisse CAS ou ses sections. Les montants sont calculés à titre indicatif d’après les paramètres saisis : vérifiez-les, ainsi que le règlement de votre section, avant de les communiquer. L’application est fournie « en l’état », sans aucune garantie ; l’auteur décline toute responsabilité pour les erreurs de calcul, les paiements effectués ou les pertes de données. TWINT est une marque de TWINT SA, qui n’est pas associée à cette application. Vos données restent sur votre appareil.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Application indépendante, ni publiée ni soutenue par le Club Alpin Suisse CAS ou ses sections. Les montants sont calculés à titre indicatif d’après les paramètres saisis : vérifiez-les, ainsi que le règlement de votre section, avant de les communiquer. L’application est fournie « en l’état », sans aucune garantie ; l’auteur décline toute responsabilité pour les erreurs de calcul, les paiements effectués ou les pertes de données. TWINT est une marque de TWINT SA, qui n’est pas associée à cette application. Vos données restent sur votre appareil, sauf les courses que vous partagez en mode en ligne, dont les noms et coordonnées sont chiffrés de bout en bout.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Tous droits réservés.</value></data>
   <data name="Settings_Feedback" xml:space="preserve"><value>Commentaires</value></data>
   <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Un problème, une erreur de calcul ou le règlement de votre section à intégrer ? Ouvrez un ticket sur GitHub (compte gratuit requis).</value></data>
   <data name="Settings_ReportBug" xml:space="preserve"><value>Signaler un problème</value></data>
   <data name="Settings_RequestFeature" xml:space="preserve"><value>Demander une adaptation</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Code source sur GitHub</value></data>
+  <data name="Settings_Support" xml:space="preserve"><value>Soutenir le projet</value></data>
+  <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS est gratuite, sans publicité ni compte. Si elle vous rend service, un don aide à payer les frais de publication sur les stores.</value></data>
+  <data name="Tip_Small" xml:space="preserve"><value>Un café</value></data>
+  <data name="Tip_Medium" xml:space="preserve"><value>Un repas</value></data>
+  <data name="Tip_Large" xml:space="preserve"><value>Une nuitée en cabane</value></data>
+  <data name="Tip_WithPrice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tip_Thanks" xml:space="preserve"><value>Merci beaucoup pour votre soutien ! Il aide à payer les frais des stores.</value></data>
+  <data name="Tip_Pending" xml:space="preserve"><value>Le paiement attend une confirmation. Merci pour votre soutien !</value></data>
+  <data name="Tip_Unavailable" xml:space="preserve"><value>Le paiement n'est pas disponible pour l'instant sur cet appareil. Réessayez plus tard.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du téléphone</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Réglages</value></data>
@@ -184,8 +192,7 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco par personne en voiture (CHF)</value></data>
   <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Forfait par nuitée des CdC (CHF)</value></data>
   <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum des nuitées par CdC et par course (CHF)</value></data>
-  <data name="Course_Days" xml:space="preserve"><value>Nombre de jours</value></data>
-  <data name="Course_Contribution" xml:space="preserve"><value>Course technique : contribution de {0} par participant et par jour</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Course technique : contribution de {0} par participant et par jour ({1} j.)</value></data>
   <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · CdC défrayés par la section (nuitée {1}, contribution {2}/jour)</value></data>
   <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} jour(s) × {2} participant(s)</value></data>
   <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} personne(s) en voiture</value></data>
@@ -269,4 +276,59 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Chaque versement a son bouton TWINT : le montant est copié, puis l'app TWINT s'ouvre.</value></data>
   <data name="Tour_end_Title" xml:space="preserve"><value>C'est parti !</value></data>
   <data name="Tour_end_Text" xml:space="preserve"><value>Vous savez l'essentiel. Vous pouvez relancer cette visite à tout moment depuis les Réglages.</value></data>
+  <data name="Course_EndDate" xml:space="preserve"><value>Date de fin (facultatif)</value></data>
+  <data name="Course_ClearEndDate" xml:space="preserve"><value>Effacer la date de fin</value></data>
+  <data name="Courses_Archive" xml:space="preserve"><value>Archives</value></data>
+  <data name="Online_Title" xml:space="preserve"><value>Mode en ligne</value></data>
+  <data name="Online_Help" xml:space="preserve"><value>Partagez une course avec ses participants : chacun la voit sur son téléphone grâce à un code QR personnel. Seuls les CdC peuvent la modifier.</value></data>
+  <data name="Online_ConsentTitle" xml:space="preserve"><value>Activer le mode en ligne ?</value></data>
+  <data name="Online_ConsentText" xml:space="preserve"><value>Les courses que vous partagez sont enregistrées sur un serveur Cloudflare.
+
+• En clair : uniquement des nombres (dates, montants, kilomètres) et le rôle de chaque personne (CdC ou participant), sans nom.
+• Chiffrés de bout en bout : les noms, numéros de téléphone, adresses e-mail et textes. Seuls les membres de la course, avec leur code QR, peuvent les lire ; ni le serveur ni l'auteur de l'app.
+
+En partageant une course, vous confirmez que ses participants acceptent que leurs coordonnées soient visibles par les autres membres.
+
+Une course partagée est supprimée du serveur après 90 jours sans modification. Vous pouvez désactiver le mode en ligne à tout moment.</value></data>
+  <data name="Online_ConsentAccept" xml:space="preserve"><value>J'accepte</value></data>
+  <data name="Online_DisableTitle" xml:space="preserve"><value>Vous avez mis {0} course(s) en ligne. Que faire sur le serveur ?</value></data>
+  <data name="Online_DisableDelete" xml:space="preserve"><value>Les supprimer du serveur</value></data>
+  <data name="Online_DisableKeep" xml:space="preserve"><value>Les laisser aux participants</value></data>
+  <data name="Online_DeleteFailed" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="People_Menu" xml:space="preserve"><value>Actions de la personne</value></data>
+  <data name="People_ShowQr" xml:space="preserve"><value>Code QR</value></data>
+  <data name="People_NewQr" xml:space="preserve"><value>Nouveau code QR</value></data>
+  <data name="People_NewQrConfirm" xml:space="preserve"><value>L'ancien code QR de {0} ne fonctionnera plus : il faudra scanner le nouveau.</value></data>
+  <data name="People_NewQrAccept" xml:space="preserve"><value>Nouveau code</value></data>
+  <data name="People_Call" xml:space="preserve"><value>Appeler</value></data>
+  <data name="People_Sms" xml:space="preserve"><value>Envoyer un SMS</value></data>
+  <data name="People_Email" xml:space="preserve"><value>Écrire un e-mail</value></data>
+  <data name="People_ContactUnavailable" xml:space="preserve"><value>Aucune application ne peut ouvrir ce contact sur cet appareil.</value></data>
+  <data name="Qr_Title" xml:space="preserve"><value>Code QR de {0}</value></data>
+  <data name="Qr_Editor" xml:space="preserve"><value>CdC : peut modifier la course.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Peut consulter la course et le décompte, sans les modifier.</value></data>
+  <data name="Qr_Help" xml:space="preserve"><value>À scanner avec l'appareil photo du téléphone : le lien ouvre Frais CAS, ou la page de téléchargement si l'app n'est pas installée. Ce code est personnel : ne le montrez qu'à cette personne.</value></data>
+  <data name="Qr_ShareLink" xml:space="preserve"><value>Partager le lien</value></data>
+  <data name="Qr_ImageDescription" xml:space="preserve"><value>Code QR du lien personnel</value></data>
+  <data name="Sync_ShareTitle" xml:space="preserve"><value>Mettre la course en ligne</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Pour afficher les codes QR, la course est enregistrée sur le serveur de Frais CAS. Chaque personne reçoit un code personnel : les CdC peuvent modifier la course, les autres la consultent. Les noms et coordonnées restent chiffrés.</value></data>
+  <data name="Sync_ShareAccept" xml:space="preserve"><value>Mettre en ligne</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Le serveur a refusé l'opération. Réessayez plus tard.</value></data>
+  <data name="Sync_Revoked" xml:space="preserve"><value>Vous n'avez plus accès à cette course partagée (personne retirée ou nouveau code QR). La dernière version reste sur ce téléphone, en lecture seule.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Cette course n'est plus sur le serveur (supprimée après 90 jours sans modification). Elle reste sur ce téléphone ; affichez un code QR pour la partager à nouveau.</value></data>
+  <data name="Sync_LinkTitle" xml:space="preserve"><value>Course partagée</value></data>
+  <data name="Sync_LinkInvalid" xml:space="preserve"><value>Ce lien de course partagée n'est pas valable.</value></data>
+  <data name="Sync_LinkExpired" xml:space="preserve"><value>Ce lien n'est plus valable : demandez un nouveau code QR à un CdC.</value></data>
+  <data name="Sync_StatusShared" xml:space="preserve"><value>Course partagée</value></data>
+  <data name="Sync_StatusReader" xml:space="preserve"><value>Course partagée, lecture seule</value></data>
+  <data name="Sync_StatusAt" xml:space="preserve"><value>synchronisée à {0}</value></data>
+  <data name="Sync_StatusPending" xml:space="preserve"><value>modifications à envoyer</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>hors ligne</value></data>
+  <data name="Sync_StatusModeOff" xml:space="preserve"><value>mode en ligne désactivé</value></data>
+  <data name="Sync_StatusDetached" xml:space="preserve"><value>Copie locale : vous n'avez plus accès à la course partagée.</value></data>
+  <data name="Courses_SharedChip" xml:space="preserve"><value>Partagée</value></data>
+  <data name="Courses_ReaderChip" xml:space="preserve"><value>Lecture seule</value></data>
+  <data name="Courses_DetachedChip" xml:space="preserve"><value>Copie locale</value></data>
 </root>

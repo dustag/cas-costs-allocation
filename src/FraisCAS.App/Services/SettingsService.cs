@@ -31,4 +31,22 @@ public sealed class SettingsService(IPreferences preferences)
         get => preferences.Get("tourSeen", false);
         set => preferences.Set("tourSeen", value);
     }
+
+    /// <summary>
+    /// Gets or sets whether the online mode is on: courses can be shared through the server. Off by default, and only
+    /// switched on after the user agreed to the data sharing (<see cref="OnlineConsentAt"/>).
+    /// </summary>
+    public bool OnlineMode
+    {
+        get => preferences.Get("onlineMode", false);
+        set => preferences.Set("onlineMode", value);
+    }
+
+    /// <summary>Gets or sets when the user last agreed to the data sharing of the online mode (UTC), or null.</summary>
+    public DateTime? OnlineConsentAt
+    {
+        get => DateTime.TryParse(preferences.Get("onlineConsentAt", ""), System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.RoundtripKind, out var at) ? at : null;
+        set => preferences.Set("onlineConsentAt", value?.ToString("o", System.Globalization.CultureInfo.InvariantCulture) ?? "");
+    }
 }

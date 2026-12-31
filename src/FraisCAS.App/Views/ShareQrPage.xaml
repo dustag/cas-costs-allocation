@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Modal page showing the personal QR code of a member of a shared course, with their link. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:loc="clr-namespace:FraisCAS.Localization"
+             x:Class="FraisCAS.Views.ShareQrPage"
+             x:Name="Page"
+             Title="{Binding Heading, Source={x:Reference Page}}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <Label Text="{Binding Heading, Source={x:Reference Page}}" Style="{StaticResource SectionTitle}" FontSize="22" />
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding RoleText, Source={x:Reference Page}}" FontFamily="HindSemiBold" />
+                    <!-- Dark modules on white in both themes, with a quiet zone: what camera apps read best. -->
+                    <Border BackgroundColor="White" StrokeThickness="0" Padding="12" HorizontalOptions="Center">
+                        <Image x:Name="QrImage" WidthRequest="260" HeightRequest="260" Aspect="AspectFit"
+                               SemanticProperties.Description="{loc:Translate Qr_ImageDescription}" />
+                    </Border>
+                    <Label Text="{loc:Translate Qr_Help}" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{loc:Translate Qr_ShareLink}" Clicked="OnShareClicked" />
+            <Button Text="{loc:Translate Common_Close}" Style="{StaticResource SecondaryButton}" Clicked="OnCloseClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -17,6 +17,18 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- Online mode: off by default; switching it on asks for the consent to share data (OnlineService). -->
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <Label Text="{loc:Translate Online_Title}" Style="{StaticResource SectionTitle}" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding OnlineMode}" VerticalOptions="Center" />
+                    </Grid>
+                    <BoxView Style="{StaticResource RedRule}" />
+                    <Label Text="{loc:Translate Online_Help}" Style="{StaticResource Muted}" />
+                </VerticalStackLayout>
+            </Border>
+
             <!-- Restarts the guided tour, shown by itself only on the first launch. -->
             <Border Style="{StaticResource Card}">
                 <VerticalStackLayout Spacing="8">
@@ -40,6 +52,21 @@
                             Command="{Binding RequestFeatureCommand}" />
                     <Button Text="{loc:Translate Settings_SourceCode}" Style="{StaticResource LinkButton}"
                             HorizontalOptions="Start" Command="{Binding OpenRepositoryCommand}" />
+                    <!-- Help towards the store fees: tips through the store's in-app purchase on Android and iOS (the
+                         stores require their own billing), GitHub Sponsors on Windows. -->
+                    <Label Text="{loc:Translate Settings_SupportHelp}" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding ShowTips}"
+                                         BindableLayout.ItemsSource="{Binding Tips}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TipButton">
+                                <Button Text="{Binding Text}" Style="{StaticResource SecondaryButton}"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SettingsViewModel}}, Path=BuyTipCommand}"
+                                        CommandParameter="{Binding ProductId}" />
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                    <Button Text="{loc:Translate Settings_Support}" Style="{StaticResource SecondaryButton}"
+                            IsVisible="{Binding ShowSponsors}" Command="{Binding OpenSponsorsCommand}" />
                 </VerticalStackLayout>
             </Border>
 

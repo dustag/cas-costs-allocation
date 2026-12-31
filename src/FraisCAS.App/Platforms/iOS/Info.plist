@@ -36,8 +36,6 @@
 		<string>de</string>
 		<string>it</string>
 	</array>
-	<key>NSContactsUsageDescription</key>
-	<string>Choisir les participants et chefs de course depuis vos contacts. / Teilnehmende aus Ihren Kontakten wählen. / Scegliere i partecipanti dai contatti.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Enregistrer l'image du décompte. / Abrechnungsbild speichern. / Salvare l'immagine del conteggio.</string>
 	<!-- Section files exported by Frais CAS (JSON): the app is offered in "Open in…" (see IncomingFile.cs).
@@ -60,6 +58,19 @@
 	<!-- The file is copied into the app's Inbox folder rather than opened in place. -->
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
+	<!-- Links to shared courses: the server's page opens fraiscas://j/<id>?t=…, since Universal Links need a paid
+	     Apple developer account (see ShareLinkHandler). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>ch.dustag.cascostsallocation.share</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fraiscas</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>

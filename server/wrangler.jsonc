@@ -1,0 +1,23 @@
+{
+  // Frais CAS online mode: shared courses on Cloudflare Workers + D1 (free plan).
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cas-costs-allocation",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "cas-costs-allocation",
+      // The "cas-costs-allocation" D1 database of the Cloudflare account.
+      "database_id": "daa6bc44-4510-4a3d-965a-56f832105b4a",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Daily clean-up of the courses unchanged for 90 days (03:17 UTC, off the hour to avoid the rush).
+  "triggers": { "crons": ["17 3 * * *"] },
+  "vars": {
+    // SHA-256 fingerprints of the certificates allowed to open the links (Android App Links), comma-separated:
+    // the upload key (sideloaded APKs) and the Google Play app signing key (to be added from the Play Console).
+    "ANDROID_CERT_FINGERPRINTS": "ED:CD:AA:99:53:3C:3F:03:27:92:51:FF:E9:2E:DC:44:30:A2:85:AA:A7:7E:BC:FC:1A:9F:73:70:0E:0C:7D:CD"
+  }
+}

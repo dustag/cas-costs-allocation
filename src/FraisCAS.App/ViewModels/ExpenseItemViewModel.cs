@@ -26,6 +26,7 @@ public partial class ExpenseItemViewModel : ObservableObject
     {
         Expense = expense;
         _owner = owner;
+        CanEdit = owner.CanEdit;
         _loading = true;
         // Backing fields are set directly so that no OnXxxChanged callback runs during construction.
         switch (expense)
@@ -63,6 +64,12 @@ public partial class ExpenseItemViewModel : ObservableObject
 
     /// <summary>Gets the edited expense.</summary>
     public Expense Expense { get; }
+
+    /// <summary>
+    /// Gets whether the course can be changed on this phone. Read when the item is built: the page rebuilds its items
+    /// when the edit right changes.
+    /// </summary>
+    public bool CanEdit { get; }
 
     /// <summary>Gets the kind of the expense.</summary>
     public ExpenseKind Kind => Expense.Kind;

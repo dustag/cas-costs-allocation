@@ -18,7 +18,7 @@
   <data name="Common_UnsavedChanges" xml:space="preserve"><value>Änderungen speichern?</value></data>
   <data name="Course_ChooseSection" xml:space="preserve"><value>Sektion wählen</value></data>
   <data name="Course_Date" xml:space="preserve"><value>Datum</value></data>
-  <data name="Course_InfoHeading" xml:space="preserve"><value>Tour / Kurs</value></data>
+  <data name="Course_InfoHeading" xml:space="preserve"><value>Die Tour</value></data>
   <data name="Course_Name" xml:space="preserve"><value>Name der Tour</value></data>
   <data name="Course_NamePlaceholder" xml:space="preserve"><value>z. B. Dent de Vaulion</value></data>
   <data name="Course_Notes" xml:space="preserve"><value>Bemerkungen</value></data>
@@ -69,7 +69,6 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="People_AddManual" xml:space="preserve"><value>+ Person erfassen</value></data>
   <data name="People_AlreadyThere" xml:space="preserve"><value>{0} ist bereits in der Liste.</value></data>
   <data name="People_ContactCompleted" xml:space="preserve"><value>Kontaktdaten von {0} ergänzt.</value></data>
-  <data name="People_ContactsDenied" xml:space="preserve"><value>Der Zugriff auf die Kontakte wurde verweigert. Sie können ihn in den Telefoneinstellungen erlauben.</value></data>
   <data name="People_ContactsUnavailable" xml:space="preserve"><value>Das Adressbuch ist auf diesem Gerät nicht verfügbar.</value></data>
   <data name="People_FromContacts" xml:space="preserve"><value>+ Aus Kontakten</value></data>
   <data name="People_HasCar" xml:space="preserve"><value>Auto</value></data>
@@ -107,13 +106,22 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Sections_Title" xml:space="preserve"><value>Sektionen</value></data>
   <data name="Settings_About" xml:space="preserve"><value>Über</value></data>
   <data name="Settings_AboutText" xml:space="preserve"><value>Frais CAS berechnet die Aufteilung der Tourenkosten: Autos, Übernachtungen und ÖV der Tourenleitung, Bergführer/in und weitere Kosten.</value></data>
-  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät.</value></data>
+  <data name="Settings_Disclaimer" xml:space="preserve"><value>Unabhängige App, weder herausgegeben noch unterstützt vom Schweizer Alpen-Club SAC oder seinen Sektionen. Die Beträge werden anhand der eingegebenen Parameter als Richtwerte berechnet: Prüfen Sie sie sowie das Reglement Ihrer Sektion, bevor Sie sie weitergeben. Die App wird „wie besehen“ und ohne jede Gewähr bereitgestellt; der Autor lehnt jede Haftung für Rechenfehler, getätigte Zahlungen oder Datenverluste ab. TWINT ist eine Marke der TWINT AG, die nicht mit dieser App verbunden ist. Ihre Daten bleiben auf Ihrem Gerät, ausser den Touren, die Sie im Online-Modus teilen; deren Namen und Kontaktdaten sind Ende-zu-Ende verschlüsselt.</value></data>
   <data name="Settings_Copyright" xml:space="preserve"><value>© 2026 Antoine Gardiol. Alle Rechte vorbehalten.</value></data>
   <data name="Settings_Feedback" xml:space="preserve"><value>Rückmeldungen</value></data>
   <data name="Settings_FeedbackHelp" xml:space="preserve"><value>Ein Problem, ein Rechenfehler oder das Reglement Ihrer Sektion, das übernommen werden soll? Eröffnen Sie ein Ticket auf GitHub (kostenloses Konto erforderlich).</value></data>
   <data name="Settings_ReportBug" xml:space="preserve"><value>Problem melden</value></data>
   <data name="Settings_RequestFeature" xml:space="preserve"><value>Anpassung anfragen</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
+  <data name="Settings_Support" xml:space="preserve"><value>Projekt unterstützen</value></data>
+  <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS ist kostenlos, ohne Werbung und ohne Konto. Wenn sie Ihnen nützt, hilft eine Spende, die Gebühren für die Veröffentlichung in den Stores zu bezahlen.</value></data>
+  <data name="Tip_Small" xml:space="preserve"><value>Ein Kaffee</value></data>
+  <data name="Tip_Medium" xml:space="preserve"><value>Ein Essen</value></data>
+  <data name="Tip_Large" xml:space="preserve"><value>Eine Hüttenübernachtung</value></data>
+  <data name="Tip_WithPrice" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Tip_Thanks" xml:space="preserve"><value>Vielen Dank für Ihre Unterstützung! Sie hilft, die Gebühren der Stores zu bezahlen.</value></data>
+  <data name="Tip_Pending" xml:space="preserve"><value>Die Zahlung wartet auf eine Bestätigung. Vielen Dank für Ihre Unterstützung!</value></data>
+  <data name="Tip_Unavailable" xml:space="preserve"><value>Die Zahlung ist auf diesem Gerät im Moment nicht verfügbar. Versuchen Sie es später erneut.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Sprache des Telefons</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>
@@ -184,8 +192,7 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco pro mitfahrende Person (CHF)</value></data>
   <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Pauschale pro Übernachtung Tourenleitung (CHF)</value></data>
   <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum Übernachtungen pro Tourenleiter/in und Tour (CHF)</value></data>
-  <data name="Course_Days" xml:space="preserve"><value>Anzahl Tage</value></data>
-  <data name="Course_Contribution" xml:space="preserve"><value>Technische Tour: Beitrag von {0} pro Teilnehmer/in und Tag</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Technische Tour: Beitrag von {0} pro Teilnehmer/in und Tag ({1} T.)</value></data>
   <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · Tourenleitung von der Sektion entschädigt (Übernachtung {1}, Beitrag {2}/Tag)</value></data>
   <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} Tag(e) × {2} Teilnehmende</value></data>
   <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} mitfahrende Person(en)</value></data>
@@ -269,4 +276,59 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Jede Zahlung hat ihre TWINT-Schaltfläche: der Betrag wird kopiert, dann öffnet sich die TWINT-App.</value></data>
   <data name="Tour_end_Title" xml:space="preserve"><value>Los geht's!</value></data>
   <data name="Tour_end_Text" xml:space="preserve"><value>Sie kennen das Wichtigste. Sie können diesen Rundgang jederzeit in den Einstellungen neu starten.</value></data>
+  <data name="Course_EndDate" xml:space="preserve"><value>Enddatum (optional)</value></data>
+  <data name="Course_ClearEndDate" xml:space="preserve"><value>Enddatum löschen</value></data>
+  <data name="Courses_Archive" xml:space="preserve"><value>Archiv</value></data>
+  <data name="Online_Title" xml:space="preserve"><value>Online-Modus</value></data>
+  <data name="Online_Help" xml:space="preserve"><value>Teilen Sie eine Tour mit den Teilnehmenden: Mit einem persönlichen QR-Code sieht sie jede Person auf ihrem Telefon. Nur die TL können sie ändern.</value></data>
+  <data name="Online_ConsentTitle" xml:space="preserve"><value>Online-Modus aktivieren?</value></data>
+  <data name="Online_ConsentText" xml:space="preserve"><value>Die Touren, die Sie teilen, werden auf einem Server von Cloudflare gespeichert.
+
+• Unverschlüsselt: nur Zahlen (Daten, Beträge, Kilometer) und die Rolle jeder Person (TL oder Teilnehmer/in), ohne Namen.
+• Ende-zu-Ende verschlüsselt: Namen, Telefonnummern, E-Mail-Adressen und Texte. Nur die Mitglieder der Tour können sie mit ihrem QR-Code lesen, weder der Server noch der Autor der App.
+
+Mit dem Teilen einer Tour bestätigen Sie, dass deren Teilnehmende einverstanden sind, dass ihre Kontaktdaten für die anderen Mitglieder sichtbar sind.
+
+Eine geteilte Tour wird nach 90 Tagen ohne Änderung vom Server gelöscht. Sie können den Online-Modus jederzeit deaktivieren.</value></data>
+  <data name="Online_ConsentAccept" xml:space="preserve"><value>Einverstanden</value></data>
+  <data name="Online_DisableTitle" xml:space="preserve"><value>Sie haben {0} Tour(en) online gestellt. Was soll auf dem Server geschehen?</value></data>
+  <data name="Online_DisableDelete" xml:space="preserve"><value>Vom Server löschen</value></data>
+  <data name="Online_DisableKeep" xml:space="preserve"><value>Den Teilnehmenden lassen</value></data>
+  <data name="Online_DeleteFailed" xml:space="preserve"><value>Der Server ist nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Schliessen</value></data>
+  <data name="People_Menu" xml:space="preserve"><value>Aktionen für die Person</value></data>
+  <data name="People_ShowQr" xml:space="preserve"><value>QR-Code</value></data>
+  <data name="People_NewQr" xml:space="preserve"><value>Neuer QR-Code</value></data>
+  <data name="People_NewQrConfirm" xml:space="preserve"><value>Der bisherige QR-Code von {0} funktioniert danach nicht mehr: Der neue muss gescannt werden.</value></data>
+  <data name="People_NewQrAccept" xml:space="preserve"><value>Neuer Code</value></data>
+  <data name="People_Call" xml:space="preserve"><value>Anrufen</value></data>
+  <data name="People_Sms" xml:space="preserve"><value>SMS senden</value></data>
+  <data name="People_Email" xml:space="preserve"><value>E-Mail schreiben</value></data>
+  <data name="People_ContactUnavailable" xml:space="preserve"><value>Auf diesem Gerät kann keine App diesen Kontakt öffnen.</value></data>
+  <data name="Qr_Title" xml:space="preserve"><value>QR-Code von {0}</value></data>
+  <data name="Qr_Editor" xml:space="preserve"><value>TL: kann die Tour ändern.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Kann die Tour und die Abrechnung ansehen, aber nicht ändern.</value></data>
+  <data name="Qr_Help" xml:space="preserve"><value>Mit der Kamera des Telefons scannen: Der Link öffnet Frais CAS oder, wenn die App fehlt, die Download-Seite. Dieser Code ist persönlich: Zeigen Sie ihn nur dieser Person.</value></data>
+  <data name="Qr_ShareLink" xml:space="preserve"><value>Link teilen</value></data>
+  <data name="Qr_ImageDescription" xml:space="preserve"><value>QR-Code des persönlichen Links</value></data>
+  <data name="Sync_ShareTitle" xml:space="preserve"><value>Tour online stellen</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Für die QR-Codes wird die Tour auf dem Server von Frais CAS gespeichert. Jede Person erhält einen persönlichen Code: Die TL können die Tour ändern, die anderen sie ansehen. Namen und Kontaktdaten bleiben verschlüsselt.</value></data>
+  <data name="Sync_ShareAccept" xml:space="preserve"><value>Online stellen</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Der Server ist nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Der Server hat den Vorgang abgelehnt. Versuchen Sie es später erneut.</value></data>
+  <data name="Sync_Revoked" xml:space="preserve"><value>Sie haben keinen Zugang mehr zu dieser geteilten Tour (Person entfernt oder neuer QR-Code). Die letzte Version bleibt auf diesem Telefon, schreibgeschützt.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Diese Tour ist nicht mehr auf dem Server (nach 90 Tagen ohne Änderung gelöscht). Sie bleibt auf diesem Telefon; zeigen Sie einen QR-Code an, um sie erneut zu teilen.</value></data>
+  <data name="Sync_LinkTitle" xml:space="preserve"><value>Geteilte Tour</value></data>
+  <data name="Sync_LinkInvalid" xml:space="preserve"><value>Dieser Link zu einer geteilten Tour ist ungültig.</value></data>
+  <data name="Sync_LinkExpired" xml:space="preserve"><value>Dieser Link ist nicht mehr gültig: Bitten Sie die TL um einen neuen QR-Code.</value></data>
+  <data name="Sync_StatusShared" xml:space="preserve"><value>Geteilte Tour</value></data>
+  <data name="Sync_StatusReader" xml:space="preserve"><value>Geteilte Tour, nur lesen</value></data>
+  <data name="Sync_StatusAt" xml:space="preserve"><value>synchronisiert um {0}</value></data>
+  <data name="Sync_StatusPending" xml:space="preserve"><value>Änderungen noch nicht gesendet</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>offline</value></data>
+  <data name="Sync_StatusModeOff" xml:space="preserve"><value>Online-Modus ausgeschaltet</value></data>
+  <data name="Sync_StatusDetached" xml:space="preserve"><value>Lokale Kopie: Sie haben keinen Zugang mehr zur geteilten Tour.</value></data>
+  <data name="Courses_SharedChip" xml:space="preserve"><value>Geteilt</value></data>
+  <data name="Courses_ReaderChip" xml:space="preserve"><value>Nur lesen</value></data>
+  <data name="Courses_DetachedChip" xml:space="preserve"><value>Lokale Kopie</value></data>
 </root>

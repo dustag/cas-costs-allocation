@@ -4,6 +4,8 @@
 # - android: release APK to sideload and AAB for Google Play, signed with the upload key stored in the
 #            repository secrets (debug key when the secrets are missing, e.g. pull requests from forks).
 # - ios:     compiles the iOS code on Windows (no Mac, no Apple account); not a full iOS build yet.
+# - server:  type check and tests of the online-mode server (server/, Cloudflare Workers + D1); on master, applies
+#            the D1 migrations and deploys it when the Cloudflare secrets are set.
 name: Build
 
 on:
@@ -33,6 +35,34 @@ jobs:
           dotnet-version: ${{ env.DOTNET_VERSION }}
       - name: Run unit tests
         run: dotnet test tests/FraisCAS.Core.Tests
+
+  server:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Run tests
+        run: npm test
+      # Deploys only from master, and only once the Cloudflare account is set up (secrets present).
+      - name: Apply database migrations
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler d1 migrations apply DB --remote
+      - name: Deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master' && env.CLOUDFLARE_API_TOKEN != ''
+        run: npx wrangler deploy
 
   windows:
     needs: test

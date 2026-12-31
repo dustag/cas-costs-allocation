@@ -16,10 +16,18 @@ public partial class CourseEditPage : ContentPage
         BindingContext = _vm = vm;
     }
 
-    /// <summary>Saves the course automatically when leaving the page.</summary>
+    /// <summary>Starts the synchronisation of a shared course while the page is visible.</summary>
+    protected override void OnAppearing()
+    {
+        base.OnAppearing();
+        _vm.OnAppearing();
+    }
+
+    /// <summary>Saves the course automatically when leaving the page and stops its synchronisation.</summary>
     protected override async void OnDisappearing()
     {
         base.OnDisappearing();
+        _vm.OnDisappearing();
         try
         {
             await _vm.SaveAsync(); // auto-save when leaving the page

@@ -1,4 +1,5 @@
 using Foundation;
+using FraisCAS.Services;
 using UIKit;
 
 namespace FraisCAS;
@@ -17,5 +18,15 @@ public class AppDelegate : MauiUIApplicationDelegate
     /// <param name="options">The options of the request.</param>
     /// <returns>true if the URL was handled.</returns>
     public override bool OpenUrl(UIApplication application, NSUrl url, NSDictionary options) =>
-        IncomingFile.Handle(url) || base.OpenUrl(application, url, options);
+        HandleShareLink(url) || IncomingFile.Handle(url) || base.OpenUrl(application, url, options);
+
+    /// <summary>Hands a link to a shared course (fraiscas://j/…) to <see cref="ShareLinkHandler"/>.</summary>
+    /// <param name="url">The URL the app was opened with.</param>
+    /// <returns>true if the URL was a link to a shared course.</returns>
+    private static bool HandleShareLink(NSUrl url)
+    {
+        if (url.AbsoluteString is not { } text || !ShareLinkHandler.IsShareLink(text)) return false;
+        IPlatformApplication.Current?.Services.GetService<ShareLinkHandler>()?.Receive(text);
+        return true;
+    }
 }

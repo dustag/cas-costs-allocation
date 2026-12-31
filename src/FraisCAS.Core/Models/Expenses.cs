@@ -49,6 +49,9 @@ public abstract class Expense
     /// <summary>Gets or sets the unique identifier of the expense.</summary>
     public Guid Id { get; set; } = Guid.NewGuid();
 
+    /// <summary>Gets or sets the number of the expense in a shared course (unique within the course only), or null.</summary>
+    public int? ShareId { get; set; }
+
     /// <summary>Gets or sets the person who advanced the money and must be reimbursed.</summary>
     public Guid? PayerId { get; set; }
 

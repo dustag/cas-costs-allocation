@@ -41,6 +41,9 @@ pas par l'auteur.
 de téléphone et l'adresse e-mail du contact que vous choisissez sont copiés dans la course. L'application ne lit pas
 le reste de votre carnet d'adresses.
 
+**Pourboires.** Sur Android et iOS, les pourboires de Réglages › Commentaires sont payés par Google Play ou l'App Store,
+selon leurs propres conditions. L'application ne reçoit ni ne conserve aucune donnée de paiement.
+
 **Partage et paiement.** Quand vous partagez un décompte (image, WhatsApp, e-mail, SMS), il est transmis à
 l'application que vous choisissez, qui applique sa propre politique de confidentialité. Pour TWINT, le montant est
 copié dans le presse-papiers et l'application TWINT est ouverte : l'application ne transmet rien à TWINT.
@@ -94,6 +97,9 @@ Autor.
 **Kontakte.** Die Schaltfläche «Aus Kontakten» öffnet die Kontaktauswahl des Telefons. Nur Name, Telefonnummer und
 E-Mail-Adresse des gewählten Kontakts werden in die Tour übernommen. Die App liest Ihr übriges Adressbuch nicht.
 
+**Trinkgelder.** Unter Android und iOS werden die Trinkgelder unter Einstellungen › Rückmeldungen über Google Play
+oder den App Store bezahlt, nach deren eigenen Bedingungen. Die App erhält und speichert keine Zahlungsdaten.
+
 **Teilen und Bezahlen.** Wenn Sie eine Abrechnung teilen (Bild, WhatsApp, E-Mail, SMS), wird sie an die von Ihnen
 gewählte App übergeben, für die deren eigene Datenschutzerklärung gilt. Für TWINT wird der Betrag in die
 Zwischenablage kopiert und die TWINT-App geöffnet: Die App übermittelt nichts an TWINT.
@@ -145,6 +151,9 @@ vostro account Google, secondo le vostre impostazioni. Questo backup è gestito 
 **Contatti.** Il pulsante «Dai contatti» apre la selezione dei contatti del telefono. Vengono copiati nella gita solo
 il nome, il numero di telefono e l'indirizzo e-mail del contatto scelto. L'app non legge il resto della rubrica.
 
+**Mance.** Su Android e iOS, le mance di Impostazioni › Commenti sono pagate tramite Google Play o l'App Store,
+secondo le loro condizioni. L'app non riceve né conserva alcun dato di pagamento.
+
 **Condivisione e pagamento.** Quando condividete un conteggio (immagine, WhatsApp, e-mail, SMS), viene trasmesso
 all'app che scegliete, che applica la propria informativa sulla privacy. Per TWINT, l'importo viene copiato negli
 appunti e si apre l'app TWINT: l'app non trasmette nulla a TWINT.
@@ -193,6 +202,9 @@ Google account, depending on your settings. That backup is managed by Google, no
 
 **Contacts.** The "From contacts" button opens the phone's contact picker. Only the name, phone number and e-mail
 address of the contact you choose are copied into the tour. The app does not read the rest of your address book.
+
+**Tips.** On Android and iOS, the tips in Settings › Feedback are paid through Google Play or the App Store, under
+their own terms. The app neither receives nor keeps any payment data.
 
 **Sharing and payment.** When you share a settlement (image, WhatsApp, e-mail, SMS), it is handed to the app you
 choose, whose own privacy policy applies. For TWINT, the amount is copied to the clipboard and the TWINT app is

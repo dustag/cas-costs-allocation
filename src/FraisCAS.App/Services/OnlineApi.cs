@@ -44,11 +44,11 @@ public sealed class OnlineException(OnlineFailure failure, string message, Excep
 public sealed class OnlineApi
 {
     /// <summary>
-    /// Host name of the server: the free workers.dev address of the "fraiscas" Worker. The links shared by QR code point
-    /// to it too, and the Android App Links filter of <c>MainActivity</c> matches it (hence a constant).
+    /// Host name of the server: the free workers.dev address of the "cas-costs-allocation" Worker. The links shared
+    /// by QR code point to it too, and the Android App Links filter of <c>MainActivity</c> matches it (hence a
+    /// constant).
     /// </summary>
-    /// <remarks>Set to the real subdomain once the Cloudflare account exists.</remarks>
-    public const string Host = "fraiscas.example.workers.dev";
+    public const string Host = "cas-costs-allocation.dustag.workers.dev";
 
     /// <summary>Address of the server.</summary>
     public static readonly Uri BaseUri = DebugServer() ?? new($"https://{Host}/");

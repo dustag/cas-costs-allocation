@@ -8,8 +8,8 @@
     {
       "binding": "DB",
       "database_name": "cas-costs-allocation",
-      // Set when the database is created ("wrangler d1 create cas-costs-allocation").
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // The "cas-costs-allocation" D1 database of the Cloudflare account.
+      "database_id": "daa6bc44-4510-4a3d-965a-56f832105b4a",
       "migrations_dir": "migrations"
     }
   ],

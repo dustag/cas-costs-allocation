@@ -17,6 +17,7 @@ public partial class PersonItemViewModel : ObservableObject
     {
         Person = person;
         _owner = owner;
+        CanEdit = owner.CanEdit;
         // Backing fields are set directly so that no change callback runs during construction.
         name = person.Name;
         isLeader = person.IsLeader;
@@ -25,6 +26,12 @@ public partial class PersonItemViewModel : ObservableObject
 
     /// <summary>Gets the person model.</summary>
     public Person Person { get; }
+
+    /// <summary>
+    /// Gets whether the course can be changed on this phone. Read when the item is built: the page rebuilds its items
+    /// when the edit right changes.
+    /// </summary>
+    public bool CanEdit { get; }
 
     /// <summary>Display name of the person.</summary>
     [ObservableProperty] private string name;

@@ -44,11 +44,28 @@ public sealed class OnlineException(OnlineFailure failure, string message, Excep
 public sealed class OnlineApi
 {
     /// <summary>
-    /// Address of the server: the free workers.dev address of the "fraiscas" Worker. The links shared by QR code point
-    /// to it too.
+    /// Host name of the server: the free workers.dev address of the "fraiscas" Worker. The links shared by QR code point
+    /// to it too, and the Android App Links filter of <c>MainActivity</c> matches it (hence a constant).
     /// </summary>
     /// <remarks>Set to the real subdomain once the Cloudflare account exists.</remarks>
-    public static readonly Uri BaseUri = new("https://fraiscas.example.workers.dev/");
+    public const string Host = "fraiscas.example.workers.dev";
+
+    /// <summary>Address of the server.</summary>
+    public static readonly Uri BaseUri = DebugServer() ?? new($"https://{Host}/");
+
+    /// <summary>
+    /// Debug builds only: the address of a local server (<c>wrangler dev</c>) from the "debugServer" preference, e.g.
+    /// "http://10.0.2.2:8787/" from the Android emulator.
+    /// </summary>
+    /// <returns>The address, or null to use the real server.</returns>
+    private static Uri? DebugServer()
+    {
+#if DEBUG
+        return Uri.TryCreate(Preferences.Default.Get("debugServer", ""), UriKind.Absolute, out var uri) ? uri : null;
+#else
+        return null;
+#endif
+    }
 
     /// <summary>The HTTP client, with a short timeout: a phone in the mountains should fail fast and retry later.</summary>
     private readonly HttpClient _http = new() { BaseAddress = BaseUri, Timeout = TimeSpan.FromSeconds(15) };
@@ -136,15 +153,6 @@ public sealed class OnlineApi
         using var response = await SendAsync(request);
     }
 
-    /// <summary>Builds the link of a person: opens the course in the app, or the page of the server without the app.</summary>
-    /// <param name="serverId">The server id of the course.</param>
-    /// <param name="token">The person's token.</param>
-    /// <param name="key">The key of the private blob.</param>
-    /// <param name="editorKey">The key of the editor blob, for a CdC link; null for a participant.</param>
-    /// <returns>The link. The token and keys are in the fragment, which browsers never send to the server.</returns>
-    public static string BuildLink(long serverId, string token, string key, string? editorKey) =>
-        $"{BaseUri}j/{serverId}#t={token}&k={key}" + (editorKey is null ? "" : $"&e={editorKey}");
-
     /// <summary>Converts the token table into the list of hashes the server stores.</summary>
     /// <param name="personTokens">The token of each person, by share number.</param>
     /// <returns>The person numbers and token hashes.</returns>
@@ -220,8 +228,19 @@ public sealed class OnlineApi
     /// <summary>Converts a course response.</summary>
     /// <param name="r">The response body.</param>
     /// <returns>The course.</returns>
-    private static RemoteCourse ToRemote(CourseResponse r) => new(r.Revision, r.Document, r.PrivateBlob, r.EditorBlob,
-        r.Role switch { "owner" => ShareRole.Owner, "editor" => ShareRole.Editor, _ => ShareRole.Reader }, r.PersonId);
+    /// <remarks>
+    /// The document is parsed again from its raw text: read through the case-insensitive web options, a polymorphic
+    /// expense (discriminator "kind" next to the property "Kind") would look like a duplicate key.
+    /// </remarks>
+    /// <exception cref="OnlineException">The document is not a JSON object.</exception>
+    private static RemoteCourse ToRemote(CourseResponse r)
+    {
+        var document = r.Document.ValueKind == JsonValueKind.Object
+            ? JsonNode.Parse(r.Document.GetRawText())!.AsObject()
+            : throw new OnlineException(OnlineFailure.Error, "The shared document is not an object.");
+        return new(r.Revision, document, r.PrivateBlob, r.EditorBlob,
+            r.Role switch { "owner" => ShareRole.Owner, "editor" => ShareRole.Editor, _ => ShareRole.Reader }, r.PersonId);
+    }
 
     /// <summary>Body of POST /courses.</summary>
     /// <param name="Id">The server id.</param>
@@ -239,5 +258,5 @@ public sealed class OnlineApi
     /// <param name="EditorBlob">The encrypted tokens, or null.</param>
     /// <param name="Role">"owner", "editor" or "reader".</param>
     /// <param name="PersonId">The caller's share number, or null.</param>
-    private sealed record CourseResponse(long Revision, JsonObject Document, string PrivateBlob, string? EditorBlob, string Role, int? PersonId);
+    private sealed record CourseResponse(long Revision, JsonElement Document, string PrivateBlob, string? EditorBlob, string Role, int? PersonId);
 }

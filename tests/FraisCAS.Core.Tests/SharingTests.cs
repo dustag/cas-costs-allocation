@@ -264,4 +264,64 @@ public class SharingTests
         Assert.Equal("Neuchâtel", merged.SectionName);
         Assert.Equal(0.7m, merged.Parameters.RatePerKm);
     }
+
+    /// <summary>The canonical form ignores the local-only properties and round-trips the shared content.</summary>
+    [Fact]
+    public void Canonical_IgnoresLocalStateAndRoundTrips()
+    {
+        var course = Sample();
+        var before = SharedCourseMapper.Canonical(course);
+
+        course.UpdatedAt = course.UpdatedAt.AddHours(1);
+        course.Sharing = new CourseSharing { ServerId = 42, Revision = 7 };
+        Assert.Equal(before, SharedCourseMapper.Canonical(course));
+
+        Assert.Equal(before, SharedCourseMapper.Canonical(SharedCourseMapper.FromCanonical(before)));
+        course.Title = "Other";
+        Assert.NotEqual(before, SharedCourseMapper.Canonical(course));
+    }
+
+    /// <summary>A CdC link and a participant link are rebuilt from their https form.</summary>
+    [Fact]
+    public void ShareLink_RoundTripsHttps()
+    {
+        var baseUri = new Uri("https://fraiscas.example.workers.dev/");
+        var cdc = new ShareLink(9007199254740991, CourseCrypto.NewToken(), CourseCrypto.NewKey(), CourseCrypto.NewKey());
+        var reader = cdc with { EditorKey = null };
+
+        Assert.True(ShareLink.TryParse(cdc.ToUri(baseUri), out var parsedCdc));
+        Assert.Equal(cdc, parsedCdc);
+        Assert.True(ShareLink.TryParse(reader.ToUri(baseUri), out var parsedReader));
+        Assert.Equal(reader, parsedReader);
+    }
+
+    /// <summary>The custom-scheme form forwarded by the server's page is read too, with a query or a fragment.</summary>
+    /// <param name="url">The link.</param>
+    [Theory]
+    [InlineData("fraiscas://j/123?t=abc_DEF-1&k=key&e=ed")]
+    [InlineData("fraiscas://j/123#t=abc_DEF-1&k=key&e=ed")]
+    public void ShareLink_ParsesAppScheme(string url)
+    {
+        Assert.True(ShareLink.TryParse(url, out var link));
+        Assert.Equal(new ShareLink(123, "abc_DEF-1", "key", "ed"), link);
+    }
+
+    /// <summary>Incomplete or foreign links are refused.</summary>
+    /// <param name="url">The link.</param>
+    [Theory]
+    [InlineData(null)]
+    [InlineData("not a link")]
+    [InlineData("https://example.com/j/12#k=key")]               // no token
+    [InlineData("https://example.com/j/12#t=tok")]               // no key
+    [InlineData("https://example.com/x/12#t=tok&k=key")]         // other path
+    [InlineData("https://example.com/j/abc#t=tok&k=key")]        // id not a number
+    [InlineData("https://example.com/j/12345678901234567#t=tok&k=key")] // id over 53 bits
+    [InlineData("http://example.com/j/12#t=tok&k=key")]          // not https
+    [InlineData("fraiscas://other/12?t=tok&k=key")]
+    [InlineData("https://example.com/j/12#t=to%20k&k=key")]      // not base64url
+    public void ShareLink_RefusesInvalidLinks(string? url)
+    {
+        Assert.False(ShareLink.TryParse(url, out var link));
+        Assert.Null(link);
+    }
 }

@@ -53,6 +53,10 @@
                                 <Label Text="{Binding Title}" FontFamily="HindSemiBold" FontSize="17" LineBreakMode="TailTruncation" />
                                 <Label Text="{Binding DateText}" Style="{StaticResource Muted}" />
                                 <Label Text="{Binding Subtitle}" Style="{StaticResource Muted}" />
+                                <!-- Shared through the online mode: "Partagée", "Lecture seule" or "Copie locale". -->
+                                <Border Style="{StaticResource Chip}" IsVisible="{Binding IsShared}" HorizontalOptions="Start" Margin="0,2,0,0">
+                                    <Label Text="{Binding SharedText}" TextColor="White" FontSize="11" FontFamily="HindSemiBold" />
+                                </Border>
                             </VerticalStackLayout>
                             <Label Grid.Column="2" Text="{Binding TotalText}" Style="{StaticResource Amount}" VerticalOptions="Center" />
                             <Button Grid.Column="3" Text="⋮" Style="{StaticResource IconButton}" VerticalOptions="Center"

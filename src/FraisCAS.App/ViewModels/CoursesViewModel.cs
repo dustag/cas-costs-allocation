@@ -24,6 +24,18 @@ public sealed class CourseSummary(Course course)
     /// <summary>Gets the section name and the number of people.</summary>
     public string Subtitle => T("Courses_Subtitle", Course.SectionName, Course.People.Count);
 
+    /// <summary>Gets the sharing chip of a shared course ("Partagée", "Lecture seule"), or empty.</summary>
+    public string SharedText => Course.Sharing switch
+    {
+        null => "",
+        { Detached: true } => T("Courses_DetachedChip"),
+        _ when !SyncService.CanEdit(Course) => T("Courses_ReaderChip"),
+        _ => T("Courses_SharedChip"),
+    };
+
+    /// <summary>Gets whether the course is shared (shows <see cref="SharedText"/>).</summary>
+    public bool IsShared => Course.Sharing is not null;
+
     /// <summary>Gets the formatted total of the expenses.</summary>
     public string TotalText => Money.Format(SettlementCalculator.Compute(Course).Total);
 }
@@ -43,7 +55,8 @@ public sealed class CourseGroup(string title, IEnumerable<CourseSummary> items) 
 /// <summary>List of saved courses, with creation, duplication and deletion.</summary>
 /// <param name="courses">The course store.</param>
 /// <param name="sections">The section store, used to apply the default section to new courses.</param>
-public partial class CoursesViewModel(CourseStore courses, SectionStore sections) : ObservableObject
+/// <param name="sync">The synchronisation of shared courses.</param>
+public partial class CoursesViewModel(CourseStore courses, SectionStore sections, SyncService sync) : ObservableObject
 {
     /// <summary>
     /// Gets the courses in two groups: the upcoming and current ones, the next first, then the archive (courses whose
@@ -75,6 +88,23 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
             if (group.Count > 0) Courses.Add(group);
         }
         IsEmpty = Courses.Count == 0;
+
+        // Changes made while offline are sent once the list shows again (back from a course, app reopened).
+        _ = SendPendingAsync();
+    }
+
+    /// <summary>Sends the pending changes of shared courses in the background.</summary>
+    /// <returns>A task that completes when every course was tried; errors are logged, never thrown.</returns>
+    private async Task SendPendingAsync()
+    {
+        try
+        {
+            await sync.PushPendingAsync();
+        }
+        catch (Exception ex)
+        {
+            MauiProgram.LogCrash(ex); // fire-and-forget: must not close the app
+        }
     }
 
     /// <summary>Creates a course with the default section and opens it.</summary>
@@ -119,6 +149,10 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
             copy.EndDate = copy.EndDate is null ? null : DateTime.Today.AddDays(item.Course.Days - 1);
             copy.Date = DateTime.Today;
             copy.CreatedAt = DateTime.Now;
+            // The copy is a new course of this phone: it is shared again, with new codes, only if asked.
+            copy.Sharing = null;
+            foreach (var p in copy.People) p.ShareId = null;
+            foreach (var e in copy.Expenses) e.ShareId = null;
             await courses.SaveAsync(copy);
             await Shell.Current.GoToAsync($"course?id={copy.Id}");
         }
@@ -126,6 +160,8 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
                  await Dialogs.ConfirmAsync(T("Common_Delete"), T("Courses_DeleteConfirm", item.Title), T("Common_Delete")))
         {
             await courses.DeleteAsync(item.Course.Id);
+            // A course this phone put online also leaves the server (best effort, see SyncService.ForgetAsync).
+            await sync.ForgetAsync(item.Course);
             if (Courses.FirstOrDefault(g => g.Contains(item)) is { } group)
             {
                 group.Remove(item);

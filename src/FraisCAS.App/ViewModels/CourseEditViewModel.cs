@@ -13,8 +13,11 @@ namespace FraisCAS.ViewModels;
 /// <param name="courses">The course store.</param>
 /// <param name="sectionStore">The section store, used to list the sections to choose from.</param>
 /// <param name="contacts">The service picking people from the address book.</param>
-public partial class CourseEditViewModel(CourseStore courses, SectionStore sectionStore, ContactPickerService contacts)
-    : ObservableObject, IQueryAttributable
+/// <param name="online">The online mode switch, which shows or hides the sharing menus.</param>
+/// <param name="sync">The synchronisation of shared courses.</param>
+public partial class CourseEditViewModel(CourseStore courses, SectionStore sectionStore, ContactPickerService contacts,
+    OnlineService online, SyncService sync)
+    : ObservableObject, IQueryAttributable, ISyncHost
 {
     /// <summary>The course being edited (model updated live by the bindings).</summary>
     private Course _course = new();
@@ -94,6 +97,27 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>Caption of the contribution checkbox, with the section's amount per day.</summary>
     [ObservableProperty] private string contributionText = "";
 
+    /// <summary>Whether this phone may change the course (always, unless it is a shared course read with a participant link).</summary>
+    [ObservableProperty] private bool canEdit = true;
+
+    /// <summary>Whether the course is shared through the online mode.</summary>
+    [ObservableProperty] private bool isShared;
+
+    /// <summary>Whether the people rows show the ⋮ menu (QR codes): online mode on and course editable.</summary>
+    [ObservableProperty] private bool showShareMenu;
+
+    /// <summary>Whether the people rows show the ✕ button: course editable without the ⋮ menu, which holds "Delete".</summary>
+    [ObservableProperty] private bool showRemoveButtons = true;
+
+    /// <summary>Sharing and synchronisation status of a shared course (e.g. "Course partagée · synchronisée à 14:32").</summary>
+    [ObservableProperty] private string syncStatusText = "";
+
+    /// <summary>Whether the pull-to-refresh indicator is shown.</summary>
+    [ObservableProperty] private bool isRefreshing;
+
+    /// <summary>Gets the course as currently edited (see <see cref="ISyncHost"/>).</summary>
+    public Course Course => _course;
+
     /// <summary>Receives the Shell navigation parameters and loads the course given by "id".</summary>
     /// <param name="query">The navigation query parameters.</param>
     /// <remarks>async void is required by the <see cref="IQueryAttributable"/> signature.</remarks>
@@ -122,11 +146,20 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <returns>A task that completes when the course is loaded and the totals are computed.</returns>
     private async Task LoadAsync(Guid id)
     {
-        _loading = true;
-        _course = await courses.GetAsync(id) ?? new Course { Id = id };
-
+        var course = await courses.GetAsync(id) ?? new Course { Id = id };
         Sections.Clear();
         foreach (var s in await sectionStore.GetAllAsync()) Sections.Add(s);
+        Fill(course);
+    }
+
+    /// <summary>Shows a course: copies its values to the properties and rebuilds the lists.</summary>
+    /// <param name="course">The course.</param>
+    private void Fill(Course course)
+    {
+        _loading = true;
+        _course = course;
+        // Before the items are built: they read the edit right of the course.
+        UpdateSharingState();
 
         Title = _course.Title;
         Date = _course.Date;
@@ -157,6 +190,170 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
         _loading = false;
         Recalculate();
+    }
+
+    // ----- Shared course -----
+
+    /// <summary>Starts the synchronisation of a shared course while its page is visible.</summary>
+    public void OnAppearing()
+    {
+        online.ModeChanged += OnOnlineModeChanged;
+        sync.StateChanged += OnSyncStateChanged;
+        UpdateSharingState();
+        sync.Attach(this);
+    }
+
+    /// <summary>Stops the synchronisation when the page is left.</summary>
+    public void OnDisappearing()
+    {
+        online.ModeChanged -= OnOnlineModeChanged;
+        sync.StateChanged -= OnSyncStateChanged;
+        sync.Detach(this);
+    }
+
+    /// <summary>Shows or hides the sharing menus when the online mode is switched in the settings.</summary>
+    /// <param name="sender">The online service.</param>
+    /// <param name="e">The event data.</param>
+    private void OnOnlineModeChanged(object? sender, EventArgs e) => UpdateSharingState();
+
+    /// <summary>Updates the status line, and the whole page when the edit right changed (role changed on the server).</summary>
+    /// <param name="sender">The synchronisation service.</param>
+    /// <param name="id">The course whose state changed.</param>
+    private void OnSyncStateChanged(object? sender, Guid id)
+    {
+        if (id != _course.Id) return;
+        // The items read the edit right when they are built: rebuild them when it changed.
+        if (CanEdit != SyncService.CanEdit(_course)) Fill(_course);
+        else UpdateSharingState();
+    }
+
+    /// <summary>Computes the edit right, the visibility of the menus and the status line from the sharing state.</summary>
+    private void UpdateSharingState()
+    {
+        CanEdit = SyncService.CanEdit(_course);
+        IsShared = _course.Sharing is not null;
+        ShowShareMenu = CanEdit && online.IsEnabled;
+        ShowRemoveButtons = CanEdit && !ShowShareMenu;
+        SyncStatusText = StatusText();
+    }
+
+    /// <summary>Builds the status line of a shared course.</summary>
+    /// <returns>The text, or empty for a course of this phone only.</returns>
+    private string StatusText()
+    {
+        if (_course.Sharing is not { } s) return "";
+        if (s.Detached) return T("Sync_StatusDetached");
+        var role = T(CanEdit ? "Sync_StatusShared" : "Sync_StatusReader");
+        var pending = SyncService.HasUnsentChanges(_course);
+        var state = !online.IsEnabled ? T("Sync_StatusModeOff")
+            : sync.GetState(_course.Id) == SyncState.Offline ? T(pending ? "Sync_StatusPending" : "Sync_StatusOffline")
+            : pending ? T("Sync_StatusPending")
+            : s.LastSync is { } at ? T("Sync_StatusAt", at.ToString("t", Instance.Culture))
+            : "";
+        return state.Length == 0 ? role : $"{role} · {state}";
+    }
+
+    /// <summary>Writes the pending changes to the course file (see <see cref="ISyncHost"/>).</summary>
+    /// <returns>A task that completes when the course is saved.</returns>
+    public async Task FlushAsync()
+    {
+        _pendingSave?.Cancel();
+        await SaveAsync();
+    }
+
+    /// <summary>Shows the version of the course received from the server (see <see cref="ISyncHost"/>).</summary>
+    /// <param name="course">The new version.</param>
+    public void Reload(Course course)
+    {
+        _pendingSave?.Cancel(); // the received version is already saved
+        Fill(course);
+    }
+
+    /// <summary>Fetches the changes of the other members now (pull-to-refresh).</summary>
+    /// <returns>A task that completes when the exchange is over.</returns>
+    [RelayCommand]
+    private async Task RefreshAsync()
+    {
+        try
+        {
+            await sync.RefreshAsync();
+        }
+        finally
+        {
+            IsRefreshing = false;
+        }
+    }
+
+    /// <summary>Shows the actions of a person of an online course: QR code, new QR code, delete.</summary>
+    /// <param name="person">The person.</param>
+    /// <returns>A task that completes when the chosen action is done.</returns>
+    [RelayCommand]
+    private async Task PersonMenuAsync(PersonItemViewModel person)
+    {
+        string qr = T("People_ShowQr"), renew = T("People_NewQr"), delete = T("Common_Delete");
+        var hasLink = person.Person.ShareId is { } id && _course.Sharing?.PersonTokens.ContainsKey(id) == true;
+        var choice = await Dialogs.ChooseAsync(person.Name, delete, hasLink ? [qr, renew] : [qr]);
+        if (choice == qr) await ShowQrAsync(person, renew: false);
+        else if (choice == renew) await ShowQrAsync(person, renew: true);
+        else if (choice == delete) await RemovePersonAsync(person);
+    }
+
+    /// <summary>
+    /// Shows the QR code of a person, putting the course online first (after confirmation) when it is not shared yet.
+    /// </summary>
+    /// <param name="person">The person.</param>
+    /// <param name="renew">true to replace the person's link: their previous code stops working.</param>
+    /// <returns>A task that completes when the QR page is shown or the user was told why not.</returns>
+    private async Task ShowQrAsync(PersonItemViewModel person, bool renew)
+    {
+        if (_course.Sharing is null &&
+            !await Dialogs.ConfirmAsync(T("Sync_ShareTitle"), T("Sync_ShareText"), T("Sync_ShareAccept")))
+            return;
+        if (renew && !await Dialogs.ConfirmAsync(T("People_NewQr"), T("People_NewQrConfirm", person.Name), T("People_NewQrAccept")))
+            return;
+
+        Core.Sharing.ShareLink? link;
+        try
+        {
+            link = renew ? await sync.RenewLinkAsync(_course, person.Person.Id) : await sync.GetLinkAsync(_course, person.Person.Id);
+        }
+        catch (OnlineException ex)
+        {
+            if (ex.Failure != OnlineFailure.Revoked) // revoked: the synchronisation already told the user
+                await Dialogs.AlertAsync(T("People_ShowQr"), T(ex.Failure == OnlineFailure.Offline ? "Sync_Offline" : "Sync_Failed"));
+            return;
+        }
+        if (link is null) return;
+        // The course may have been reloaded (merge): look the person up again for the current CdC flag.
+        var current = _course.People.FirstOrDefault(p => p.Id == person.Person.Id) ?? person.Person;
+        await ShareQrPage.ShowAsync(current.Name, current.IsLeader, link.ToUri(OnlineApi.BaseUri));
+    }
+
+    /// <summary>Offers to call, text or e-mail a person (read-only course: tapping a person does not edit them).</summary>
+    /// <param name="person">The person.</param>
+    /// <returns>A task that completes when the chosen app is open or the user cancelled.</returns>
+    private async Task ContactPersonAsync(PersonItemViewModel person)
+    {
+        string? phone = person.Person.Phone, email = person.Person.Email;
+        string call = T("People_Call"), sms = T("People_Sms"), mail = T("People_Email");
+        var options = new List<string>();
+        if (!string.IsNullOrWhiteSpace(phone)) { options.Add(call); options.Add(sms); }
+        if (!string.IsNullOrWhiteSpace(email)) options.Add(mail);
+        if (options.Count == 0) return;
+
+        var choice = await Dialogs.ChooseAsync(person.Name, null, options.ToArray());
+        try
+        {
+            if (choice == call) PhoneDialer.Default.Open(phone!);
+            else if (choice == sms) await Sms.Default.ComposeAsync(new SmsMessage("", phone!));
+            else if (choice == mail) await Email.Default.ComposeAsync(new EmailMessage { To = [email!] });
+        }
+        catch (Exception ex) when (ex is FeatureNotSupportedException or NotImplementedException or NotSupportedException or ArgumentException)
+        {
+            // No phone or mail app (tablet, emulator): nothing to open.
+            MauiProgram.LogCrash(ex);
+            await Dialogs.AlertAsync(person.Name, T("People_ContactUnavailable"));
+        }
     }
 
     // ----- Details -----
@@ -305,12 +502,17 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
-    /// <summary>Opens the person form to change a person's name, phone and e-mail.</summary>
+    /// <summary>Opens the person form to change a person's name, phone and e-mail; on a read-only course, offers to contact them.</summary>
     /// <param name="person">The person to edit.</param>
     /// <returns>A task that completes when the form is closed.</returns>
     [RelayCommand]
     private async Task EditPersonAsync(PersonItemViewModel person)
     {
+        if (!CanEdit)
+        {
+            await ContactPersonAsync(person);
+            return;
+        }
         var form = await PersonEditPage.ShowAsync(T("People_Rename"), person.Name, person.Person.Phone, person.Person.Email);
         if (form is null) return;
         person.Name = form.Name;
@@ -481,11 +683,12 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         }
     }
 
-    /// <summary>Saves the course (ignored while loading).</summary>
+    /// <summary>Saves the course (ignored while loading and for a read-only course) and schedules its sending when it is shared.</summary>
     /// <returns>A task that completes when the course is saved.</returns>
     public async Task SaveAsync()
     {
-        if (_loading) return;
+        // A reader cannot change the course: its file only changes with the versions received.
+        if (_loading || !CanEdit) return;
         await _saveLock.WaitAsync();
         try
         {
@@ -497,6 +700,9 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             _saveLock.Release();
         }
+        // A CdC's change to a shared course is sent to the others shortly after.
+        sync.SchedulePush(_course);
+        SyncStatusText = StatusText();
     }
 
     /// <summary>Saves the course and navigates to its settlement.</summary>

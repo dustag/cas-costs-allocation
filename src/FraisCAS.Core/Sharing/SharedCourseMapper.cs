@@ -75,6 +75,26 @@ public static class SharedCourseMapper
         return new SharedPayload(doc, privateBlob, editorBlob);
     }
 
+    /// <summary>
+    /// Serializes the shared content of a course, without its local-only properties: two courses with the same
+    /// canonical form look the same to every member. Used to detect unsent changes against the last synchronised copy.
+    /// </summary>
+    /// <param name="course">The course.</param>
+    /// <returns>The canonical JSON text.</returns>
+    public static string Canonical(Course course)
+    {
+        var doc = JsonSerializer.SerializeToNode(course, Options)!.AsObject();
+        foreach (var name in LocalOnly) doc.Remove(name);
+        return doc.ToJsonString();
+    }
+
+    /// <summary>Reads a course from its canonical form.</summary>
+    /// <param name="canonical">The text returned by <see cref="Canonical"/>.</param>
+    /// <returns>The course, without sharing state.</returns>
+    /// <exception cref="JsonException">The text is not a course.</exception>
+    public static Course FromCanonical(string canonical) =>
+        JsonSerializer.Deserialize<Course>(canonical, Options) ?? throw new JsonException("Empty course.");
+
     /// <summary>Rebuilds a course from its shared form.</summary>
     /// <param name="document">The document received from the server.</param>
     /// <param name="privateBlob">The encrypted texts.</param>

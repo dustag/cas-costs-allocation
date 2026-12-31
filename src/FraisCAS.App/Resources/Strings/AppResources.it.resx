@@ -287,4 +287,40 @@ Una gita condivisa viene cancellata dal server dopo 6 mesi senza modifiche. Pote
   <data name="Online_DisableDelete" xml:space="preserve"><value>Cancellarle dal server</value></data>
   <data name="Online_DisableKeep" xml:space="preserve"><value>Lasciarle ai partecipanti</value></data>
   <data name="Online_DeleteFailed" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="People_Menu" xml:space="preserve"><value>Azioni sulla persona</value></data>
+  <data name="People_ShowQr" xml:space="preserve"><value>Codice QR</value></data>
+  <data name="People_NewQr" xml:space="preserve"><value>Nuovo codice QR</value></data>
+  <data name="People_NewQrConfirm" xml:space="preserve"><value>Il vecchio codice QR di {0} non funzionerà più: bisognerà scansionare quello nuovo.</value></data>
+  <data name="People_NewQrAccept" xml:space="preserve"><value>Nuovo codice</value></data>
+  <data name="People_Call" xml:space="preserve"><value>Chiamare</value></data>
+  <data name="People_Sms" xml:space="preserve"><value>Inviare un SMS</value></data>
+  <data name="People_Email" xml:space="preserve"><value>Scrivere un'e-mail</value></data>
+  <data name="People_ContactUnavailable" xml:space="preserve"><value>Nessuna app può aprire questo contatto su questo dispositivo.</value></data>
+  <data name="Qr_Title" xml:space="preserve"><value>Codice QR di {0}</value></data>
+  <data name="Qr_Editor" xml:space="preserve"><value>Capogita: può modificare la gita.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Può consultare la gita e il conteggio, senza modificarli.</value></data>
+  <data name="Qr_Help" xml:space="preserve"><value>Da scansionare con la fotocamera del telefono: il link apre Frais CAS, o la pagina di download se l'app non è installata. Questo codice è personale: mostratelo solo a questa persona.</value></data>
+  <data name="Qr_ShareLink" xml:space="preserve"><value>Condividere il link</value></data>
+  <data name="Qr_ImageDescription" xml:space="preserve"><value>Codice QR del link personale</value></data>
+  <data name="Sync_ShareTitle" xml:space="preserve"><value>Mettere online la gita</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Per mostrare i codici QR, la gita viene salvata sul server di Frais CAS. Ogni persona riceve un codice personale: i capigita possono modificare la gita, gli altri la consultano. Nomi e recapiti restano cifrati.</value></data>
+  <data name="Sync_ShareAccept" xml:space="preserve"><value>Mettere online</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Il server ha rifiutato l'operazione. Riprovate più tardi.</value></data>
+  <data name="Sync_Revoked" xml:space="preserve"><value>Non avete più accesso a questa gita condivisa (persona rimossa o nuovo codice QR). L'ultima versione resta su questo telefono, in sola lettura.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Questa gita non è più sul server (cancellata dopo 6 mesi senza modifiche). Resta su questo telefono; mostrate un codice QR per condividerla di nuovo.</value></data>
+  <data name="Sync_LinkTitle" xml:space="preserve"><value>Gita condivisa</value></data>
+  <data name="Sync_LinkInvalid" xml:space="preserve"><value>Questo link a una gita condivisa non è valido.</value></data>
+  <data name="Sync_LinkExpired" xml:space="preserve"><value>Questo link non è più valido: chiedete un nuovo codice QR a un capogita.</value></data>
+  <data name="Sync_StatusShared" xml:space="preserve"><value>Gita condivisa</value></data>
+  <data name="Sync_StatusReader" xml:space="preserve"><value>Gita condivisa, sola lettura</value></data>
+  <data name="Sync_StatusAt" xml:space="preserve"><value>sincronizzata alle {0}</value></data>
+  <data name="Sync_StatusPending" xml:space="preserve"><value>modifiche da inviare</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>offline</value></data>
+  <data name="Sync_StatusModeOff" xml:space="preserve"><value>modalità online disattivata</value></data>
+  <data name="Sync_StatusDetached" xml:space="preserve"><value>Copia locale: non avete più accesso alla gita condivisa.</value></data>
+  <data name="Courses_SharedChip" xml:space="preserve"><value>Condivisa</value></data>
+  <data name="Courses_ReaderChip" xml:space="preserve"><value>Sola lettura</value></data>
+  <data name="Courses_DetachedChip" xml:space="preserve"><value>Copia locale</value></data>
 </root>

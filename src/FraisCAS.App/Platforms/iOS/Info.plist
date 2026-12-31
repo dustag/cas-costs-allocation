@@ -60,6 +60,19 @@
 	<!-- The file is copied into the app's Inbox folder rather than opened in place. -->
 	<key>LSSupportsOpeningDocumentsInPlace</key>
 	<false/>
+	<!-- Links to shared courses: the server's page opens fraiscas://j/<id>?t=…, since Universal Links need a paid
+	     Apple developer account (see ShareLinkHandler). -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>ch.dustag.cascostsallocation.share</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>fraiscas</string>
+			</array>
+		</dict>
+	</array>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>whatsapp</string>

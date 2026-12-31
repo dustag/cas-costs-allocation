@@ -4,7 +4,12 @@ using Android.Runtime;
 namespace FraisCAS;
 
 /// <summary>Android application class that bootstraps MAUI.</summary>
+#if DEBUG
+// Debug builds may talk to a local server over plain http (see OnlineApi.DebugServer); release builds only use https.
+[Application(UsesCleartextTraffic = true)]
+#else
 [Application]
+#endif
 public class MainApplication : MauiApplication
 {
     /// <summary>Constructor required by the Android runtime to wrap the native application object.</summary>

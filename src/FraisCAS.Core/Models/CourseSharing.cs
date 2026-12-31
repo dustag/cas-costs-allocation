@@ -51,7 +51,10 @@ public sealed class CourseSharing
     /// </summary>
     public string? BaseJson { get; set; }
 
-    /// <summary>Gets or sets whether local changes still have to be sent to the server.</summary>
+    /// <summary>
+    /// Gets or sets whether the people's tokens changed and the editor blob must be sent again. Changes to the course
+    /// itself are found by comparing it with <see cref="BaseJson"/>.
+    /// </summary>
     public bool Dirty { get; set; }
 
     /// <summary>Gets or sets when the course was last synchronised (local time), or null.</summary>

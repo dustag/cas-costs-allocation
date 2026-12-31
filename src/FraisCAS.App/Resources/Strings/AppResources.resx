@@ -287,4 +287,40 @@ Une course partagée est supprimée du serveur après 6 mois sans modification. 
   <data name="Online_DisableDelete" xml:space="preserve"><value>Les supprimer du serveur</value></data>
   <data name="Online_DisableKeep" xml:space="preserve"><value>Les laisser aux participants</value></data>
   <data name="Online_DeleteFailed" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Fermer</value></data>
+  <data name="People_Menu" xml:space="preserve"><value>Actions de la personne</value></data>
+  <data name="People_ShowQr" xml:space="preserve"><value>Code QR</value></data>
+  <data name="People_NewQr" xml:space="preserve"><value>Nouveau code QR</value></data>
+  <data name="People_NewQrConfirm" xml:space="preserve"><value>L'ancien code QR de {0} ne fonctionnera plus : il faudra scanner le nouveau.</value></data>
+  <data name="People_NewQrAccept" xml:space="preserve"><value>Nouveau code</value></data>
+  <data name="People_Call" xml:space="preserve"><value>Appeler</value></data>
+  <data name="People_Sms" xml:space="preserve"><value>Envoyer un SMS</value></data>
+  <data name="People_Email" xml:space="preserve"><value>Écrire un e-mail</value></data>
+  <data name="People_ContactUnavailable" xml:space="preserve"><value>Aucune application ne peut ouvrir ce contact sur cet appareil.</value></data>
+  <data name="Qr_Title" xml:space="preserve"><value>Code QR de {0}</value></data>
+  <data name="Qr_Editor" xml:space="preserve"><value>CdC : peut modifier la course.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Peut consulter la course et le décompte, sans les modifier.</value></data>
+  <data name="Qr_Help" xml:space="preserve"><value>À scanner avec l'appareil photo du téléphone : le lien ouvre Frais CAS, ou la page de téléchargement si l'app n'est pas installée. Ce code est personnel : ne le montrez qu'à cette personne.</value></data>
+  <data name="Qr_ShareLink" xml:space="preserve"><value>Partager le lien</value></data>
+  <data name="Qr_ImageDescription" xml:space="preserve"><value>Code QR du lien personnel</value></data>
+  <data name="Sync_ShareTitle" xml:space="preserve"><value>Mettre la course en ligne</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Pour afficher les codes QR, la course est enregistrée sur le serveur de Frais CAS. Chaque personne reçoit un code personnel : les CdC peuvent modifier la course, les autres la consultent. Les noms et coordonnées restent chiffrés.</value></data>
+  <data name="Sync_ShareAccept" xml:space="preserve"><value>Mettre en ligne</value></data>
+  <data name="Sync_Offline" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
+  <data name="Sync_Failed" xml:space="preserve"><value>Le serveur a refusé l'opération. Réessayez plus tard.</value></data>
+  <data name="Sync_Revoked" xml:space="preserve"><value>Vous n'avez plus accès à cette course partagée (personne retirée ou nouveau code QR). La dernière version reste sur ce téléphone, en lecture seule.</value></data>
+  <data name="Sync_GoneOwner" xml:space="preserve"><value>Cette course n'est plus sur le serveur (supprimée après 6 mois sans modification). Elle reste sur ce téléphone ; affichez un code QR pour la partager à nouveau.</value></data>
+  <data name="Sync_LinkTitle" xml:space="preserve"><value>Course partagée</value></data>
+  <data name="Sync_LinkInvalid" xml:space="preserve"><value>Ce lien de course partagée n'est pas valable.</value></data>
+  <data name="Sync_LinkExpired" xml:space="preserve"><value>Ce lien n'est plus valable : demandez un nouveau code QR à un CdC.</value></data>
+  <data name="Sync_StatusShared" xml:space="preserve"><value>Course partagée</value></data>
+  <data name="Sync_StatusReader" xml:space="preserve"><value>Course partagée, lecture seule</value></data>
+  <data name="Sync_StatusAt" xml:space="preserve"><value>synchronisée à {0}</value></data>
+  <data name="Sync_StatusPending" xml:space="preserve"><value>modifications à envoyer</value></data>
+  <data name="Sync_StatusOffline" xml:space="preserve"><value>hors ligne</value></data>
+  <data name="Sync_StatusModeOff" xml:space="preserve"><value>mode en ligne désactivé</value></data>
+  <data name="Sync_StatusDetached" xml:space="preserve"><value>Copie locale : vous n'avez plus accès à la course partagée.</value></data>
+  <data name="Courses_SharedChip" xml:space="preserve"><value>Partagée</value></data>
+  <data name="Courses_ReaderChip" xml:space="preserve"><value>Lecture seule</value></data>
+  <data name="Courses_DetachedChip" xml:space="preserve"><value>Copie locale</value></data>
 </root>

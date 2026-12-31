@@ -15,6 +15,11 @@
 			<action android:name="android.intent.action.SENDTO" />
 			<data android:scheme="mailto" />
 		</intent>
+		<!-- Phone call to a member of a shared course -->
+		<intent>
+			<action android:name="android.intent.action.DIAL" />
+			<data android:scheme="tel" />
+		</intent>
 		<!-- SMS -->
 		<intent>
 			<action android:name="android.intent.action.SENDTO" />

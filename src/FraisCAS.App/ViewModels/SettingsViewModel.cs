@@ -14,6 +14,15 @@ public partial class SettingsViewModel : ObservableObject
     /// <summary>The public GitHub repository of the application.</summary>
     private const string RepositoryUrl = "https://github.com/dustag/cas-costs-allocation";
 
+    /// <summary>The GitHub Sponsors page of the developer, also listed in .github/FUNDING.yml.</summary>
+    private const string SponsorsUrl = "https://github.com/sponsors/dustag";
+
+    /// <summary>
+    /// Whether the button to support the project is shown: everywhere but iOS, where the App Store only accepts tips
+    /// to a developer through in-app purchase (App Review Guidelines 3.1.1).
+    /// </summary>
+    public bool ShowSupport => DeviceInfo.Current.Platform != DevicePlatform.iOS;
+
     /// <summary>The settings service where the language is saved.</summary>
     private readonly SettingsService _settings;
 
@@ -123,6 +132,11 @@ public partial class SettingsViewModel : ObservableObject
     /// <returns>A task that completes when the browser has been asked to open the page.</returns>
     [RelayCommand]
     private Task OpenRepositoryAsync() => Launcher.Default.TryOpenAsync(new Uri(RepositoryUrl));
+
+    /// <summary>Opens the GitHub Sponsors page, to help pay the store fees.</summary>
+    /// <returns>A task that completes when the browser has been asked to open the page.</returns>
+    [RelayCommand]
+    private Task OpenSponsorsAsync() => Launcher.Default.TryOpenAsync(new Uri(SponsorsUrl));
 
     /// <summary>Opens a GitHub issue form of .github/ISSUE_TEMPLATE, with its "version" field filled in.</summary>
     /// <param name="template">The file name of the issue form (its labels are set by the form).</param>

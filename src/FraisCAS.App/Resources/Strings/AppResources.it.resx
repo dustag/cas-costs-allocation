@@ -113,6 +113,8 @@ Toccate «Nuova gita» per iniziare un conteggio.</value></data>
   <data name="Settings_ReportBug" xml:space="preserve"><value>Segnalare un problema</value></data>
   <data name="Settings_RequestFeature" xml:space="preserve"><value>Richiedere un adattamento</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Codice sorgente su GitHub</value></data>
+  <data name="Settings_Support" xml:space="preserve"><value>Sostenere il progetto</value></data>
+  <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS è gratuita, senza pubblicità né account. Se vi è utile, una donazione aiuta a pagare le spese di pubblicazione negli store.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Lingua</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Lingua del telefono</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Impostazioni</value></data>

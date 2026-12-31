@@ -113,6 +113,8 @@ Appuyez sur « Nouvelle course » pour commencer un décompte.</value></data>
   <data name="Settings_ReportBug" xml:space="preserve"><value>Signaler un problème</value></data>
   <data name="Settings_RequestFeature" xml:space="preserve"><value>Demander une adaptation</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Code source sur GitHub</value></data>
+  <data name="Settings_Support" xml:space="preserve"><value>Soutenir le projet</value></data>
+  <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS est gratuite, sans publicité ni compte. Si elle vous rend service, un don aide à payer les frais de publication sur les stores.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Langue</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Langue du téléphone</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Réglages</value></data>

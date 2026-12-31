@@ -52,6 +52,12 @@
                             Command="{Binding RequestFeatureCommand}" />
                     <Button Text="{loc:Translate Settings_SourceCode}" Style="{StaticResource LinkButton}"
                             HorizontalOptions="Start" Command="{Binding OpenRepositoryCommand}" />
+                    <!-- Donations towards the store fees (GitHub Sponsors). Hidden on iOS: the App Store only accepts
+                         tips to a developer through in-app purchase (App Review Guidelines 3.1.1). -->
+                    <Label Text="{loc:Translate Settings_SupportHelp}" Style="{StaticResource Muted}"
+                           IsVisible="{Binding ShowSupport}" Margin="0,8,0,0" />
+                    <Button Text="{loc:Translate Settings_Support}" Style="{StaticResource SecondaryButton}"
+                            IsVisible="{Binding ShowSupport}" Command="{Binding OpenSponsorsCommand}" />
                 </VerticalStackLayout>
             </Border>
 

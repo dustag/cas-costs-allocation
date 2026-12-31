@@ -192,6 +192,14 @@ Report a problem or ask for an adaptation (for example the rules of your section
 [issue](https://github.com/dustag/cas-costs-allocation/issues/new/choose). The two issue forms are in
 `.github/ISSUE_TEMPLATE`. The buttons in Settings › Feedback open them, with the app version and platform already filled in.
 
+## Support
+
+Frais CAS is free, with no ads and no account. Donations through
+[GitHub Sponsors](https://github.com/sponsors/dustag) help pay the store fees (Google Play, Apple Developer Program).
+`.github/FUNDING.yml` adds the "Sponsor" button to the repository. The "Soutenir le projet" button in Settings ›
+Feedback opens the same page; it is hidden on iOS, where the App Store only accepts tips to a developer through
+in-app purchase (App Review Guidelines 3.1.1).
+
 ## Known limitations
 
 - **TWINT** has no public API for payments between individuals: a transfer or money request cannot be prefilled.

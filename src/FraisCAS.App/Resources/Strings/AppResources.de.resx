@@ -113,6 +113,8 @@ Tippen Sie auf «Neue Tour», um eine Abrechnung zu beginnen.</value></data>
   <data name="Settings_ReportBug" xml:space="preserve"><value>Problem melden</value></data>
   <data name="Settings_RequestFeature" xml:space="preserve"><value>Anpassung anfragen</value></data>
   <data name="Settings_SourceCode" xml:space="preserve"><value>Quellcode auf GitHub</value></data>
+  <data name="Settings_Support" xml:space="preserve"><value>Projekt unterstützen</value></data>
+  <data name="Settings_SupportHelp" xml:space="preserve"><value>Frais CAS ist kostenlos, ohne Werbung und ohne Konto. Wenn sie Ihnen nützt, hilft eine Spende, die Gebühren für die Veröffentlichung in den Stores zu bezahlen.</value></data>
   <data name="Settings_Language" xml:space="preserve"><value>Sprache</value></data>
   <data name="Settings_LanguageSystem" xml:space="preserve"><value>Sprache des Telefons</value></data>
   <data name="Settings_Title" xml:space="preserve"><value>Einstellungen</value></data>

@@ -79,8 +79,8 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     /// <summary>Whether the course has at least one expense other than a car.</summary>
     [ObservableProperty] private bool hasOtherExpenses;
 
-    /// <summary>Number of days of the course, as entered.</summary>
-    [ObservableProperty] private string days = "1";
+    /// <summary>Last day of a course over several days; null for a one-day course.</summary>
+    [ObservableProperty] private DateTime? endDate;
 
     /// <summary>Whether participants owe the contribution per day (technical course, Neuchâtel art. 9).</summary>
     [ObservableProperty] private bool participantContribution = true;
@@ -131,7 +131,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Title = _course.Title;
         Date = _course.Date;
         Notes = _course.Notes ?? "";
-        Days = Math.Max(1, _course.Days).ToString(System.Globalization.CultureInfo.InvariantCulture);
+        EndDate = _course.EndDate;
         ParticipantContribution = _course.ParticipantContribution;
         PaymentsThroughLeader = _course.PaymentsThroughLeader;
         SelectedSection = Sections.FirstOrDefault(s => s.Id == _course.SectionId);
@@ -167,18 +167,38 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
     /// <summary>Copies the new date to the model (today if the picker is cleared).</summary>
     /// <param name="value">The new date.</param>
-    partial void OnDateChanged(DateTime? value) { _course.Date = value ?? DateTime.Today; ScheduleSave(); }
+    partial void OnDateChanged(DateTime? value)
+    {
+        _course.Date = value ?? DateTime.Today;
+        // Moving the start onto or past the end date makes it a one-day course again.
+        if (EndDate is { } end && end.Date <= _course.Date.Date) EndDate = null;
+        Recalculate();
+    }
 
     /// <summary>Copies the new notes to the model.</summary>
     /// <param name="value">The new notes.</param>
     partial void OnNotesChanged(string value) { _course.Notes = value; ScheduleSave(); }
 
-    /// <summary>Copies the number of days to the model (positive integers only; other input is ignored).</summary>
-    /// <param name="value">The entered text.</param>
-    partial void OnDaysChanged(string value)
+    /// <summary>
+    /// Copies the end date to the model. An end date on or before the start date is cleared: the course is then a
+    /// one-day course. The number of days changes the participants' contribution (Neuchâtel art. 6.2), so the totals
+    /// are recomputed.
+    /// </summary>
+    /// <param name="value">The chosen end date, or null.</param>
+    partial void OnEndDateChanged(DateTime? value)
     {
-        if (int.TryParse(value, out var n) && n >= 1) { _course.Days = n; Recalculate(); }
+        if (value is { } end && end.Date <= _course.Date.Date)
+        {
+            EndDate = null; // re-enters this method with null
+            return;
+        }
+        _course.EndDate = value?.Date;
+        Recalculate();
     }
+
+    /// <summary>Removes the end date, making the course a one-day course.</summary>
+    [RelayCommand]
+    private void ClearEndDate() => EndDate = null;
 
     /// <summary>Copies the contribution flag to the model and recomputes.</summary>
     /// <param name="value">The new value.</param>
@@ -427,7 +447,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         var p = Parameters;
         ParametersText = ParameterTexts.Summary(p);
         IsSectionReimbursing = p.SectionReimbursesLeaders;
-        ContributionText = T("Course_Contribution", Money.Format(p.ContributionPerDay));
+        ContributionText = T("Course_Contribution", Money.Format(p.ContributionPerDay), _course.Days);
 
         HasPeople = People.Count > 0;
         HasCars = Cars.Count > 0;

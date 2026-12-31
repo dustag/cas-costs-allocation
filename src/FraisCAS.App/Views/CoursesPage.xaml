@@ -9,7 +9,8 @@
              Title="{loc:Translate Courses_Title}">
 
     <Grid RowDefinitions="*,Auto">
-        <CollectionView ItemsSource="{Binding Courses}" SelectionMode="None" Margin="0,8,0,0" controls:Tour.Key="CourseList">
+        <!-- Grouped: upcoming courses first (no header), then the archive of past courses (see CoursesViewModel). -->
+        <CollectionView ItemsSource="{Binding Courses}" IsGrouped="True" SelectionMode="None" Margin="0,8,0,0" controls:Tour.Key="CourseList">
             <CollectionView.Header>
                 <VerticalStackLayout Padding="16,8,16,8" Spacing="4">
                     <Label Text="{loc:Translate Courses_Heading}" Style="{StaticResource PageTitle}" />
@@ -21,6 +22,24 @@
                     <Label Text="{loc:Translate Courses_Empty}" HorizontalTextAlignment="Center" Style="{StaticResource Muted}" FontSize="15" />
                 </VerticalStackLayout>
             </CollectionView.EmptyView>
+            <!-- The upcoming group has no title: its empty header keeps the page as before. -->
+            <CollectionView.GroupHeaderTemplate>
+                <controls:CourseGroupHeaderSelector>
+                    <controls:CourseGroupHeaderSelector.Titled>
+                        <DataTemplate x:DataType="vm:CourseGroup">
+                            <VerticalStackLayout Padding="16,16,16,4" Spacing="4">
+                                <Label Text="{Binding Title}" Style="{StaticResource SectionTitle}" />
+                                <BoxView Style="{StaticResource RedRule}" />
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </controls:CourseGroupHeaderSelector.Titled>
+                    <controls:CourseGroupHeaderSelector.Untitled>
+                        <DataTemplate>
+                            <BoxView HeightRequest="0" Color="Transparent" />
+                        </DataTemplate>
+                    </controls:CourseGroupHeaderSelector.Untitled>
+                </controls:CourseGroupHeaderSelector>
+            </CollectionView.GroupHeaderTemplate>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:CourseSummary">
                     <Border Style="{StaticResource Card}" Margin="16,6" Padding="0" controls:Tour.Key="CourseCard">

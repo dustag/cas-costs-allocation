@@ -184,8 +184,7 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco par personne en voiture (CHF)</value></data>
   <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Forfait par nuitée des CdC (CHF)</value></data>
   <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum des nuitées par CdC et par course (CHF)</value></data>
-  <data name="Course_Days" xml:space="preserve"><value>Nombre de jours</value></data>
-  <data name="Course_Contribution" xml:space="preserve"><value>Course technique : contribution de {0} par participant et par jour</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Course technique : contribution de {0} par participant et par jour ({1} j.)</value></data>
   <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · CdC défrayés par la section (nuitée {1}, contribution {2}/jour)</value></data>
   <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} jour(s) × {2} participant(s)</value></data>
   <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} personne(s) en voiture</value></data>
@@ -269,4 +268,7 @@ Dans TWINT, {1} choisit « Envoyer » vers {2} (ou {2} choisit « Demander » à
   <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Chaque versement a son bouton TWINT : le montant est copié, puis l'app TWINT s'ouvre.</value></data>
   <data name="Tour_end_Title" xml:space="preserve"><value>C'est parti !</value></data>
   <data name="Tour_end_Text" xml:space="preserve"><value>Vous savez l'essentiel. Vous pouvez relancer cette visite à tout moment depuis les Réglages.</value></data>
+  <data name="Course_EndDate" xml:space="preserve"><value>Date de fin (facultatif)</value></data>
+  <data name="Course_ClearEndDate" xml:space="preserve"><value>Effacer la date de fin</value></data>
+  <data name="Courses_Archive" xml:space="preserve"><value>Archives</value></data>
 </root>

@@ -184,8 +184,7 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Section_CascoPerPerson" xml:space="preserve"><value>Casco pro mitfahrende Person (CHF)</value></data>
   <data name="Section_OvernightFlatRate" xml:space="preserve"><value>Pauschale pro Übernachtung Tourenleitung (CHF)</value></data>
   <data name="Section_MaxOvernightPerPerson" xml:space="preserve"><value>Maximum Übernachtungen pro Tourenleiter/in und Tour (CHF)</value></data>
-  <data name="Course_Days" xml:space="preserve"><value>Anzahl Tage</value></data>
-  <data name="Course_Contribution" xml:space="preserve"><value>Technische Tour: Beitrag von {0} pro Teilnehmer/in und Tag</value></data>
+  <data name="Course_Contribution" xml:space="preserve"><value>Technische Tour: Beitrag von {0} pro Teilnehmer/in und Tag ({1} T.)</value></data>
   <data name="Course_ParametersSummarySection" xml:space="preserve"><value>{0} CHF/km · Tourenleitung von der Sektion entschädigt (Übernachtung {1}, Beitrag {2}/Tag)</value></data>
   <data name="Settlement_ContributionDetail" xml:space="preserve"><value>{0} × {1} Tag(e) × {2} Teilnehmende</value></data>
   <data name="Settlement_CascoDetail" xml:space="preserve"><value>{0} × {1} mitfahrende Person(en)</value></data>
@@ -269,4 +268,7 @@ In TWINT wählt {1} «Senden» an {2} (oder {2} wählt «Anfordern» bei {1}).</
   <data name="Tour_settlementTwint_Text" xml:space="preserve"><value>Jede Zahlung hat ihre TWINT-Schaltfläche: der Betrag wird kopiert, dann öffnet sich die TWINT-App.</value></data>
   <data name="Tour_end_Title" xml:space="preserve"><value>Los geht's!</value></data>
   <data name="Tour_end_Text" xml:space="preserve"><value>Sie kennen das Wichtigste. Sie können diesen Rundgang jederzeit in den Einstellungen neu starten.</value></data>
+  <data name="Course_EndDate" xml:space="preserve"><value>Enddatum (optional)</value></data>
+  <data name="Course_ClearEndDate" xml:space="preserve"><value>Enddatum löschen</value></data>
+  <data name="Courses_Archive" xml:space="preserve"><value>Archiv</value></data>
 </root>

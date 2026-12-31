@@ -18,8 +18,8 @@ public sealed class CourseSummary(Course course)
     /// <summary>Gets the course title, or a placeholder if it has none.</summary>
     public string Title => string.IsNullOrWhiteSpace(Course.Title) ? T("Course_Untitled") : Course.Title;
 
-    /// <summary>Gets the date in long form in the current language (e.g. "21 décembre 2026").</summary>
-    public string DateText => Course.Date.ToString("d MMMM yyyy", Instance.Culture);
+    /// <summary>Gets the date or range of days in the current language (e.g. "19–21 décembre 2026").</summary>
+    public string DateText => CourseTimeline.FormatDates(Course, Instance.Culture);
 
     /// <summary>Gets the section name and the number of people.</summary>
     public string Subtitle => T("Courses_Subtitle", Course.SectionName, Course.People.Count);
@@ -28,13 +28,28 @@ public sealed class CourseSummary(Course course)
     public string TotalText => Money.Format(SettlementCalculator.Compute(Course).Total);
 }
 
+/// <summary>A group of the course list: the upcoming courses, or the archive.</summary>
+/// <param name="title">The group header; empty for the upcoming courses, which have no header.</param>
+/// <param name="items">The courses of the group, in display order.</param>
+public sealed class CourseGroup(string title, IEnumerable<CourseSummary> items) : ObservableCollection<CourseSummary>(items)
+{
+    /// <summary>Gets the group header ("Archives"), empty for the upcoming courses.</summary>
+    public string Title { get; } = title;
+
+    /// <summary>Gets whether the group shows a header.</summary>
+    public bool HasTitle => Title.Length > 0;
+}
+
 /// <summary>List of saved courses, with creation, duplication and deletion.</summary>
 /// <param name="courses">The course store.</param>
 /// <param name="sections">The section store, used to apply the default section to new courses.</param>
 public partial class CoursesViewModel(CourseStore courses, SectionStore sections) : ObservableObject
 {
-    /// <summary>Gets the courses, most recent first.</summary>
-    public ObservableCollection<CourseSummary> Courses { get; } = [];
+    /// <summary>
+    /// Gets the courses in two groups: the upcoming and current ones, the next first, then the archive (courses whose
+    /// last day is past), the most recent first. Empty groups are left out.
+    /// </summary>
+    public ObservableCollection<CourseGroup> Courses { get; } = [];
 
     /// <summary>Whether there is no saved course (shows the empty state).</summary>
     [ObservableProperty] private bool isEmpty;
@@ -45,8 +60,20 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
     public async Task LoadAsync()
     {
         var all = await courses.GetAllAsync();
+        var today = DateTime.Today;
+        // Upcoming: the closest date first. Archive: the most recent first, so in both groups the course nearest to
+        // today comes first. Same-day courses keep the most recently changed first.
+        var upcoming = all.Where(c => !CourseTimeline.IsArchived(c, today))
+            .OrderBy(c => c.Date).ThenByDescending(c => c.UpdatedAt);
+        var archive = all.Where(c => CourseTimeline.IsArchived(c, today))
+            .OrderByDescending(c => c.Date).ThenByDescending(c => c.UpdatedAt);
+
         Courses.Clear();
-        foreach (var c in all) Courses.Add(new CourseSummary(c));
+        foreach (var group in new[] { new CourseGroup("", upcoming.Select(c => new CourseSummary(c))),
+                     new CourseGroup(T("Courses_Archive"), archive.Select(c => new CourseSummary(c))) })
+        {
+            if (group.Count > 0) Courses.Add(group);
+        }
         IsEmpty = Courses.Count == 0;
     }
 
@@ -88,6 +115,8 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
             var copy = System.Text.Json.JsonSerializer.Deserialize<Course>(json)!;
             copy.Id = Guid.NewGuid();
             copy.Title = T("Courses_CopyOf", item.Title);
+            // Same duration, starting today.
+            copy.EndDate = copy.EndDate is null ? null : DateTime.Today.AddDays(item.Course.Days - 1);
             copy.Date = DateTime.Today;
             copy.CreatedAt = DateTime.Now;
             await courses.SaveAsync(copy);
@@ -97,7 +126,11 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
                  await Dialogs.ConfirmAsync(T("Common_Delete"), T("Courses_DeleteConfirm", item.Title), T("Common_Delete")))
         {
             await courses.DeleteAsync(item.Course.Id);
-            Courses.Remove(item);
+            if (Courses.FirstOrDefault(g => g.Contains(item)) is { } group)
+            {
+                group.Remove(item);
+                if (group.Count == 0) Courses.Remove(group);
+            }
             IsEmpty = Courses.Count == 0;
         }
     }

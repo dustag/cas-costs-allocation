@@ -282,7 +282,8 @@ public class SettlementCalculatorTests
         var others = Enumerable.Range(1, participants).Select(i => new Person { Name = "P" + i }).ToList();
         var course = new Course
         {
-            Days = days,
+            Date = new DateTime(2026, 7, 4),
+            EndDate = days > 1 ? new DateTime(2026, 7, 4).AddDays(days - 1) : null,
             Parameters = SectionPresets.Create().Single(x => x.Name == SectionPresets.NeuchatelName).Parameters,
             People = [main, .. deputy is null ? Array.Empty<Person>() : [deputy], .. others],
         };

@@ -307,7 +307,7 @@ Une course partagée est supprimée du serveur après 90 jours sans modification
   <data name="People_ContactUnavailable" xml:space="preserve"><value>Aucune application ne peut ouvrir ce contact sur cet appareil.</value></data>
   <data name="Qr_Title" xml:space="preserve"><value>Code QR de {0}</value></data>
   <data name="Qr_Editor" xml:space="preserve"><value>CdC : peut modifier la course.</value></data>
-  <data name="Qr_Reader" xml:space="preserve"><value>Peut consulter la course et le décompte, sans les modifier.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Peut consulter la course et le décompte, et y ajouter ses dépenses partagées.</value></data>
   <data name="Qr_Help" xml:space="preserve"><value>À scanner avec l'appareil photo du téléphone : le lien ouvre Frais CAS, ou la page de téléchargement si l'app n'est pas installée. Ce code est personnel : ne le montrez qu'à cette personne.</value></data>
   <data name="Qr_ShareLink" xml:space="preserve"><value>Partager le lien</value></data>
   <data name="Qr_ImageDescription" xml:space="preserve"><value>Code QR du lien personnel</value></data>

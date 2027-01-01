@@ -307,7 +307,7 @@ Una gita condivisa viene cancellata dal server dopo 90 giorni senza modifiche. P
   <data name="People_ContactUnavailable" xml:space="preserve"><value>Nessuna app può aprire questo contatto su questo dispositivo.</value></data>
   <data name="Qr_Title" xml:space="preserve"><value>Codice QR di {0}</value></data>
   <data name="Qr_Editor" xml:space="preserve"><value>Capogita: può modificare la gita.</value></data>
-  <data name="Qr_Reader" xml:space="preserve"><value>Può consultare la gita e il conteggio, senza modificarli.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Può consultare la gita e il conteggio, e aggiungervi le proprie spese condivise.</value></data>
   <data name="Qr_Help" xml:space="preserve"><value>Da scansionare con la fotocamera del telefono: il link apre Frais CAS, o la pagina di download se l'app non è installata. Questo codice è personale: mostratelo solo a questa persona.</value></data>
   <data name="Qr_ShareLink" xml:space="preserve"><value>Condividere il link</value></data>
   <data name="Qr_ImageDescription" xml:space="preserve"><value>Codice QR del link personale</value></data>

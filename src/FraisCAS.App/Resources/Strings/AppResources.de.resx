@@ -307,7 +307,7 @@ Eine geteilte Tour wird nach 90 Tagen ohne Änderung vom Server gelöscht. Sie k
   <data name="People_ContactUnavailable" xml:space="preserve"><value>Auf diesem Gerät kann keine App diesen Kontakt öffnen.</value></data>
   <data name="Qr_Title" xml:space="preserve"><value>QR-Code von {0}</value></data>
   <data name="Qr_Editor" xml:space="preserve"><value>TL: kann die Tour ändern.</value></data>
-  <data name="Qr_Reader" xml:space="preserve"><value>Kann die Tour und die Abrechnung ansehen, aber nicht ändern.</value></data>
+  <data name="Qr_Reader" xml:space="preserve"><value>Kann die Tour und die Abrechnung ansehen und eigene geteilte Ausgaben erfassen.</value></data>
   <data name="Qr_Help" xml:space="preserve"><value>Mit der Kamera des Telefons scannen: Der Link öffnet Frais CAS oder, wenn die App fehlt, die Download-Seite. Dieser Code ist persönlich: Zeigen Sie ihn nur dieser Person.</value></data>
   <data name="Qr_ShareLink" xml:space="preserve"><value>Link teilen</value></data>
   <data name="Qr_ImageDescription" xml:space="preserve"><value>QR-Code des persönlichen Links</value></data>

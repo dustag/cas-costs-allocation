@@ -52,6 +52,16 @@ public sealed class CourseSharing
     public string? BaseJson { get; set; }
 
     /// <summary>
+    /// Gets or sets the shared expenses as they were at the last synchronisation (JSON), or null for none. Kept apart
+    /// from <see cref="BaseJson"/> because every member sends their own shared expenses, one by one, while only the
+    /// CdC send the rest of the course.
+    /// </summary>
+    public string? SharedBaseJson { get; set; }
+
+    /// <summary>Gets or sets the revision of the shared expenses on the server this phone last saw.</summary>
+    public long SharedRevision { get; set; }
+
+    /// <summary>
     /// Gets or sets whether the people's tokens changed and the editor blob must be sent again. Changes to the course
     /// itself are found by comparing it with <see cref="BaseJson"/>.
     /// </summary>

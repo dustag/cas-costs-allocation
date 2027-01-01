@@ -324,4 +324,162 @@ public class SharingTests
         Assert.False(ShareLink.TryParse(url, out var link));
         Assert.Null(link);
     }
+
+    // ----- Shared expenses -----
+
+    /// <summary>Adds a shared expense paid by Bob for everyone, as if the server had already stored it.</summary>
+    /// <param name="course">The course built by <see cref="Sample"/>.</param>
+    /// <param name="shareId">The number the server gave the expense, or null for one not sent yet.</param>
+    /// <returns>The shared expense.</returns>
+    private static SharedExpense AddMeal(Course course, int? shareId = 1)
+    {
+        var meal = new SharedExpense
+        {
+            ShareId = shareId, Label = "Repas à la cabane", Amount = 84m, PayerId = course.People[1].Id,
+            ForIds = course.People.Select(p => p.Id).ToList(), AuthorId = course.People[1].Id, Date = new DateTime(2027, 7, 3),
+        };
+        course.SharedExpenses.Add(meal);
+        return meal;
+    }
+
+    /// <summary>
+    /// The shared expenses stay out of the course document: the server stores each one apart, with its label encrypted
+    /// and its number and author given by the server.
+    /// </summary>
+    [Fact]
+    public void Shared_expense_round_trips_apart_from_the_course()
+    {
+        var course = Sample();
+        var meal = AddMeal(course, shareId: 7);
+        var key = CourseCrypto.NewKey();
+
+        var payload = SharedCourseMapper.Export(course, key, editorKey: null);
+        var (doc, blob) = SharedCourseMapper.ExportShared(meal, key);
+        // Bob is person 2; the document claims another author, which must be ignored.
+        doc["AuthorId"] = course.People[0].Id.ToString();
+        var copy = SharedCourseMapper.Import(payload.Document, payload.PrivateBlob, key,
+            [new SharedExpensePayload(7, 2, doc, blob)]);
+
+        Assert.False(payload.Document.ContainsKey("SharedExpenses"));
+        Assert.DoesNotContain("Repas", doc.ToJsonString());
+        Assert.False(doc.ContainsKey("ShareId"));
+        var back = Assert.Single(copy.SharedExpenses);
+        Assert.Equal(7, back.ShareId);
+        Assert.Equal(course.People[1].Id, back.AuthorId);
+        Assert.Equal(JsonSerializer.Serialize(meal), JsonSerializer.Serialize(back));
+    }
+
+    /// <summary>A shared expense whose blob cannot be decrypted is skipped; the course and the other rows still load.</summary>
+    [Fact]
+    public void Unreadable_shared_expense_is_skipped()
+    {
+        var course = Sample();
+        var meal = AddMeal(course);
+        var key = CourseCrypto.NewKey();
+        var payload = SharedCourseMapper.Export(course, key, editorKey: null);
+        var (doc, blob) = SharedCourseMapper.ExportShared(meal, key);
+        var (badDoc, badBlob) = SharedCourseMapper.ExportShared(meal, CourseCrypto.NewKey());
+
+        var copy = SharedCourseMapper.Import(payload.Document, payload.PrivateBlob, key,
+            [new SharedExpensePayload(1, null, badDoc, badBlob), new SharedExpensePayload(2, null, doc, blob)]);
+
+        Assert.Equal(2, Assert.Single(copy.SharedExpenses).ShareId);
+        Assert.Null(copy.SharedExpenses[0].AuthorId);
+    }
+
+    /// <summary>The canonical form of the course ignores the shared expenses, which are compared one by one.</summary>
+    [Fact]
+    public void Canonical_ignores_shared_expenses()
+    {
+        var course = Sample();
+        var before = SharedCourseMapper.Canonical(course);
+        var meal = AddMeal(course);
+
+        Assert.Equal(before, SharedCourseMapper.Canonical(course));
+        var synced = SharedCourseMapper.FromSharedCanonical(SharedCourseMapper.SharedCanonical(course.SharedExpenses));
+        Assert.Equal(JsonSerializer.Serialize(meal), JsonSerializer.Serialize(Assert.Single(synced)));
+        Assert.Empty(SharedCourseMapper.FromSharedCanonical(null));
+    }
+
+    /// <summary>A participant's new shared expense and a CdC's change to another one are both kept by the merge.</summary>
+    [Fact]
+    public void Merge_keeps_shared_expenses_from_both_sides()
+    {
+        var ancestor = Sample();
+        AddMeal(ancestor);
+        Course local = Clone(ancestor), remote = Clone(ancestor);
+        AddMeal(local, shareId: null).Label = "Cafés";
+        remote.SharedExpenses[0].Amount = 90m;
+
+        var merged = CourseMerge.Merge(ancestor, local, remote);
+        var shared = CourseMerge.MergeShared(ancestor.SharedExpenses, local.SharedExpenses, remote.SharedExpenses);
+
+        foreach (var list in new[] { merged.SharedExpenses, shared })
+        {
+            Assert.Equal([90m, 84m], list.Select(e => e.Amount));
+            Assert.Equal("Cafés", list[1].Label);
+            Assert.Null(list[1].ShareId);
+        }
+    }
+
+    /// <summary>
+    /// Pending changes: a new expense is added, a changed one updated, a deleted one removed; once accepted, nothing is
+    /// pending any more.
+    /// </summary>
+    [Fact]
+    public void Pending_shared_changes_are_found_and_accepted()
+    {
+        var course = Sample();
+        var kept = AddMeal(course, 1);
+        var changed = AddMeal(course, 2);
+        var gone = AddMeal(course, 3);
+        var synced = course.SharedExpenses.Select(SharedExpenseSync.Clone).ToList();
+        changed.Amount = 60m;
+        course.SharedExpenses.Remove(gone);
+        var added = AddMeal(course, shareId: null);
+
+        var pending = SharedExpenseSync.Pending(course, synced);
+
+        Assert.Equal([(SharedExpenseChangeKind.Add, added.Id), (SharedExpenseChangeKind.Update, changed.Id), (SharedExpenseChangeKind.Delete, gone.Id)],
+            pending.Select(c => (c.Kind, c.Expense.Id)));
+        added.ShareId = 4; // given by the server
+        foreach (var change in pending) SharedExpenseSync.Accept(synced, change);
+        Assert.Empty(SharedExpenseSync.Pending(course, synced));
+        Assert.Equal([kept.Id, changed.Id, added.Id], synced.Select(e => e.Id));
+        changed.Amount = 61m;
+        Assert.Equal(60m, synced[1].Amount); // the synchronised copy does not follow later edits
+    }
+
+    /// <summary>
+    /// A participant may add shared expenses and change their own only; a CdC may change all of them; a revoked link
+    /// may change none.
+    /// </summary>
+    [Fact]
+    public void Shared_expense_rights_follow_the_role_and_the_author()
+    {
+        var course = Sample();
+        var bobs = AddMeal(course);
+        var annes = AddMeal(course, 2);
+        annes.AuthorId = course.People[0].Id;
+
+        Assert.True(SharedExpenseSync.CanChange(course, annes)); // a course of this phone only
+
+        course.Sharing = new CourseSharing { Role = ShareRole.Reader, PersonShareId = 2 }; // Bob
+        Assert.True(SharedExpenseSync.CanAdd(course));
+        Assert.Equal(course.People[1], SharedExpenseSync.Me(course));
+        Assert.True(SharedExpenseSync.CanChange(course, bobs));
+        Assert.False(SharedExpenseSync.CanChange(course, annes));
+        Assert.True(SharedExpenseSync.CanChange(course, new SharedExpense()));
+        // Anne's expense changed on Bob's phone is not sent: the next merge brings the server version back.
+        var synced = course.SharedExpenses.Select(SharedExpenseSync.Clone).ToList();
+        annes.Amount = 1m;
+        Assert.Empty(SharedExpenseSync.Pending(course, synced));
+
+        course.Sharing.Role = ShareRole.Editor;
+        Assert.True(SharedExpenseSync.CanChange(course, annes));
+
+        course.Sharing.Detached = true;
+        Assert.False(SharedExpenseSync.CanAdd(course));
+        Assert.False(SharedExpenseSync.CanChange(course, bobs));
+    }
 }

@@ -51,6 +51,8 @@ public static class CourseMerge
 
         merged["People"] = MergeEntities(a["People"], l["People"], r["People"], out var fromLocalPeople);
         merged["Expenses"] = MergeEntities(a["Expenses"], l["Expenses"], r["Expenses"], out var fromLocalExpenses);
+        // Shared expenses get their number from the server: a new one has none yet, so none is renumbered.
+        merged["SharedExpenses"] = MergeEntities(a["SharedExpenses"], l["SharedExpenses"], r["SharedExpenses"], out _);
 
         var result = merged.Deserialize<Course>(Options)!;
         result.Sharing = local.Sharing;
@@ -70,6 +72,23 @@ public static class CourseMerge
         return result;
     }
 
+    /// <summary>
+    /// Merges only the shared expenses, for a participant: they may add and change their own shared expenses, while
+    /// the rest of the course always comes from the server.
+    /// </summary>
+    /// <param name="ancestor">The shared expenses as last synchronised.</param>
+    /// <param name="local">The shared expenses on this phone, with their unsent changes.</param>
+    /// <param name="remote">The shared expenses on the server.</param>
+    /// <returns>The merged shared expenses: a side that changed one wins, the server when both did.</returns>
+    public static List<SharedExpense> MergeShared(IEnumerable<SharedExpense> ancestor, IEnumerable<SharedExpense> local,
+        IEnumerable<SharedExpense> remote)
+    {
+        var merged = MergeEntities(JsonSerializer.SerializeToNode(ancestor.ToList(), Options),
+            JsonSerializer.SerializeToNode(local.ToList(), Options),
+            JsonSerializer.SerializeToNode(remote.ToList(), Options), out _);
+        return merged.Deserialize<List<SharedExpense>>(Options) ?? [];
+    }
+
     /// <summary>Serializes a course for comparison, without the fields that are not merged.</summary>
     /// <param name="course">The course.</param>
     /// <returns>Its JSON object.</returns>
@@ -80,7 +99,7 @@ public static class CourseMerge
         return json;
     }
 
-    /// <summary>Merges a list of people or expenses, matched by their <c>Id</c>.</summary>
+    /// <summary>Merges a list of people, expenses or shared expenses, matched by their <c>Id</c>.</summary>
     /// <param name="ancestor">The list in the ancestor.</param>
     /// <param name="local">The list on this phone.</param>
     /// <param name="remote">The list on the server.</param>

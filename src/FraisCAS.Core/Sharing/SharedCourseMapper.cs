@@ -10,6 +10,13 @@ namespace FraisCAS.Core.Sharing;
 /// <param name="EditorBlob">The people's access tokens, encrypted with the key of CdC links only; null for a reader.</param>
 public sealed record SharedPayload(JsonObject Document, string PrivateBlob, string? EditorBlob);
 
+/// <summary>A shared expense as stored on the server: one row per expense, apart from the course document.</summary>
+/// <param name="Id">The number of the expense, assigned by the server.</param>
+/// <param name="AuthorShareId">The share number of the person who added it; null for the owner of the course.</param>
+/// <param name="Document">The part the server stores as is: amount, payer, people, date. No text.</param>
+/// <param name="Blob">The label, encrypted with the key of every link.</param>
+public sealed record SharedExpensePayload(int Id, int? AuthorShareId, JsonObject Document, string Blob);
+
 /// <summary>
 /// Converts a course to the shared form and back. The server only ever sees numbers and random ids: every text that
 /// could identify someone (names, phone numbers, emails, title, notes, places) goes into the encrypted blob.
@@ -31,8 +38,19 @@ public static class SharedCourseMapper
     /// <summary>Text properties of the expenses (each type has some of them), moved to the encrypted blob.</summary>
     internal static readonly string[] ExpenseTexts = ["Label", "Place", "Route", "GuideName"];
 
-    /// <summary>Properties that only make sense on this phone and are never shared.</summary>
-    private static readonly string[] LocalOnly = ["Sharing", "CreatedAt", "UpdatedAt"];
+    /// <summary>Text properties of a shared expense, moved to its encrypted blob.</summary>
+    internal static readonly string[] SharedExpenseTexts = ["Label"];
+
+    /// <summary>
+    /// Properties left out of the course document: those that only make sense on this phone, and the shared expenses,
+    /// which the server stores one by one so that every member can write their own (<see cref="ExportShared"/>).
+    /// </summary>
+    private static readonly string[] LocalOnly = ["Sharing", "CreatedAt", "UpdatedAt", "SharedExpenses"];
+
+    /// <summary>
+    /// Properties of a shared expense left out of its document: the server gives the number and the author itself.
+    /// </summary>
+    private static readonly string[] SharedExpenseServerOwned = ["ShareId", "AuthorId"];
 
     /// <summary>Serializer options of the shared form: the model's defaults, compact.</summary>
     private static readonly JsonSerializerOptions Options = new();
@@ -76,8 +94,9 @@ public static class SharedCourseMapper
     }
 
     /// <summary>
-    /// Serializes the shared content of a course, without its local-only properties: two courses with the same
-    /// canonical form look the same to every member. Used to detect unsent changes against the last synchronised copy.
+    /// Serializes the shared content of a course, without its local-only properties and its shared expenses: two
+    /// courses with the same canonical form look the same to every member. Used to detect unsent changes of a CdC
+    /// against the last synchronised copy; the shared expenses are compared one by one (<see cref="SharedCanonical"/>).
     /// </summary>
     /// <param name="course">The course.</param>
     /// <returns>The canonical JSON text.</returns>
@@ -88,9 +107,66 @@ public static class SharedCourseMapper
         return doc.ToJsonString();
     }
 
+    /// <summary>Serializes shared expenses, to keep the copy of the last synchronisation.</summary>
+    /// <param name="expenses">The shared expenses.</param>
+    /// <returns>The JSON text.</returns>
+    public static string SharedCanonical(IEnumerable<SharedExpense> expenses) =>
+        JsonSerializer.Serialize(expenses.ToList(), Options);
+
+    /// <summary>Reads shared expenses serialized by <see cref="SharedCanonical"/>.</summary>
+    /// <param name="canonical">The JSON text, or null for none (a course shared before shared expenses existed).</param>
+    /// <returns>The shared expenses.</returns>
+    /// <exception cref="JsonException">The text is not a list of shared expenses.</exception>
+    public static List<SharedExpense> FromSharedCanonical(string? canonical) =>
+        canonical is null ? [] : JsonSerializer.Deserialize<List<SharedExpense>>(canonical, Options) ?? [];
+
+    /// <summary>Builds the shared form of a shared expense.</summary>
+    /// <param name="expense">The shared expense.</param>
+    /// <param name="key">The key of the course (the key of the private blob), base64url.</param>
+    /// <returns>The document (without number, author or label) and the encrypted label.</returns>
+    public static (JsonObject Document, string Blob) ExportShared(SharedExpense expense, string key)
+    {
+        var doc = JsonSerializer.SerializeToNode(expense, Options)!.AsObject();
+        foreach (var name in SharedExpenseServerOwned) doc.Remove(name);
+        var blob = CourseCrypto.Encrypt(MoveTexts(doc, SharedExpenseTexts).ToJsonString(), key);
+        return (doc, blob);
+    }
+
+    /// <summary>
+    /// Rebuilds the shared expenses of a course from the server rows. A row that cannot be decrypted is skipped rather
+    /// than losing the whole course.
+    /// </summary>
+    /// <param name="course">The course, whose people give the authors.</param>
+    /// <param name="rows">The rows, in the order of the server.</param>
+    /// <param name="key">The key of the course, base64url.</param>
+    /// <returns>The shared expenses.</returns>
+    public static List<SharedExpense> ImportShared(Course course, IEnumerable<SharedExpensePayload> rows, string key)
+    {
+        var result = new List<SharedExpense>();
+        foreach (var row in rows)
+        {
+            try
+            {
+                var doc = row.Document.DeepClone().AsObject();
+                foreach (var name in SharedExpenseServerOwned) doc.Remove(name); // never trusted from the document
+                RestoreTexts(doc, JsonNode.Parse(CourseCrypto.Decrypt(row.Blob, key))?.AsObject());
+                var expense = doc.Deserialize<SharedExpense>(Options) ?? throw new JsonException("Empty shared expense.");
+                expense.ShareId = row.Id;
+                expense.AuthorId = course.People.FirstOrDefault(p => p.ShareId is { } n && n == row.AuthorShareId)?.Id;
+                result.Add(expense);
+            }
+            catch (Exception ex) when (ex is System.Security.Cryptography.CryptographicException or JsonException
+                                           or FormatException or InvalidOperationException)
+            {
+                // A damaged row (or one written with another key) must not hide the rest of the course.
+            }
+        }
+        return result;
+    }
+
     /// <summary>Reads a course from its canonical form.</summary>
     /// <param name="canonical">The text returned by <see cref="Canonical"/>.</param>
-    /// <returns>The course, without sharing state.</returns>
+    /// <returns>The course, without sharing state or shared expenses.</returns>
     /// <exception cref="JsonException">The text is not a course.</exception>
     public static Course FromCanonical(string canonical) =>
         JsonSerializer.Deserialize<Course>(canonical, Options) ?? throw new JsonException("Empty course.");
@@ -99,19 +175,23 @@ public static class SharedCourseMapper
     /// <param name="document">The document received from the server.</param>
     /// <param name="privateBlob">The encrypted texts.</param>
     /// <param name="key">The key of the private blob, base64url.</param>
+    /// <param name="shared">The shared expenses of the course, as stored on the server; null for none.</param>
     /// <returns>The course, without sharing state (the caller sets it).</returns>
     /// <exception cref="System.Security.Cryptography.CryptographicException">Wrong key or altered blob.</exception>
     /// <exception cref="JsonException">The document or the blob is not a valid course.</exception>
-    public static Course Import(JsonObject document, string privateBlob, string key)
+    public static Course Import(JsonObject document, string privateBlob, string key, IEnumerable<SharedExpensePayload>? shared = null)
     {
         var doc = document.DeepClone().AsObject();
+        doc.Remove("SharedExpenses"); // only ever taken from the server rows
         var secret = JsonNode.Parse(CourseCrypto.Decrypt(privateBlob, key))?.AsObject()
                      ?? throw new JsonException("Empty private blob.");
 
         RestoreTexts(doc, secret["Course"]?.AsObject());
         RestoreEntityTexts(doc["People"]?.AsArray(), secret["People"]?.AsObject());
         RestoreEntityTexts(doc["Expenses"]?.AsArray(), secret["Expenses"]?.AsObject());
-        return doc.Deserialize<Course>(Options) ?? throw new JsonException("Empty course document.");
+        var course = doc.Deserialize<Course>(Options) ?? throw new JsonException("Empty course document.");
+        if (shared is not null) course.SharedExpenses = ImportShared(course, shared, key);
+        return course;
     }
 
     /// <summary>Reads the people's access tokens from the editor blob.</summary>

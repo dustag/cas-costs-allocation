@@ -54,7 +54,8 @@
                             HorizontalOptions="Start" Command="{Binding OpenRepositoryCommand}" />
                     <!-- Help towards the store fees: tips through the store's in-app purchase on Android and iOS (the
                          stores require their own billing), GitHub Sponsors on Windows. -->
-                    <Label Text="{loc:Translate Settings_SupportHelp}" Style="{StaticResource Muted}" Margin="0,8,0,0" />
+                    <Label Text="{loc:Translate Settings_SupportHelp}" Style="{StaticResource Muted}" Margin="0,8,0,0"
+                           IsVisible="{Binding ShowSupportHelp}" />
                     <VerticalStackLayout Spacing="8" IsVisible="{Binding ShowTips}"
                                          BindableLayout.ItemsSource="{Binding Tips}">
                         <BindableLayout.ItemTemplate>

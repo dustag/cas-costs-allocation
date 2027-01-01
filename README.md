@@ -1,7 +1,7 @@
 # Frais CAS
 
 A .NET MAUI 11 app (Android, iOS, Windows) that splits the costs of a Swiss Alpine Club (SAC/CAS) tour or course
-according to the rules of each section. Yverdon and Neuchâtel are built in.
+according to the rules of each section. Yverdon, Neuchâtel and Morges are built in.
 
 The app itself is available in French, German and Italian. Interface labels below are quoted in French.
 
@@ -25,8 +25,9 @@ The app itself is available in French, German and Italian. Interface labels belo
   - mountain guide;
   - other expenses, split among the participants or among everyone.
 - **Sections**: parameters specific to each section (km rate, overnight cap, rounding, whether leaders are exempt,
-  car share of autonomous participants, reimbursement of the leaders by the section, Casco). Yverdon and Neuchâtel
-  are built in with the settings of their rules; they are added on first launch and can be edited or deleted. They are copied into the tour, so older settlements do not change when the
+  car share of autonomous participants, reimbursement of the leaders by the section, Casco). Yverdon, Neuchâtel
+  and Morges are built in with the settings of their rules (Morges: CHF 0.70/km, leaders pay their own overnight
+  stays and their share of the guide); they are added on first launch and can be edited or deleted. They are copied into the tour, so older settlements do not change when the
   section is edited. A section can be exported to a small JSON file and sent to someone else, who imports it from
   the section list, or simply opens with Frais CAS (Android and iOS: tap the file in WhatsApp, Mail or a file
   manager); importing a section whose name already exists replaces its parameters only after confirmation.

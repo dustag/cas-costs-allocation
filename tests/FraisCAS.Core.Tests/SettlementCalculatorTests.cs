@@ -438,7 +438,35 @@ public class SettlementCalculatorTests
         Assert.True(neuchatel.SectionReimbursesLeaders);
         Assert.Equal((0.50m, 5m, 1m, 70m, 350m),
             (neuchatel.RatePerKm, neuchatel.ContributionPerDay, neuchatel.CascoPerPerson, neuchatel.OvernightFlatRate, neuchatel.MaxOvernightPerPerson));
-        Assert.NotEqual(presets[0].Id, presets[1].Id);
+        var morges = presets.Single(x => x.Name == SectionPresets.MorgesName).Parameters;
+        Assert.False(morges.SectionReimbursesLeaders);
+        Assert.False(morges.LeadersShareCarCosts);
+        Assert.True(morges.AutonomousShareLeadersCarCosts);
+        Assert.True(morges.LeadersShareGuideCosts);
+        Assert.Equal(0.70m, morges.RatePerKm);
+        Assert.Equal(presets.Count, presets.Select(x => x.Id).Distinct().Count());
+    }
+
+    /// <summary>
+    /// Morges (art. 1.1.2 and section decisions): the participants share the leader's car and lift tickets, and the
+    /// leader pays a share of the guide. Car 60 km × 0.70 = 42.– and lift 24.– split among the 3 participants
+    /// (14.– + 8.–); guide 240.– split among the 4 people (60.–).
+    /// </summary>
+    [Fact]
+    public void Morges_participants_pay_leader_travel_and_everyone_shares_the_guide()
+    {
+        var (course, leader, a, b, c) = Sample();
+        course.Parameters = SectionPresets.Create().Single(x => x.Name == SectionPresets.MorgesName).Parameters;
+        course.Expenses.Add(new CarExpense { PayerId = leader.Id, Kilometers = 60 });
+        course.Expenses.Add(new LeaderLiftExpense { PayerId = leader.Id, Amount = 24m });
+        course.Expenses.Add(new GuideExpense { PayerId = a.Id, Amount = 240m });
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.Equal(306m, s.Total);
+        Assert.Equal(60m, s.Balances.Single(x => x.Person == leader).Share);
+        Assert.All(new[] { a, b, c }, p => Assert.Equal(82m, s.Balances.Single(x => x.Person == p).Share));
+        Assert.Equal(0m, s.Balances.Sum(x => x.Net));
     }
 
     /// <summary>

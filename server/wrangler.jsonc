@@ -4,6 +4,10 @@
   "name": "cas-costs-allocation",
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
+  // Served on the free workers.dev address (the links of the QR codes point to it); no preview URLs, which would
+  // expose every uploaded version at its own address.
+  "workers_dev": true,
+  "preview_urls": false,
   "d1_databases": [
     {
       "binding": "DB",
@@ -17,7 +21,7 @@
   "triggers": { "crons": ["17 3 * * *"] },
   "vars": {
     // SHA-256 fingerprints of the certificates allowed to open the links (Android App Links), comma-separated:
-    // the upload key (sideloaded APKs) and the Google Play app signing key (to be added from the Play Console).
-    "ANDROID_CERT_FINGERPRINTS": "ED:CD:AA:99:53:3C:3F:03:27:92:51:FF:E9:2E:DC:44:30:A2:85:AA:A7:7E:BC:FC:1A:9F:73:70:0E:0C:7D:CD"
+    // the upload key (sideloaded APKs) and the Google Play app signing key (apps installed from Google Play).
+    "ANDROID_CERT_FINGERPRINTS": "ED:CD:AA:99:53:3C:3F:03:27:92:51:FF:E9:2E:DC:44:30:A2:85:AA:A7:7E:BC:FC:1A:9F:73:70:0E:0C:7D:CD,C4:4C:FB:C5:BD:CD:09:13:8F:58:4C:E2:2B:A4:49:CC:1F:87:1B:3A:4A:17:D5:EA:53:96:DD:4F:A7:57:AA:E4"
   }
 }

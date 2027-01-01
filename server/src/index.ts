@@ -7,12 +7,18 @@
  *   in the fragment of the sharing links, which browsers never send to the server;
  * - an editor blob holding the people's tokens, encrypted with a key that only the CdC links carry.
  *
+ * Shared expenses (meals, café...) that any member can add are stored one row per expense, with the same split: a
+ * document of numbers and an encrypted label. A participant may change or delete only the ones they added, a CdC all.
+ *
  * Every request is authorised by a bearer token. Tokens are stored as SHA-256 hashes; each one belongs to a person
  * of the course (by share number), except the owner token of the phone that put the course online. The role is
  * computed from the current document at each request: a CdC (leader) is an editor, anyone else a reader.
  */
 
-import { ANDROID_PACKAGE, deleteExpired, type Env, MAX_BLOB, MAX_BODY, MAX_DOCUMENT, MAX_PEOPLE, sha256 } from "./common";
+import {
+  ANDROID_PACKAGE, deleteExpired, type Env, MAX_BLOB, MAX_BODY, MAX_DOCUMENT, MAX_PEOPLE, MAX_SHARED, MAX_SHARED_BLOB,
+  MAX_SHARED_DOCUMENT, sha256,
+} from "./common";
 
 /** What a token allows. */
 type Role = "owner" | "editor" | "reader";
@@ -44,6 +50,16 @@ interface CourseRow {
   editor_blob: string | null;
   owner_hash: string;
   updated_at: number;
+  shared_rev: number;
+}
+
+/** A row of the shared_expenses table. */
+interface SharedRow {
+  id: number;
+  uid: string;
+  author_id: number | null;
+  doc: string;
+  blob: string;
 }
 
 /** Error with an HTTP status, turned into a JSON response. */
@@ -109,6 +125,13 @@ async function route(request: Request, env: Env): Promise<Response> {
   }
   const tokens = path.match(/^\/courses\/(\d{1,16})\/tokens$/);
   if (tokens && method === "PUT") return putTokens(request, env, Number(tokens[1]));
+  const shared = path.match(/^\/courses\/(\d{1,16})\/shared$/);
+  if (shared && method === "POST") return addShared(request, env, Number(shared[1]));
+  const sharedOne = path.match(/^\/courses\/(\d{1,16})\/shared\/(\d{1,6})$/);
+  if (sharedOne) {
+    if (method === "PUT") return putShared(request, env, Number(sharedOne[1]), Number(sharedOne[2]));
+    if (method === "DELETE") return deleteShared(request, env, Number(sharedOne[1]), Number(sharedOne[2]));
+  }
 
   throw new HttpError(404, "not found");
 }
@@ -147,17 +170,19 @@ async function createCourse(request: Request, env: Env): Promise<Response> {
 }
 
 /**
- * Returns a course to a member. Answers 304 when the If-None-Match revision is still current.
+ * Returns a course to a member. Answers 304 when the If-None-Match revisions are still current: "rev.sharedRev", or
+ * "rev" alone from versions of the app that do not know the shared expenses.
  * @param request The request.
  * @param env The bindings.
  * @param id The course id.
- * @returns { revision, document, privateBlob, editorBlob (CdC only), role, personId }.
+ * @returns { revision, sharedRevision, document, privateBlob, editorBlob (CdC only), role, personId, shared }.
  */
 async function getCourse(request: Request, env: Env, id: number): Promise<Response> {
   const { row, role, personId } = await authorise(request, env, id);
-  const etag = `"${row.rev}"`;
-  if (request.headers.get("If-None-Match") === etag) return new Response(null, { status: 304, headers: { ETag: etag } });
-  return json(courseBody(row, role, personId), 200, { ETag: etag });
+  const etag = `"${row.rev}.${row.shared_rev}"`;
+  const known = request.headers.get("If-None-Match");
+  if (known === etag || known === `"${row.rev}"`) return new Response(null, { status: 304, headers: { ETag: etag } });
+  return json(await courseBody(env, row, role, personId), 200, { ETag: etag });
 }
 
 /**
@@ -173,7 +198,7 @@ async function putCourse(request: Request, env: Env, id: number): Promise<Respon
   if (role === "reader") throw new HttpError(403, "only a CdC can change the course");
   const expected = request.headers.get("If-Match");
   if (!expected) throw new HttpError(428, "If-Match required");
-  if (expected !== `"${row.rev}"`) return json(courseBody(row, role, personId), 409, { ETag: `"${row.rev}"` });
+  if (expected !== `"${row.rev}"`) return json(await courseBody(env, row, role, personId), 409, { ETag: `"${row.rev}"` });
 
   const body = await readBody(request);
   const { doc, docText, privateBlob, editorBlob } = readCourse(body);
@@ -225,9 +250,137 @@ async function deleteCourse(request: Request, env: Env, id: number): Promise<Res
   if (role !== "owner") throw new HttpError(403, "only the owner can delete the course");
   await env.DB.batch([
     env.DB.prepare("DELETE FROM tokens WHERE course_id = ?").bind(id),
+    env.DB.prepare("DELETE FROM shared_expenses WHERE course_id = ?").bind(id),
     env.DB.prepare("DELETE FROM courses WHERE id = ?").bind(id),
   ]);
   return new Response(null, { status: 204 });
+}
+
+// ----- Shared expenses -----
+
+/**
+ * Adds a shared expense (any member). The server draws its number and records the caller as its author. Sending the
+ * same expense again (same "Id" in the document, e.g. after a lost answer) returns the number it already has.
+ * Body: { document, blob }.
+ * @param request The request.
+ * @param env The bindings.
+ * @param id The course id.
+ * @returns 201 (or 200 when it already existed) with { id, sharedRevision }.
+ */
+async function addShared(request: Request, env: Env, id: number): Promise<Response> {
+  const { row, personId } = await authorise(request, env, id);
+  const { uid, docText, blob } = readShared(await readBody(request));
+
+  const existing = await env.DB.prepare("SELECT id FROM shared_expenses WHERE course_id = ? AND uid = ?")
+    .bind(id, uid).first<{ id: number }>();
+  if (existing) return json({ id: existing.id, sharedRevision: row.shared_rev }, 200);
+  const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM shared_expenses WHERE course_id = ?").bind(id).first<{ n: number }>();
+  if ((count?.n ?? 0) >= MAX_SHARED) throw new HttpError(413, "too many shared expenses");
+
+  // The number is the highest + 1; two members adding at the same instant clash on the primary key: try again then.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const [, bump] = await env.DB.batch([
+        env.DB.prepare(
+          `INSERT INTO shared_expenses (course_id, id, uid, author_id, doc, blob)
+           SELECT ?, COALESCE(MAX(id), 0) + 1, ?, ?, ?, ? FROM shared_expenses WHERE course_id = ?`,
+        ).bind(id, uid, personId, docText, blob, id),
+        bumpShared(env, id),
+      ]);
+      const added = await env.DB.prepare("SELECT id FROM shared_expenses WHERE course_id = ? AND uid = ?")
+        .bind(id, uid).first<{ id: number }>();
+      return json({ id: added!.id, sharedRevision: sharedRevision(bump) }, 201);
+    } catch (e) {
+      if (attempt < 2 && String(e).includes("UNIQUE")) continue;
+      throw e;
+    }
+  }
+  throw new HttpError(500, "could not number the shared expense");
+}
+
+/**
+ * Replaces a shared expense: its author, or a CdC. The "Id" of the document cannot change. Body: { document, blob }.
+ * @param request The request.
+ * @param env The bindings.
+ * @param id The course id.
+ * @param number The number of the shared expense.
+ * @returns { sharedRevision }.
+ */
+async function putShared(request: Request, env: Env, id: number, number: number): Promise<Response> {
+  const { role, personId } = await authorise(request, env, id);
+  const row = await findShared(env, id, number);
+  checkSharedRights(row, role, personId);
+  const { uid, docText, blob } = readShared(await readBody(request));
+  if (uid !== row.uid) throw new HttpError(400, "the Id of a shared expense cannot change");
+
+  const [, bump] = await env.DB.batch([
+    env.DB.prepare("UPDATE shared_expenses SET doc = ?, blob = ? WHERE course_id = ? AND id = ?").bind(docText, blob, id, number),
+    bumpShared(env, id),
+  ]);
+  return json({ sharedRevision: sharedRevision(bump) });
+}
+
+/**
+ * Deletes a shared expense: its author, or a CdC.
+ * @param request The request.
+ * @param env The bindings.
+ * @param id The course id.
+ * @param number The number of the shared expense.
+ * @returns 204.
+ */
+async function deleteShared(request: Request, env: Env, id: number, number: number): Promise<Response> {
+  const { role, personId } = await authorise(request, env, id);
+  checkSharedRights(await findShared(env, id, number), role, personId);
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM shared_expenses WHERE course_id = ? AND id = ?").bind(id, number),
+    bumpShared(env, id),
+  ]);
+  return new Response(null, { status: 204 });
+}
+
+/**
+ * Finds a shared expense.
+ * @param env The bindings.
+ * @param id The course id.
+ * @param number The number of the shared expense.
+ * @returns The row; 404 when it does not exist (deleted in the meantime).
+ */
+async function findShared(env: Env, id: number, number: number): Promise<SharedRow> {
+  const row = await env.DB.prepare("SELECT * FROM shared_expenses WHERE course_id = ? AND id = ?").bind(id, number).first<SharedRow>();
+  if (!row) throw new HttpError(404, "no such shared expense");
+  return row;
+}
+
+/**
+ * Checks that the caller may change a shared expense: a CdC or the owner may change any, a participant only theirs.
+ * @param row The shared expense.
+ * @param role The role of the caller.
+ * @param personId The caller's share number, or null for the owner.
+ */
+function checkSharedRights(row: SharedRow, role: Role, personId: number | null): void {
+  if (role !== "reader") return;
+  if (row.author_id === null || row.author_id !== personId) throw new HttpError(403, "only its author or a CdC can change it");
+}
+
+/**
+ * Builds the statement that counts a change of the shared expenses: it bumps their revision (so that polling phones
+ * see it) and the change time of the course (so that the retention counts from the last activity).
+ * @param env The bindings.
+ * @param id The course id.
+ * @returns The UPDATE statement, returning the new revision.
+ */
+function bumpShared(env: Env, id: number): D1PreparedStatement {
+  return env.DB.prepare("UPDATE courses SET shared_rev = shared_rev + 1, updated_at = ? WHERE id = ? RETURNING shared_rev")
+    .bind(Date.now(), id);
+}
+
+/**
+ * Reads the new revision from the result of {@link bumpShared}.
+ * @param result The batch result of the UPDATE.
+ * @returns The new revision of the shared expenses.
+ */
+function sharedRevision(result: D1Result): number {
+  return (result.results[0] as { shared_rev: number }).shared_rev;
 }
 
 // ----- Authorisation -----
@@ -259,15 +412,20 @@ async function authorise(request: Request, env: Env, id: number): Promise<{ row:
 }
 
 /**
- * Builds the course body returned by GET and by a 409.
+ * Builds the course body returned by GET and by a 409, with the shared expenses.
+ * @param env The bindings.
  * @param row The course row.
  * @param role The role of the caller.
  * @param personId The caller's share number, or null.
  * @returns The JSON body.
  */
-function courseBody(row: CourseRow, role: Role, personId: number | null): object {
+async function courseBody(env: Env, row: CourseRow, role: Role, personId: number | null): Promise<object> {
+  const shared = await env.DB.prepare("SELECT id, author_id, doc, blob FROM shared_expenses WHERE course_id = ? ORDER BY id")
+    .bind(row.id).all<SharedRow>();
   return {
     revision: row.rev,
+    sharedRevision: row.shared_rev,
+    shared: shared.results.map((s) => ({ id: s.id, author: s.author_id, document: JSON.parse(s.doc), blob: s.blob })),
     document: JSON.parse(row.doc),
     privateBlob: row.private_blob,
     // Readers could not decrypt it anyway: do not send it.
@@ -319,6 +477,23 @@ function readCourse(body: Record<string, unknown>): { doc: SharedDocument; docTe
 }
 
 /**
+ * Reads and checks the document and the encrypted label of a shared expense.
+ * @param body The request body.
+ * @returns The random id of the expense ("Id" of the document), the document text and the blob.
+ */
+function readShared(body: Record<string, unknown>): { uid: string; docText: string; blob: string } {
+  const doc = body.document;
+  if (!doc || typeof doc !== "object" || Array.isArray(doc)) throw new HttpError(400, "document required");
+  const uid = (doc as { Id?: unknown }).Id;
+  if (typeof uid !== "string" || !/^[0-9a-fA-F-]{32,36}$/.test(uid)) throw new HttpError(400, "document.Id must be a GUID");
+  const docText = JSON.stringify(doc);
+  if (docText.length > MAX_SHARED_DOCUMENT) throw new HttpError(413, "document too large");
+  const blob = readBlob(body.blob, true)!;
+  if (blob.length > MAX_SHARED_BLOB) throw new HttpError(413, "blob too large");
+  return { uid: uid.toLowerCase(), docText, blob };
+}
+
+/**
  * Checks an encrypted blob: base64url text within the size limit.
  * @param value The value from the body.
  * @param required Whether the blob must be present.
@@ -326,7 +501,7 @@ function readCourse(body: Record<string, unknown>): { doc: SharedDocument; docTe
  */
 function readBlob(value: unknown, required: boolean): string | null {
   if (value === undefined || value === null) {
-    if (required) throw new HttpError(400, "privateBlob required");
+    if (required) throw new HttpError(400, "blob required");
     return null;
   }
   if (typeof value !== "string" || !/^[A-Za-z0-9_-]+$/.test(value)) throw new HttpError(400, "blobs must be base64url");

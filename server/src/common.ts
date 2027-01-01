@@ -27,6 +27,15 @@ export const MAX_BLOB = 128 * 1024;
 /** Most people in a course. */
 export const MAX_PEOPLE = 100;
 
+/** Most shared expenses in a course. */
+export const MAX_SHARED = 200;
+
+/** Largest accepted document of a shared expense (JSON text), in characters. */
+export const MAX_SHARED_DOCUMENT = 4 * 1024;
+
+/** Largest accepted encrypted label of a shared expense, in characters. */
+export const MAX_SHARED_BLOB = 4 * 1024;
+
 /** A course unchanged for this long is deleted by the daily clean-up (90 days, in ms). */
 export const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
 
@@ -38,8 +47,9 @@ export const RETENTION_MS = 90 * 24 * 60 * 60 * 1000;
  */
 export async function deleteExpired(env: Env, now: number): Promise<number> {
   const limit = now - RETENTION_MS;
-  // Tokens first: D1 does not enforce foreign keys by default, so the cascade cannot be relied on.
+  // Tokens and shared expenses first: D1 does not enforce foreign keys by default, so the cascade cannot be relied on.
   await env.DB.prepare("DELETE FROM tokens WHERE course_id IN (SELECT id FROM courses WHERE updated_at < ?)").bind(limit).run();
+  await env.DB.prepare("DELETE FROM shared_expenses WHERE course_id IN (SELECT id FROM courses WHERE updated_at < ?)").bind(limit).run();
   const result = await env.DB.prepare("DELETE FROM courses WHERE updated_at < ?").bind(limit).run();
   return result.meta.changes ?? 0;
 }

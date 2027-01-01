@@ -2,7 +2,7 @@
 import { SELF } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
-import { deleteExpired, MAX_PEOPLE, RETENTION_MS, sha256 } from "../src/common";
+import { deleteExpired, MAX_PEOPLE, MAX_SHARED, RETENTION_MS, sha256 } from "../src/common";
 
 const BASE = "https://fraiscas.example";
 
@@ -162,6 +162,96 @@ describe("courses", () => {
   });
 });
 
+describe("shared expenses", () => {
+  /** A shared expense document, as the app sends it (the label is in the blob). */
+  function expense(uid = crypto.randomUUID(), amount = 84) {
+    return { document: { Id: uid, Amount: amount, PayerId: "p", ForIds: ["a", "b"] }, blob: "bGFiZWw" };
+  }
+
+  it("lets any member add one, numbered by the server with the caller as author", async () => {
+    const { id, tokens } = await createSample();
+    const first = await call("POST", `/courses/${id}/shared`, tokens.reader, expense());
+    expect(first.status).toBe(201);
+    expect(await first.json()).toEqual({ id: 1, sharedRevision: 1 });
+    const second = await call("POST", `/courses/${id}/shared`, tokens.owner, expense());
+    expect(await second.json()).toEqual({ id: 2, sharedRevision: 2 });
+
+    const course = await (await call("GET", `/courses/${id}`, tokens.other)).json<any>();
+    expect(course.sharedRevision).toBe(2);
+    expect(course.shared).toMatchObject([{ id: 1, author: 2, blob: "bGFiZWw" }, { id: 2, author: null }]);
+    expect(course.shared[0].document.Amount).toBe(84);
+  });
+
+  it("returns the same number when the same expense is sent again", async () => {
+    const { id, tokens } = await createSample();
+    const body = expense();
+    await call("POST", `/courses/${id}/shared`, tokens.reader, body);
+    const again = await call("POST", `/courses/${id}/shared`, tokens.reader, body);
+    expect(again.status).toBe(200);
+    expect(await again.json()).toEqual({ id: 1, sharedRevision: 1 });
+  });
+
+  it("lets only the author or a CdC change or delete one", async () => {
+    const { id, tokens } = await createSample();
+    const uid = crypto.randomUUID();
+    await call("POST", `/courses/${id}/shared`, tokens.reader, expense(uid));
+
+    expect((await call("PUT", `/courses/${id}/shared/1`, tokens.other, expense(uid, 1))).status).toBe(403);
+    expect((await call("DELETE", `/courses/${id}/shared/1`, tokens.other)).status).toBe(403);
+    const mine = await call("PUT", `/courses/${id}/shared/1`, tokens.reader, expense(uid, 90));
+    expect(await mine.json()).toEqual({ sharedRevision: 2 });
+    expect((await call("PUT", `/courses/${id}/shared/1`, tokens.cdc, expense(uid, 95))).status).toBe(200);
+    expect((await call("PUT", `/courses/${id}/shared/1`, tokens.cdc, expense(crypto.randomUUID()))).status).toBe(400);
+
+    const course = await (await call("GET", `/courses/${id}`, tokens.reader)).json<any>();
+    expect(course.shared[0].document.Amount).toBe(95);
+    expect((await call("DELETE", `/courses/${id}/shared/1`, tokens.cdc)).status).toBe(204);
+    expect((await call("DELETE", `/courses/${id}/shared/1`, tokens.cdc)).status).toBe(404);
+  });
+
+  it("keeps an expense of the owner out of the participants' reach", async () => {
+    const { id, tokens } = await createSample();
+    const uid = crypto.randomUUID();
+    await call("POST", `/courses/${id}/shared`, tokens.owner, expense(uid));
+    expect((await call("PUT", `/courses/${id}/shared/1`, tokens.reader, expense(uid, 1))).status).toBe(403);
+  });
+
+  it("answers 304 until a shared expense changes, and still understands the revision alone", async () => {
+    const { id, tokens } = await createSample();
+    expect((await call("GET", `/courses/${id}`, tokens.reader, undefined, { "If-None-Match": '"1.0"' })).status).toBe(304);
+    await call("POST", `/courses/${id}/shared`, tokens.reader, expense());
+    expect((await call("GET", `/courses/${id}`, tokens.reader, undefined, { "If-None-Match": '"1.0"' })).status).toBe(200);
+    expect((await call("GET", `/courses/${id}`, tokens.reader, undefined, { "If-None-Match": '"1.1"' })).status).toBe(304);
+    expect((await call("GET", `/courses/${id}`, tokens.reader, undefined, { "If-None-Match": '"1"' })).status).toBe(304);
+  });
+
+  it("refuses revoked people, bad documents and too many expenses", async () => {
+    const { id, tokens } = await createSample();
+    await call("PUT", `/courses/${id}`, tokens.owner, {
+      document: sampleDocument([{ ShareId: 1, IsLeader: true }, { ShareId: 2, IsLeader: false }]), privateBlob: "eA",
+    }, { "If-Match": '"1"' });
+    expect((await call("POST", `/courses/${id}/shared`, tokens.other, expense())).status).toBe(401);
+    expect((await call("POST", `/courses/${id}/shared`, tokens.reader, { document: { Id: "x" }, blob: "eA" })).status).toBe(400);
+    expect((await call("POST", `/courses/${id}/shared`, tokens.reader, { document: { Id: crypto.randomUUID() } })).status).toBe(400);
+    expect((await call("POST", `/courses/${id}/shared`, tokens.reader,
+      { document: { Id: crypto.randomUUID(), Pad: "x".repeat(5000) }, blob: "eA" })).status).toBe(413);
+
+    const rows = Array.from({ length: MAX_SHARED }, (_, i) =>
+      env.DB.prepare("INSERT INTO shared_expenses (course_id, id, uid, author_id, doc, blob) VALUES (?, ?, ?, 2, '{}', 'eA')")
+        .bind(id, i + 1, crypto.randomUUID()));
+    await env.DB.batch(rows);
+    expect((await call("POST", `/courses/${id}/shared`, tokens.reader, expense())).status).toBe(413);
+  });
+
+  it("deletes the shared expenses with their course", async () => {
+    const { id, tokens } = await createSample();
+    await call("POST", `/courses/${id}/shared`, tokens.reader, expense());
+    await call("DELETE", `/courses/${id}`, tokens.owner);
+    const left = await env.DB.prepare("SELECT COUNT(*) AS n FROM shared_expenses WHERE course_id = ?").bind(id).first<{ n: number }>();
+    expect(left?.n).toBe(0);
+  });
+});
+
 describe("validation", () => {
   it("refuses too many people, duplicate share numbers, and blobs that are not base64url", async () => {
     const hash = await sha256("o");
@@ -186,6 +276,8 @@ describe("retention", () => {
     const old = await createSample();
     const recent = await createSample();
     const now = Date.now();
+    await call("POST", `/courses/${old.id}/shared`, old.tokens.reader,
+      { document: { Id: crypto.randomUUID() }, blob: "eA" });
     await env.DB.prepare("UPDATE courses SET updated_at = ? WHERE id = ?").bind(now - RETENTION_MS - 1000, old.id).run();
 
     expect(await deleteExpired(env, now)).toBe(1);
@@ -193,6 +285,8 @@ describe("retention", () => {
     expect((await call("GET", `/courses/${recent.id}`, recent.tokens.owner)).status).toBe(200);
     const left = await env.DB.prepare("SELECT COUNT(*) AS n FROM tokens WHERE course_id = ?").bind(old.id).first<{ n: number }>();
     expect(left?.n).toBe(0);
+    const shared = await env.DB.prepare("SELECT COUNT(*) AS n FROM shared_expenses WHERE course_id = ?").bind(old.id).first<{ n: number }>();
+    expect(shared?.n).toBe(0);
   });
 });
 

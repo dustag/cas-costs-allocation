@@ -126,9 +126,10 @@ iOS needs a Mac with Xcode, locally; without a Mac, GitHub Actions builds it (se
 - **android**: release APK (`FraisCAS-android` artifact, to sideload) and Android App Bundle
   (`FraisCAS-android-aab` artifact, to upload to the Play Console), signed with the upload key
   (see "Android signing" below), or with the debug key when the secrets are missing;
-- **ios**: compiles the iOS code (C# only) on a Windows runner. A full iOS build needs Xcode 27.3, which the
-  GitHub macOS runners do not have yet. Installing on an iPhone (TestFlight) will also need an Apple Developer
-  account, a certificate and a provisioning profile.
+- **ios**: full build on the `xcode-27` macOS runner (the .NET 11 iOS workload needs Xcode 27). With the signing
+  secrets (see "iOS signing" below), publishes the `FraisCAS-ios-ipa` artifact, an `.ipa` signed for the App Store
+  (upload it to App Store Connect with Apple's Transporter app, then distribute it through TestFlight); without
+  them, builds for the simulator, unsigned.
 
 ### Android signing
 
@@ -151,6 +152,39 @@ Then add four repository secrets (Settings › Secrets and variables › Actions
 
 Each upload to Google Play needs a higher build number: increase `ApplicationVersion` in
 `src/FraisCAS.App/FraisCAS.App.csproj`.
+
+### iOS signing
+
+The App Store build needs an **Apple Distribution** certificate and an **App Store** provisioning profile. Both
+can be made without a Mac:
+
+1. Create a private key and a certificate signing request (keep the key safe, outside the repository):
+   ```
+   openssl genrsa -out apple_distribution.key 2048
+   openssl req -new -key apple_distribution.key -out apple_distribution.csr -subj "/CN=FraisCAS distribution/C=CH"
+   ```
+2. In the Apple Developer portal (Certificates, IDs & Profiles), create an **Apple Distribution** certificate
+   from the CSR and download it (`apple_distribution.cer`).
+3. Combine the certificate and the key into a `.p12` (`-legacy`: macOS refuses the default OpenSSL 3 encryption):
+   ```
+   openssl x509 -inform DER -in apple_distribution.cer -out apple_distribution.pem
+   openssl pkcs12 -export -legacy -inkey apple_distribution.key -in apple_distribution.pem -out apple_distribution.p12
+   ```
+4. Register the App ID `ch.dustag.cascostsallocation` (Identifiers; In-App Purchase is enabled by default), then
+   create an **App Store Connect** distribution profile for it with the certificate above (Profiles), and
+   download it (`.mobileprovision`).
+
+Then add three repository secrets:
+
+| Secret | Value |
+| --- | --- |
+| `IOS_CERTIFICATE_P12_BASE64` | the `.p12` encoded in Base64 (`base64 -w0 apple_distribution.p12`) |
+| `IOS_CERTIFICATE_PASSWORD` | the `.p12` password |
+| `IOS_PROVISIONING_PROFILE_BASE64` | the profile encoded in Base64 (`base64 -w0 FraisCAS_AppStore.mobileprovision`) |
+
+The certificate expires after one year: renew it (new CSR), then update the two certificate secrets and the profile
+(a profile is tied to its certificate). The **Apple Development** certificate is only needed to debug on an iPhone
+from a Mac. Like Google Play, App Store Connect needs a higher `ApplicationVersion` for each upload.
 
 ## Privacy
 

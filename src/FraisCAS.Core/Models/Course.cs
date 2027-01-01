@@ -67,6 +67,11 @@ public sealed class Course : IJsonOnDeserialized
     /// <summary>Gets or sets the expenses of the course.</summary>
     public List<Expense> Expenses { get; set; } = [];
 
+    /// <summary>
+    /// Gets or sets the expenses shared among members outside the tour rules (meals, café…), which any member can add.
+    /// </summary>
+    public List<SharedExpense> SharedExpenses { get; set; } = [];
+
     /// <summary>Gets or sets the online sharing state of the course, or null for a course kept on this phone only.</summary>
     public CourseSharing? Sharing { get; set; }
 

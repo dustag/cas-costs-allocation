@@ -20,14 +20,36 @@ public sealed record SettlementLine(
     Person? Payer,
     int IndependentCount = 0);
 
-/// <summary>Balance of one person: Paid = money advanced; Share = part owed; Net &gt; 0: receives, Net &lt; 0: must pay.</summary>
-/// <param name="Person">The person.</param>
-/// <param name="Paid">The total amount advanced by the person, in CHF.</param>
-/// <param name="Share">The total share owed by the person, in CHF.</param>
-public sealed record PersonBalance(Person Person, decimal Paid, decimal Share)
+/// <summary>One shared expense of a settlement (<see cref="Course.SharedExpenses"/>).</summary>
+/// <param name="Expense">The shared expense.</param>
+/// <param name="Amount">The amount in CHF, rounded to the centime.</param>
+/// <param name="Payer">The person to reimburse, or null if the payer is not (or no longer) in the course.</param>
+/// <param name="Members">The people of the course who share it, in the order of the course.</param>
+public sealed record SharedSettlementLine(SharedExpense Expense, decimal Amount, Person? Payer, IReadOnlyList<Person> Members)
 {
-    /// <summary>Gets the net balance (Paid − Share): positive if the person receives money, negative if they must pay.</summary>
-    public decimal Net => Paid - Share;
+    /// <summary>Gets the part of each member, in CHF, unrounded; 0 without members.</summary>
+    public decimal PerMember => Members.Count == 0 ? 0m : Amount / Members.Count;
+}
+
+/// <summary>
+/// Balance of one person: Paid = money advanced; Share = part owed; Net &gt; 0: receives, Net &lt; 0: must pay.
+/// The course costs and the shared expenses are kept apart, since only the former follow the tour rules.
+/// </summary>
+/// <param name="Person">The person.</param>
+/// <param name="Paid">The course costs advanced by the person, in CHF.</param>
+/// <param name="Share">The share of the course costs owed by the person, in CHF.</param>
+/// <param name="SharedPaid">The shared expenses advanced by the person, in CHF.</param>
+/// <param name="SharedShare">The share of the shared expenses owed by the person, in CHF.</param>
+public sealed record PersonBalance(Person Person, decimal Paid, decimal Share, decimal SharedPaid = 0m, decimal SharedShare = 0m)
+{
+    /// <summary>Gets the net balance of the course costs alone (Paid − Share).</summary>
+    public decimal CourseNet => Paid - Share;
+
+    /// <summary>Gets the net balance of the shared expenses alone (SharedPaid − SharedShare).</summary>
+    public decimal SharedNet => SharedPaid - SharedShare;
+
+    /// <summary>Gets the overall net balance: positive if the person receives money, negative if they must pay.</summary>
+    public decimal Net => CourseNet + SharedNet;
 }
 
 /// <summary>A money transfer to make between two people.</summary>
@@ -88,6 +110,8 @@ public enum SettlementWarning
     ExpenseWithoutPayer,
     /// <summary>The course only has leaders, so costs are split among everyone.</summary>
     NoParticipantsOnlyLeaders,
+    /// <summary>A shared expense has no payer in the course, or nobody to share it, and is left out of the balances.</summary>
+    SharedExpenseIncomplete,
 }
 
 /// <summary>Result of <see cref="SettlementCalculator.Compute(Course)"/>.</summary>
@@ -99,14 +123,30 @@ public sealed class Settlement
     /// <summary>Gets the balance of every person of the course.</summary>
     public required IReadOnlyList<PersonBalance> Balances { get; init; }
 
-    /// <summary>Gets the transfers that settle all balances.</summary>
+    /// <summary>
+    /// Gets the transfers that settle all balances; only the course costs when <see cref="PaymentsThroughLeader"/>
+    /// (the shared expenses are then in <see cref="SharedTransfers"/>).
+    /// </summary>
     public required IReadOnlyList<Transfer> Transfers { get; init; }
+
+    /// <summary>Gets the shared expenses with a positive amount, in the order of the course.</summary>
+    public IReadOnlyList<SharedSettlementLine> SharedLines { get; init; } = [];
+
+    /// <summary>
+    /// Gets the transfers that settle the shared expenses directly between people, when the course costs go through
+    /// the main leader (<see cref="PaymentsThroughLeader"/>); empty otherwise, since they are then in
+    /// <see cref="Transfers"/>.
+    /// </summary>
+    public IReadOnlyList<Transfer> SharedTransfers { get; init; } = [];
 
     /// <summary>Gets the warnings to show to the user.</summary>
     public required IReadOnlyList<SettlementWarning> Warnings { get; init; }
 
-    /// <summary>Gets the total of all expense lines, in CHF.</summary>
+    /// <summary>Gets the total of all expense lines of the course, in CHF, without the shared expenses.</summary>
     public decimal Total => Lines.Sum(l => l.Amount);
+
+    /// <summary>Gets the total of the shared expenses, in CHF.</summary>
+    public decimal SharedTotal => SharedLines.Sum(l => l.Amount);
 
     /// <summary>Gets the number of participants (non-leaders).</summary>
     public int ParticipantCount { get; init; }
@@ -259,15 +299,30 @@ public static class SettlementCalculator
             MainLeader = claim.MainLeader, Leaders = claim.Leaders, Contributions = claim.Contributions, Casco = casco,
         };
 
-        var balances = people.Select(x => new PersonBalance(x, paid[x.Id], share[x.Id])).ToList();
+        var sharedPaid = people.ToDictionary(x => x.Id, _ => 0m);
+        var sharedShare = people.ToDictionary(x => x.Id, _ => 0m);
+        var sharedLines = AddSharedExpenses(course, sharedPaid, sharedShare, warnings);
+
+        var balances = people.Select(x => new PersonBalance(x, paid[x.Id], share[x.Id], sharedPaid[x.Id], sharedShare[x.Id])).ToList();
+
+        // The shared expenses are settled with the course costs, in one list of transfers (fewer transfers). When the
+        // course costs go through the main leader, they are settled directly between people instead: the leader has
+        // no reason to collect the café bill of the others.
+        var through = course.PaymentsThroughLeader && mainLeader is not null;
+        var transfers = through
+            ? ComputeTransfersThrough(balances.Select(b => b with { SharedPaid = 0m, SharedShare = 0m }), mainLeader!, p.RoundingStep)
+            : ComputeTransfers(balances, p.RoundingStep);
+        var sharedTransfers = through
+            ? ComputeTransfers(balances.Select(b => b with { Paid = 0m, Share = 0m }), p.RoundingStep)
+            : [];
 
         return new Settlement
         {
             Lines = lines,
             Balances = balances,
-            Transfers = course.PaymentsThroughLeader && mainLeader is not null
-                ? ComputeTransfersThrough(balances, mainLeader, p.RoundingStep)
-                : ComputeTransfers(balances, p.RoundingStep),
+            Transfers = transfers,
+            SharedLines = sharedLines,
+            SharedTransfers = sharedTransfers,
             Warnings = warnings,
             ParticipantCount = participants.Count,
             LeaderCount = people.Count - participants.Count,
@@ -277,6 +332,40 @@ public static class SettlementCalculator
             MainLeader = mainLeader,
             PaymentsThroughLeader = course.PaymentsThroughLeader && mainLeader is not null,
         };
+    }
+
+    /// <summary>
+    /// Splits the shared expenses of the course in equal parts among the people each one was for. They follow no tour
+    /// rule: leaders pay their part like anyone else, and nothing reaches the course lines or the claim to the section.
+    /// </summary>
+    /// <param name="course">The course.</param>
+    /// <param name="paid">The shared expenses advanced, by person id; updated in place.</param>
+    /// <param name="share">The shares of the shared expenses owed, by person id; updated in place.</param>
+    /// <param name="warnings">The warnings; <see cref="SettlementWarning.SharedExpenseIncomplete"/> is added when needed.</param>
+    /// <returns>The shared expenses with a positive amount.</returns>
+    private static List<SharedSettlementLine> AddSharedExpenses(Course course, Dictionary<Guid, decimal> paid,
+        Dictionary<Guid, decimal> share, List<SettlementWarning> warnings)
+    {
+        var lines = new List<SharedSettlementLine>();
+        foreach (var expense in course.SharedExpenses)
+        {
+            var amount = Math.Round(expense.Amount, 2, MidpointRounding.AwayFromZero);
+            if (amount <= 0) continue;
+            // People removed from the course since simply drop out of the expense.
+            var members = course.People.Where(x => expense.ForIds.Contains(x.Id)).ToList();
+            var payer = course.People.FirstOrDefault(x => x.Id == expense.PayerId);
+            lines.Add(new SharedSettlementLine(expense, amount, payer, members));
+            if (payer is null || members.Count == 0)
+            {
+                if (!warnings.Contains(SettlementWarning.SharedExpenseIncomplete))
+                    warnings.Add(SettlementWarning.SharedExpenseIncomplete);
+                continue; // nobody to reimburse or nobody to pay: left out of the balances
+            }
+            paid[payer.Id] += amount;
+            // Shares are kept unrounded so that balances sum exactly to zero; only transfers are rounded.
+            foreach (var m in members) share[m.Id] += amount / members.Count;
+        }
+        return lines;
     }
 
     /// <summary>

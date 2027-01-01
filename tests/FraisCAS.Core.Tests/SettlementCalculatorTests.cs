@@ -505,4 +505,115 @@ public class SettlementCalculatorTests
         Assert.False(s.PaymentsThroughLeader);
         Assert.Equal((b, a, 25m), s.Transfers.Single() is var t ? (t.From, t.To, t.Amount) : default);
     }
+
+    // ----- Shared expenses (meals, café…), outside the tour rules -----
+
+    /// <summary>
+    /// A shared expense is split in equal parts among the people it was for, leaders included, and settled with the
+    /// course costs in one list of transfers.
+    /// </summary>
+    [Fact]
+    public void Shared_expense_is_split_equally_and_settled_with_the_course()
+    {
+        var (course, leader, a, b, c) = Sample();
+        course.Parameters.RoundingStep = 0m;
+        // Leader's car: 60.– split among A, B, C (20.– each). A pays the meal of the leader, A and B: 84.– (28.– each).
+        course.Expenses.Add(new CarExpense { PayerId = leader.Id, Kilometers = 120 });
+        course.SharedExpenses.Add(new SharedExpense
+        {
+            Label = "Repas", Amount = 84m, PayerId = a.Id, ForIds = [leader.Id, a.Id, b.Id],
+        });
+
+        var s = SettlementCalculator.Compute(course);
+
+        var line = Assert.Single(s.SharedLines);
+        Assert.Equal(84m, line.Amount);
+        Assert.Equal(a, line.Payer);
+        Assert.Equal([leader, a, b], line.Members);
+        Assert.Equal(28m, line.PerMember);
+        Assert.Equal(84m, s.SharedTotal);
+        // The course costs are unchanged.
+        Assert.Equal(60m, s.Total);
+        Assert.Equal(20m, s.Balances.Single(x => x.Person == a).Share);
+        Assert.Equal(28m, s.Balances.Single(x => x.Person == leader).SharedShare);
+        // Leader: +60 − 28 = +32; A: −20 + 84 − 28 = +36; B: −20 − 28 = −48; C: −20.
+        Assert.Equal([32m, 36m, -48m, -20m], s.Balances.Select(x => x.Net));
+        Assert.Empty(s.SharedTransfers);
+        Assert.Equal(0m, s.Transfers.Where(t => t.To == leader).Sum(t => t.Amount) - 32m);
+        Assert.Equal(0m, s.Transfers.Where(t => t.To == a).Sum(t => t.Amount) - 36m);
+    }
+
+    /// <summary>Shared expenses never count in the claim to the section or in the contributions (Neuchâtel art. 6, 8, 9).</summary>
+    [Fact]
+    public void Shared_expense_stays_out_of_the_section_claim()
+    {
+        var (course, main, _, participants) = NeuchatelSample(4, withDeputy: false, days: 2);
+        course.Expenses.Add(new LeaderOvernightExpense { PayerId = main.Id, Nights = 1, PricePerNight = 95m });
+        var before = SettlementCalculator.Compute(course).Claim!.Balance;
+        course.SharedExpenses.Add(new SharedExpense
+        {
+            Label = "Cafés", Amount = 18.50m, PayerId = main.Id, ForIds = [main.Id, .. participants.Select(x => x.Id)],
+        });
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.Equal(before, s.Claim!.Balance);
+        Assert.DoesNotContain(s.Lines, l => l.Amount == 18.50m);
+        Assert.Equal(3.70m, s.Balances.Single(x => x.Person == participants[0]).SharedShare);
+    }
+
+    /// <summary>
+    /// When the course costs go through the main leader, the shared expenses are settled directly between people,
+    /// in their own list of transfers.
+    /// </summary>
+    [Fact]
+    public void Shared_expenses_are_settled_apart_when_payments_go_through_the_leader()
+    {
+        var (course, leader, a, b, c) = Sample();
+        course.Parameters.RoundingStep = 0m;
+        course.PaymentsThroughLeader = true;
+        course.Expenses.Add(new GuideExpense { PayerId = a.Id, Amount = 90m }); // 30.– each for A, B, C
+        course.SharedExpenses.Add(new SharedExpense { Label = "Bière", Amount = 10m, PayerId = b.Id, ForIds = [b.Id, c.Id] });
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.Equal([(b, leader, 30m), (c, leader, 30m), (leader, a, 60m)],
+            s.Transfers.Select(t => (t.From, t.To, t.Amount)).OrderBy(t => t.Amount).ThenBy(t => t.From.Name));
+        Assert.Equal((c, b, 5m), s.SharedTransfers.Single() is var t ? (t.From, t.To, t.Amount) : default);
+    }
+
+    /// <summary>
+    /// A person removed from the course drops out of the shared expense; an expense whose payer is gone, or that is
+    /// for nobody, is listed with a warning and left out of the balances.
+    /// </summary>
+    [Fact]
+    public void Shared_expense_with_removed_people_or_nobody_is_flagged()
+    {
+        var (course, leader, a, b, _) = Sample();
+        var gone = Guid.NewGuid();
+        course.SharedExpenses.Add(new SharedExpense { Label = "Pique-nique", Amount = 30m, PayerId = a.Id, ForIds = [a.Id, b.Id, gone] });
+        course.SharedExpenses.Add(new SharedExpense { Label = "Thé", Amount = 8m, PayerId = gone, ForIds = [a.Id] });
+        course.SharedExpenses.Add(new SharedExpense { Label = "Vide", Amount = 5m, PayerId = leader.Id, ForIds = [] });
+        course.SharedExpenses.Add(new SharedExpense { Label = "Zéro", Amount = 0m, PayerId = a.Id, ForIds = [a.Id] });
+
+        var s = SettlementCalculator.Compute(course);
+
+        Assert.Equal(3, s.SharedLines.Count);
+        Assert.Equal(15m, s.SharedLines[0].PerMember);
+        Assert.Null(s.SharedLines[1].Payer);
+        Assert.Empty(s.SharedLines[2].Members);
+        Assert.Contains(SettlementWarning.SharedExpenseIncomplete, s.Warnings);
+        Assert.Equal(15m, s.Balances.Single(x => x.Person == b).SharedShare);
+        Assert.Equal(0m, s.Balances.Single(x => x.Person == leader).SharedPaid);
+        Assert.Equal(0m, s.Balances.Sum(x => x.Net));
+    }
+
+    /// <summary>A course saved before shared expenses existed reads with an empty list.</summary>
+    [Fact]
+    public void Old_course_file_has_no_shared_expenses()
+    {
+        var course = JsonSerializer.Deserialize<Course>("""{"Title":"Ancienne","People":[],"Expenses":[]}""")!;
+
+        Assert.Empty(course.SharedExpenses);
+    }
 }

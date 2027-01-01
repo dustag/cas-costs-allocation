@@ -24,8 +24,11 @@ public partial class SettingsViewModel : ObservableObject
     /// </summary>
     public bool ShowSponsors => !TipService.IsSupported;
 
-    /// <summary>Whether the in-app purchase tips are shown (Android, iOS).</summary>
-    public bool ShowTips => TipService.IsSupported;
+    /// <summary>Whether the in-app purchase tips are shown: on Android and iOS, once the store has listed them.</summary>
+    public bool ShowTips => Tips.Count > 0;
+
+    /// <summary>Whether the text asking for support is shown: with the GitHub Sponsors button or the tips.</summary>
+    public bool ShowSupportHelp => ShowSponsors || ShowTips;
 
     /// <summary>The tip buttons, with the store price once it is known.</summary>
     public ObservableCollection<TipButton> Tips { get; } = [];
@@ -59,21 +62,19 @@ public partial class SettingsViewModel : ObservableObject
         // Set the backing fields so that the initial values do not re-apply the language or re-ask the consent.
         languageIndex = Math.Max(0, Array.IndexOf(Codes, settings.Language));
         onlineMode = online.IsEnabled;
-        // The buttons show at once with their names; LoadTipsAsync adds the prices.
-        if (ShowTips) SetTips(TipService.ProductIds.Select(id => new TipProduct(id, null)));
     }
 
     /// <summary>Asks the store for the tip prices, the first time the page appears (Android, iOS).</summary>
     /// <returns>A task that completes when the buttons show the prices, or when the store did not answer.</returns>
     public async Task LoadTipsAsync()
     {
-        if (!ShowTips || _tipsLoaded) return;
+        if (!TipService.IsSupported || _tipsLoaded) return;
         _tipsLoaded = true;
         SetTips(await _tips.GetProductsAsync());
     }
 
     /// <summary>Replaces the tip buttons.</summary>
-    /// <param name="products">The tips, with or without their prices.</param>
+    /// <param name="products">The tips the store sells, with their prices.</param>
     private void SetTips(IEnumerable<TipProduct> products)
     {
         Tips.Clear();
@@ -88,6 +89,8 @@ public partial class SettingsViewModel : ObservableObject
             Tips.Add(new TipButton(product.ProductId,
                 product.Price is null ? name : LocalizationManager.T("Tip_WithPrice", name, product.Price)));
         }
+        OnPropertyChanged(nameof(ShowTips));
+        OnPropertyChanged(nameof(ShowSupportHelp));
     }
 
     /// <summary>Pays a tip through the store, then thanks the user or explains why it did not work.</summary>
@@ -96,7 +99,17 @@ public partial class SettingsViewModel : ObservableObject
     [RelayCommand]
     private async Task BuyTipAsync(string productId)
     {
-        var result = await _tips.BuyAsync(productId);
+        TipResult result;
+        try
+        {
+            result = await _tips.BuyAsync(productId);
+        }
+        catch (Exception ex)
+        {
+            // A command exception would close the app: a failed tip is only reported.
+            MauiProgram.LogCrash(ex);
+            result = TipResult.Unavailable;
+        }
         var message = result switch
         {
             TipResult.Thanks => "Tip_Thanks",

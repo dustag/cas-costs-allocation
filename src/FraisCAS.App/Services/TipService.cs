@@ -52,10 +52,10 @@ public sealed class TipService
     public static bool IsSupported =>
         DeviceInfo.Current.Platform == DevicePlatform.Android || DeviceInfo.Current.Platform == DevicePlatform.iOS;
 
-    /// <summary>Gets the tips with their prices from the store.</summary>
+    /// <summary>Gets the tips the store sells, with their prices.</summary>
     /// <returns>
-    /// The tips in <see cref="ProductIds"/> order. A tip whose price the store did not give (offline, product not
-    /// configured yet) has a null price; it can still be tried.
+    /// The tips in <see cref="ProductIds"/> order, only those the store knows: none while the products are not
+    /// created in the store yet, when the device has no store account, or offline.
     /// </returns>
     public async Task<IReadOnlyList<TipProduct>> GetProductsAsync()
     {
@@ -72,7 +72,7 @@ public sealed class TipService
         }
         catch (Exception)
         {
-            // Prices are only a hint next to the buttons: without them, the buttons still try the purchase.
+            // No store answer: no tip is offered (the store would refuse to sell it anyway).
         }
         finally
         {
@@ -81,7 +81,7 @@ public sealed class TipService
 #else
         await Task.CompletedTask;
 #endif
-        return ProductIds.Select(id => new TipProduct(id, prices.GetValueOrDefault(id))).ToList();
+        return ProductIds.Where(prices.ContainsKey).Select(id => new TipProduct(id, prices[id])).ToList();
     }
 
     /// <summary>Opens the store sheet to pay a tip, then hands the tip back to the store so it can be bought again.</summary>
@@ -105,15 +105,26 @@ public sealed class TipService
                 return TipResult.Pending;
             if (purchase.State is not (PurchaseState.Purchased or PurchaseState.Restored)) return TipResult.Cancelled;
 
-            await FinishAsync(billing, purchase);
+            try
+            {
+                await FinishAsync(billing, purchase);
+            }
+            catch (Exception ex)
+            {
+                // The tip is paid: a failure to hand it back is retried by FinishLeftoversAsync at the next tip.
+                MauiProgram.LogCrash(ex);
+            }
             return TipResult.Thanks;
         }
         catch (InAppBillingPurchaseException ex) when (ex.PurchaseError == PurchaseError.UserCancelled)
         {
             return TipResult.Cancelled;
         }
-        catch (InAppBillingPurchaseException)
+        catch (Exception ex)
         {
+            // Any other failure (product not created in the store: ArgumentException "… does not exist", store
+            // error): tell the user instead of letting the exception close the app.
+            MauiProgram.LogCrash(ex);
             return TipResult.Unavailable;
         }
         finally

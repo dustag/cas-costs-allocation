@@ -199,7 +199,8 @@ Frais CAS is free, with no ads and no account. Tips help pay the store fees (Goo
 - **Android and iOS**: Settings › Feedback offers three tips through the store's in-app purchase ("Un café",
   "Un repas", "Une nuitée en cabane"), because Google Play and the App Store require their own billing for money
   given to the developer inside an app. They are consumable products that unlock nothing, with the ids `tip_small`,
-  `tip_medium` and `tip_large`, to be created in the Play Console and in App Store Connect (`TipService`).
+  `tip_medium` and `tip_large`, to be created in the Play Console and in App Store Connect (`TipService`). Only the tips the store lists are shown,
+  so the section stays hidden until the products exist.
 - **Windows and the repository**: [GitHub Sponsors](https://github.com/sponsors/dustag); `.github/FUNDING.yml` adds
   the "Sponsor" button to the repository.
 

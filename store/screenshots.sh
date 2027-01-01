@@ -148,15 +148,32 @@ for L in "${LANGS[@]}"; do
   out="$HERE/screenshots/$L"; mkdir -p "$out"
   "$ADB" shell am force-stop $PKG
 
-  # Demo courses with the titles in this language.
+  # Demo courses with the titles in this language. Their dates are moved forward by whole years (same season,
+  # same order) so that every course is still to come: the list would otherwise put them under "Archives".
   mkdir -p "$TMP/demo"
   for f in "$HERE"/demo/*.json; do
     "$PY" - "$f" "$TMP/demo/$(basename "$f")" "${WEISSMIES[$L]}" "${CHASSERON[$L]}" <<'PY'
-import json, sys
+import datetime, glob, json, os, sys
 src, dst, weissmies, chasseron = sys.argv[1:]
 course = json.load(open(src, encoding="utf-8"))
 if "Weissmies" in course["Title"]: course["Title"] = weissmies
 if "Chasseron" in course["Title"]: course["Title"] = chasseron
+
+def parse(value): return datetime.datetime.fromisoformat(value)
+def shift(value, years):
+    date = parse(value)
+    try: return date.replace(year=date.year + years).isoformat()
+    except ValueError: return date.replace(year=date.year + years, day=28).isoformat()  # 29 February
+
+# Same shift for every demo course: the fewest years that put the earliest one today or later.
+today = datetime.datetime.now()
+earliest = min(parse(json.load(open(p, encoding="utf-8"))["Date"])
+               for p in glob.glob(os.path.join(os.path.dirname(src), "*.json")))
+years = 0
+while parse(shift(earliest.isoformat(), years)) < today.replace(hour=0, minute=0, second=0, microsecond=0):
+    years += 1
+for key in ("Date", "EndDate", "CreatedAt", "UpdatedAt"):
+    if course.get(key): course[key] = shift(course[key], years)
 json.dump(course, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 PY
     push_private "$TMP/demo/$(basename "$f")" files/courses

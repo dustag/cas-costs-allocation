@@ -2,6 +2,7 @@
   "Id": "56310b2b-c070-4421-8c57-db262d4e5e4d",
   "Title": "Traversée du Weissmies",
   "Date": "2026-08-21T00:00:00",
+  "EndDate": "2026-08-22T00:00:00",
   "Notes": null,
   "SectionId": "7a9407c8-07b6-43f8-9d01-39fb59dca800",
   "SectionName": "Neuchâtel",
@@ -18,7 +19,6 @@
     "OvernightFlatRate": 70,
     "MaxOvernightPerPerson": 350
   },
-  "Days": 2,
   "ParticipantContribution": true,
   "People": [
     {

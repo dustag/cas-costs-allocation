@@ -2,6 +2,7 @@
   "Id": "ce43eea3-25d8-4f36-b6b6-eb026dddb3b7",
   "Title": "Pigne d'Arolla",
   "Date": "2026-07-10T00:00:00",
+  "EndDate": "2026-07-11T00:00:00",
   "Notes": null,
   "SectionId": "3e99c85f-6180-4771-9e05-0a3481568b40",
   "SectionName": "Yverdon",
@@ -18,7 +19,6 @@
     "OvernightFlatRate": 70,
     "MaxOvernightPerPerson": 350
   },
-  "Days": 2,
   "ParticipantContribution": true,
   "People": [
     {

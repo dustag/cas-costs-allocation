@@ -2,6 +2,7 @@
   "Id": "76162fe1-e244-4998-862e-6aa7b4509740",
   "Title": "Le Chasseron en raquettes",
   "Date": "2026-12-12T00:00:00",
+  "EndDate": null,
   "Notes": null,
   "SectionId": "3e99c85f-6180-4771-9e05-0a3481568b40",
   "SectionName": "Yverdon",
@@ -18,7 +19,6 @@
     "OvernightFlatRate": 70,
     "MaxOvernightPerPerson": 350
   },
-  "Days": 1,
   "ParticipantContribution": true,
   "People": [
     {

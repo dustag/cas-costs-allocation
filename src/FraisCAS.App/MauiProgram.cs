@@ -2,6 +2,9 @@ using FraisCAS.Localization;
 using FraisCAS.Services;
 using FraisCAS.ViewModels;
 using FraisCAS.Views;
+#if IOS
+using Microsoft.Maui.LifecycleEvents;
+#endif
 
 namespace FraisCAS;
 
@@ -27,6 +30,10 @@ public static class MauiProgram
                 fonts.AddFont("Hind-SemiBold.ttf", "HindSemiBold");
                 fonts.AddFont("Hind-Bold.ttf", "HindBold");
             });
+#if IOS
+        // Links and section files opened with the app arrive through the scene on iOS (see SceneDelegate).
+        builder.ConfigureLifecycleEvents(events => events.AddiOS(SceneDelegate.ConfigureLifecycleEvents));
+#endif
 
         builder.Services.AddSingleton(Preferences.Default);
         builder.Services.AddSingleton<SettingsService>();

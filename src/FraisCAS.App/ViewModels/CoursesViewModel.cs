@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Core.Models;
 using FraisCAS.Core.Services;
+using FraisCAS.Core.Sharing;
 using FraisCAS.Services;
 using static FraisCAS.Localization.LocalizationManager;
 
@@ -150,9 +151,9 @@ public partial class CoursesViewModel(CourseStore courses, SectionStore sections
             copy.Date = DateTime.Today;
             copy.CreatedAt = DateTime.Now;
             // The copy is a new course of this phone: it is shared again, with new codes, only if asked.
-            copy.Sharing = null;
-            foreach (var p in copy.People) p.ShareId = null;
-            foreach (var e in copy.Expenses) e.ShareId = null;
+            SharedCourseMapper.Unshare(copy);
+            // The meals and cafés of the previous outing do not belong to the new one.
+            copy.SharedExpenses.Clear();
             await courses.SaveAsync(copy);
             await Shell.Current.GoToAsync($"course?id={copy.Id}");
         }

@@ -15,7 +15,23 @@ namespace FraisCAS.Services;
 /// <param name="EditorBlob">The encrypted people's tokens; null for a reader.</param>
 /// <param name="Role">What the token used allows.</param>
 /// <param name="PersonId">The share number of the token's person; null for the owner.</param>
-public sealed record RemoteCourse(long Revision, JsonObject Document, string PrivateBlob, string? EditorBlob, ShareRole Role, int? PersonId);
+/// <param name="SharedRevision">The revision of the shared expenses.</param>
+/// <param name="Shared">The shared expenses, one row each.</param>
+public sealed record RemoteCourse(long Revision, JsonObject Document, string PrivateBlob, string? EditorBlob, ShareRole Role, int? PersonId,
+    long SharedRevision, IReadOnlyList<SharedExpensePayload> Shared);
+
+/// <summary>What the server did with a change of a shared expense.</summary>
+public enum SharedWriteResult
+{
+    /// <summary>The server stored the change.</summary>
+    Done,
+
+    /// <summary>The shared expense no longer exists on the server (a CdC deleted it).</summary>
+    Gone,
+
+    /// <summary>This phone may not change it (only its author or a CdC may), e.g. after losing the CdC role.</summary>
+    Refused,
+}
 
 /// <summary>Why a call to the server failed.</summary>
 public enum OnlineFailure
@@ -98,13 +114,15 @@ public sealed class OnlineApi
     /// <param name="id">The server id.</param>
     /// <param name="token">The access token.</param>
     /// <param name="knownRevision">The revision already on this phone, or null to always get the course.</param>
-    /// <returns>The course, or null when the server copy is still <paramref name="knownRevision"/>.</returns>
+    /// <param name="knownSharedRevision">The revision of the shared expenses already on this phone.</param>
+    /// <returns>The course, or null when the server copy is still at the known revisions.</returns>
     /// <exception cref="OnlineException">The server could not be reached, or the token is no longer valid.</exception>
-    public async Task<RemoteCourse?> GetAsync(long id, string token, long? knownRevision)
+    public async Task<RemoteCourse?> GetAsync(long id, string token, long? knownRevision, long knownSharedRevision = 0)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, $"courses/{id}");
         Authorize(request, token);
-        if (knownRevision is { } rev) request.Headers.IfNoneMatch.Add(new EntityTagHeaderValue($"\"{rev}\""));
+        if (knownRevision is { } rev)
+            request.Headers.IfNoneMatch.Add(new EntityTagHeaderValue($"\"{rev}.{knownSharedRevision}\""));
         using var response = await SendAsync(request);
         if (response.StatusCode == HttpStatusCode.NotModified) return null;
         return ToRemote(await ReadAsync<CourseResponse>(response));
@@ -139,6 +157,69 @@ public sealed class OnlineApi
     public async Task PutTokensAsync(long id, string token, IReadOnlyDictionary<int, string> personTokens)
     {
         using var response = await SendAsync(HttpMethod.Put, $"courses/{id}/tokens", token, new { tokens = TokenHashes(personTokens) });
+    }
+
+    /// <summary>Adds a shared expense (any member); sending the same expense again returns the number it already has.</summary>
+    /// <param name="id">The server id of the course.</param>
+    /// <param name="token">The access token.</param>
+    /// <param name="document">The shared form of the expense, without label.</param>
+    /// <param name="blob">The encrypted label.</param>
+    /// <returns>The number the server gave the expense.</returns>
+    /// <exception cref="OnlineException">The server could not be reached or refused the expense.</exception>
+    public async Task<int> AddSharedAsync(long id, string token, JsonObject document, string blob)
+    {
+        using var response = await SendAsync(HttpMethod.Post, $"courses/{id}/shared", token, new { document, blob });
+        return (await ReadAsync<SharedAddedResponse>(response)).Id;
+    }
+
+    /// <summary>Replaces a shared expense (its author or a CdC).</summary>
+    /// <param name="id">The server id of the course.</param>
+    /// <param name="token">The access token.</param>
+    /// <param name="number">The number of the shared expense.</param>
+    /// <param name="document">The shared form of the expense, without label.</param>
+    /// <param name="blob">The encrypted label.</param>
+    /// <returns>Whether the server stored it, no longer has it, or refused it.</returns>
+    /// <exception cref="OnlineException">The server could not be reached, or the token is no longer valid.</exception>
+    public async Task<SharedWriteResult> PutSharedAsync(long id, string token, int number, JsonObject document, string blob)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Put, $"courses/{id}/shared/{number}")
+        {
+            Content = JsonContent.Create(new { document, blob }, options: Options),
+        };
+        Authorize(request, token);
+        return await SendSharedAsync(request);
+    }
+
+    /// <summary>Deletes a shared expense (its author or a CdC).</summary>
+    /// <param name="id">The server id of the course.</param>
+    /// <param name="token">The access token.</param>
+    /// <param name="number">The number of the shared expense.</param>
+    /// <returns>Whether the server deleted it, no longer had it, or refused it.</returns>
+    /// <exception cref="OnlineException">The server could not be reached, or the token is no longer valid.</exception>
+    public async Task<SharedWriteResult> DeleteSharedAsync(long id, string token, int number)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Delete, $"courses/{id}/shared/{number}");
+        Authorize(request, token);
+        return await SendSharedAsync(request);
+    }
+
+    /// <summary>Sends the change of a shared expense, where 404 and 403 are answers rather than failures.</summary>
+    /// <param name="request">The request.</param>
+    /// <returns>The outcome.</returns>
+    /// <remarks>
+    /// A 403 here means "not your expense"; a revoked link is answered 401 or 403 on the next fetch too, which then
+    /// ends the sharing as usual.
+    /// </remarks>
+    /// <exception cref="OnlineException">The server could not be reached, or the token is no longer valid.</exception>
+    private async Task<SharedWriteResult> SendSharedAsync(HttpRequestMessage request)
+    {
+        using var response = await SendAsync(request, HttpStatusCode.NotFound, HttpStatusCode.Forbidden);
+        return response.StatusCode switch
+        {
+            HttpStatusCode.NotFound => SharedWriteResult.Gone,
+            HttpStatusCode.Forbidden => SharedWriteResult.Refused,
+            _ => SharedWriteResult.Done,
+        };
     }
 
     /// <summary>Deletes a course from the server (owner only).</summary>
@@ -181,10 +262,10 @@ public sealed class OnlineApi
 
     /// <summary>Sends a request and turns failures into <see cref="OnlineException"/>.</summary>
     /// <param name="request">The request.</param>
-    /// <param name="accepted">An error status to return instead of throwing (e.g. 409 on a change).</param>
-    /// <returns>The response: successful, 304, or the accepted status.</returns>
+    /// <param name="accepted">Error statuses to return instead of throwing (e.g. 409 on a change).</param>
+    /// <returns>The response: successful, 304, or an accepted status.</returns>
     /// <exception cref="OnlineException">No network, timeout, revoked token, or any other error status.</exception>
-    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, HttpStatusCode? accepted = null)
+    private async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, params HttpStatusCode[] accepted)
     {
         HttpResponseMessage response;
         try
@@ -195,7 +276,7 @@ public sealed class OnlineApi
         {
             throw new OnlineException(OnlineFailure.Offline, $"{request.Method} {request.RequestUri}: {ex.Message}", ex);
         }
-        if (response.IsSuccessStatusCode || response.StatusCode == HttpStatusCode.NotModified || response.StatusCode == accepted)
+        if (response.IsSuccessStatusCode || response.StatusCode == HttpStatusCode.NotModified || accepted.Contains(response.StatusCode))
             return response;
 
         var status = response.StatusCode;
@@ -238,8 +319,13 @@ public sealed class OnlineApi
         var document = r.Document.ValueKind == JsonValueKind.Object
             ? JsonNode.Parse(r.Document.GetRawText())!.AsObject()
             : throw new OnlineException(OnlineFailure.Error, "The shared document is not an object.");
+        var shared = (r.Shared ?? [])
+            .Where(x => x.Document.ValueKind == JsonValueKind.Object)
+            .Select(x => new SharedExpensePayload(x.Id, x.Author, JsonNode.Parse(x.Document.GetRawText())!.AsObject(), x.Blob))
+            .ToList();
         return new(r.Revision, document, r.PrivateBlob, r.EditorBlob,
-            r.Role switch { "owner" => ShareRole.Owner, "editor" => ShareRole.Editor, _ => ShareRole.Reader }, r.PersonId);
+            r.Role switch { "owner" => ShareRole.Owner, "editor" => ShareRole.Editor, _ => ShareRole.Reader }, r.PersonId,
+            r.SharedRevision, shared);
     }
 
     /// <summary>Body of POST /courses.</summary>
@@ -258,5 +344,20 @@ public sealed class OnlineApi
     /// <param name="EditorBlob">The encrypted tokens, or null.</param>
     /// <param name="Role">"owner", "editor" or "reader".</param>
     /// <param name="PersonId">The caller's share number, or null.</param>
-    private sealed record CourseResponse(long Revision, JsonElement Document, string PrivateBlob, string? EditorBlob, string Role, int? PersonId);
+    /// <param name="SharedRevision">The revision of the shared expenses (0 from a server that has none).</param>
+    /// <param name="Shared">The shared expenses, or null from a server that has none.</param>
+    private sealed record CourseResponse(long Revision, JsonElement Document, string PrivateBlob, string? EditorBlob, string Role, int? PersonId,
+        long SharedRevision = 0, List<SharedRow>? Shared = null);
+
+    /// <summary>One shared expense in the body of GET /courses/:id.</summary>
+    /// <param name="Id">The number of the expense.</param>
+    /// <param name="Author">The share number of its author, or null for the owner.</param>
+    /// <param name="Document">The shared form of the expense.</param>
+    /// <param name="Blob">The encrypted label.</param>
+    private sealed record SharedRow(int Id, int? Author, JsonElement Document, string Blob);
+
+    /// <summary>Body of POST /courses/:id/shared.</summary>
+    /// <param name="Id">The number of the expense.</param>
+    /// <param name="SharedRevision">The new revision of the shared expenses.</param>
+    private sealed record SharedAddedResponse(int Id, long SharedRevision);
 }

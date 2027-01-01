@@ -43,7 +43,9 @@ public enum SyncState
 /// Every operation runs on the main thread, one at a time (<see cref="_lock"/>): the course of the open page is the
 /// object the page edits, so reading it, merging and saving never race with the bindings. Changes are detected by
 /// comparing the course with the copy of the last synchronisation (<see cref="CourseSharing.BaseJson"/>), which is also
-/// the common ancestor of the three-way merge when another CdC changed the course in the meantime.
+/// the common ancestor of the three-way merge when another CdC changed the course in the meantime. Shared expenses are
+/// compared one by one with their own copy (<see cref="CourseSharing.SharedBaseJson"/>) and sent one by one, since every
+/// member may send theirs while only the CdC send the rest of the course.
 /// </remarks>
 /// <param name="online">The online mode switch: nothing is exchanged while it is off.</param>
 /// <param name="api">The server client.</param>
@@ -98,6 +100,18 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
     public static bool HasUnsentChanges(Course course) =>
         course.Sharing is { } s && CanEdit(course) &&
         (s.Dirty || s.BaseJson != SharedCourseMapper.Canonical(course));
+
+    /// <summary>Gets whether a shared course has shared expenses added, changed or deleted here that the server does not have yet.</summary>
+    /// <param name="course">The course.</param>
+    /// <returns>true if some shared expenses must be sent.</returns>
+    public static bool HasUnsentShared(Course course) =>
+        course.Sharing is { Detached: false } s &&
+        SharedExpenseSync.Pending(course, SharedCourseMapper.FromSharedCanonical(s.SharedBaseJson)).Count > 0;
+
+    /// <summary>Gets whether a shared course has anything to send: changes of the course or shared expenses.</summary>
+    /// <param name="course">The course.</param>
+    /// <returns>true if something must be sent.</returns>
+    private static bool HasAnythingUnsent(Course course) => HasUnsentChanges(course) || HasUnsentShared(course);
 
     // ----- Open page -----
 
@@ -157,7 +171,7 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
     /// <param name="course">The course that was saved.</param>
     public async void SchedulePush(Course course)
     {
-        if (!HasUnsentChanges(course) || !online.IsEnabled) return;
+        if (!HasAnythingUnsent(course) || !online.IsEnabled) return;
         _pendingPush?.Cancel();
         var cts = _pendingPush = new CancellationTokenSource();
         try
@@ -188,7 +202,7 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
         if (!online.IsEnabled) return;
         foreach (var course in await courses.GetAllAsync())
         {
-            if (!HasUnsentChanges(course) || course.Id == _host?.Course.Id) continue;
+            if (!HasAnythingUnsent(course) || course.Id == _host?.Course.Id) continue;
             // Stops at the first outage: the others would fail the same way.
             if (!await RunAsync(course.Id, async () => { await PushCoreAsync(course); return true; })) return;
         }
@@ -295,6 +309,8 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
                 Key = link.Key,
                 EditorKey = link.EditorKey,
                 BaseJson = SharedCourseMapper.Canonical(course),
+                SharedBaseJson = SharedCourseMapper.SharedCanonical(course.SharedExpenses),
+                SharedRevision = remote.SharedRevision,
                 LastSync = DateTime.Now,
             };
             ReadTokens(sharing, remote.EditorBlob);
@@ -399,6 +415,15 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
         sharing.LastSync = DateTime.Now;
         await courses.SaveAsync(course);
         _states[course.Id] = SyncState.Synced;
+        try
+        {
+            // The shared expenses entered before the course went online are sent right away.
+            course = await PushSharedCoreAsync(course);
+        }
+        catch (OnlineException ex) when (ex.Failure == OnlineFailure.Offline)
+        {
+            // Sent with the next synchronisation.
+        }
         return course;
     }
 
@@ -436,23 +461,35 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
     private async Task<Course> PullCoreAsync(Course local)
     {
         var s = local.Sharing!;
-        var remote = await api.GetAsync(s.ServerId, s.Token, s.Revision);
+        var remote = await api.GetAsync(s.ServerId, s.Token, s.Revision, s.SharedRevision);
         if (remote is not null) local = await ApplyRemoteAsync(local, remote);
         else s.LastSync = DateTime.Now;
         _states[local.Id] = SyncState.Synced;
-        if (HasUnsentChanges(local)) local = await PushCoreAsync(local);
+        if (HasAnythingUnsent(local)) local = await PushCoreAsync(local);
         return local;
     }
 
-    /// <summary>
-    /// Sends the changes of a course. When another CdC changed it in the meantime, merges both changes and tries again.
-    /// </summary>
+    /// <summary>Sends the changes of a course (CdC only), then the shared expenses changed on this phone (any member).</summary>
     /// <param name="local">The course.</param>
     /// <returns>The current version of the course.</returns>
     /// <exception cref="OnlineException">The server could not be reached, refused the change, or kept conflicting.</exception>
     private async Task<Course> PushCoreAsync(Course local)
     {
-        if (!HasUnsentChanges(local) || !online.IsEnabled) return local;
+        if (!online.IsEnabled) return local;
+        local = await PushCourseCoreAsync(local);
+        return await PushSharedCoreAsync(local);
+    }
+
+    /// <summary>
+    /// Sends the changes of a course, without its shared expenses. When another CdC changed it in the meantime, merges
+    /// both changes and tries again.
+    /// </summary>
+    /// <param name="local">The course.</param>
+    /// <returns>The current version of the course.</returns>
+    /// <exception cref="OnlineException">The server could not be reached, refused the change, or kept conflicting.</exception>
+    private async Task<Course> PushCourseCoreAsync(Course local)
+    {
+        if (!HasUnsentChanges(local)) return local;
         // A few attempts: each conflict brings the latest server copy, so a second conflict needs a third change
         // within the same second.
         for (var attempt = 0; attempt < 3; attempt++)
@@ -485,6 +522,66 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
     }
 
     /// <summary>
+    /// Sends the shared expenses added, changed or deleted on this phone, one by one. Each change the server accepts is
+    /// recorded at once in the copy of the last synchronisation, so that an outage halfway sends only the rest later.
+    /// </summary>
+    /// <param name="local">The course.</param>
+    /// <returns>The current version of the course.</returns>
+    /// <exception cref="OnlineException">The server could not be reached, or the access was revoked.</exception>
+    /// <remarks>
+    /// The revision of the shared expenses is not advanced here: the next fetch then brings the changes other members
+    /// made in the meantime, and the merge finds this phone's own changes already in the copy of the server.
+    /// </remarks>
+    private async Task<Course> PushSharedCoreAsync(Course local)
+    {
+        if (local.Sharing is not { Detached: false } s) return local;
+        var synced = SharedCourseMapper.FromSharedCanonical(s.SharedBaseJson);
+        var reload = false;
+        foreach (var change in SharedExpenseSync.Pending(local, synced))
+        {
+            var e = change.Expense;
+            var result = SharedWriteResult.Done;
+            switch (change.Kind)
+            {
+                case SharedExpenseChangeKind.Add:
+                    var (addDoc, addBlob) = SharedCourseMapper.ExportShared(e, s.Key);
+                    e.ShareId = await api.AddSharedAsync(s.ServerId, s.Token, addDoc, addBlob);
+                    // The server records the caller as author: the owner (no person) or this phone's person.
+                    e.AuthorId = SharedExpenseSync.Me(local)?.Id;
+                    break;
+                case SharedExpenseChangeKind.Update:
+                    var (doc, blob) = SharedCourseMapper.ExportShared(e, s.Key);
+                    result = await api.PutSharedAsync(s.ServerId, s.Token, e.ShareId!.Value, doc, blob);
+                    break;
+                default:
+                    result = await api.DeleteSharedAsync(s.ServerId, s.Token, e.ShareId!.Value);
+                    break;
+            }
+
+            if (result == SharedWriteResult.Done || (result == SharedWriteResult.Gone && change.Kind == SharedExpenseChangeKind.Delete))
+            {
+                SharedExpenseSync.Accept(synced, change);
+            }
+            else
+            {
+                // Deleted by a CdC in the meantime, or not this phone's to change: the server version wins.
+                var index = local.SharedExpenses.FindIndex(x => x.Id == e.Id);
+                var serverVersion = result == SharedWriteResult.Gone ? null : synced.FirstOrDefault(x => x.Id == e.Id);
+                if (result == SharedWriteResult.Gone) synced.RemoveAll(x => x.Id == e.Id);
+                if (index >= 0) local.SharedExpenses.RemoveAt(index);
+                if (serverVersion is not null)
+                    local.SharedExpenses.Insert(index >= 0 ? index : local.SharedExpenses.Count, SharedExpenseSync.Clone(serverVersion));
+                reload = true;
+            }
+            s.SharedBaseJson = SharedCourseMapper.SharedCanonical(synced);
+            s.LastSync = DateTime.Now;
+            await courses.SaveAsync(local);
+        }
+        if (reload && _host?.Course.Id == local.Id) _host.Reload(local);
+        return local;
+    }
+
+    /// <summary>
     /// Takes a server copy into the local course: merged with the local changes for a CdC, as is for a reader. Updates
     /// the access, the tokens and the common ancestor, saves, and shows the result on the page.
     /// </summary>
@@ -496,16 +593,20 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
     {
         var s = local.Sharing!;
         var remoteCourse = Decrypt(remote, s.Key);
+        var syncedShared = SharedCourseMapper.FromSharedCanonical(s.SharedBaseJson);
 
         Course result;
         if (CanEdit(local))
         {
             var ancestor = s.BaseJson is { } b ? SharedCourseMapper.FromCanonical(b) : remoteCourse;
+            ancestor.SharedExpenses = syncedShared;
             result = CourseMerge.Merge(ancestor, local, remoteCourse); // keeps local.Sharing
         }
         else
         {
+            // A participant only changes shared expenses: the rest of the course comes from the server as is.
             result = remoteCourse;
+            result.SharedExpenses = CourseMerge.MergeShared(syncedShared, local.SharedExpenses, remoteCourse.SharedExpenses);
             result.Sharing = s;
             result.CreatedAt = local.CreatedAt;
         }
@@ -516,9 +617,12 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
         s.PersonShareId = remote.PersonId ?? s.PersonShareId;
         ReadTokens(s, remote.EditorBlob);
         s.BaseJson = SharedCourseMapper.Canonical(remoteCourse);
+        s.SharedBaseJson = SharedCourseMapper.SharedCanonical(remoteCourse.SharedExpenses);
+        s.SharedRevision = remote.SharedRevision;
         s.LastSync = DateTime.Now;
 
-        var changed = SharedCourseMapper.Canonical(result) != SharedCourseMapper.Canonical(local);
+        var changed = SharedCourseMapper.Canonical(result) != SharedCourseMapper.Canonical(local)
+                      || SharedCourseMapper.SharedCanonical(result.SharedExpenses) != SharedCourseMapper.SharedCanonical(local.SharedExpenses);
         if (!changed) result = local; // same content: the page keeps its objects (no reload while typing)
         await courses.SaveAsync(result);
         if (changed && _host?.Course.Id == result.Id) _host.Reload(result);
@@ -539,7 +643,7 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
         if (s.Role == ShareRole.Owner)
         {
             // The server no longer has the course (90 days without changes): it becomes a course of this phone only.
-            course.Sharing = null;
+            SharedCourseMapper.Unshare(course);
             message = T("Sync_GoneOwner");
         }
         else
@@ -563,7 +667,7 @@ public sealed class SyncService(OnlineService online, OnlineApi api, CourseStore
     {
         try
         {
-            return SharedCourseMapper.Import(remote.Document, remote.PrivateBlob, key);
+            return SharedCourseMapper.Import(remote.Document, remote.PrivateBlob, key, remote.Shared);
         }
         catch (Exception ex) when (ex is not OnlineException)
         {

@@ -1,4 +1,5 @@
 using FraisCAS.Core.Models;
+using FraisCAS.Core.Sharing;
 using FraisCAS.ViewModels;
 using static FraisCAS.Localization.LocalizationManager;
 
@@ -76,9 +77,7 @@ public sealed class OnlineService(SettingsService settings, CourseStore courses,
                 await Dialogs.AlertAsync(T("Online_Title"), T("Online_DeleteFailed"));
                 return false;
             }
-            course.Sharing = null;
-            foreach (var p in course.People) p.ShareId = null;
-            foreach (var e in course.Expenses) e.ShareId = null;
+            SharedCourseMapper.Unshare(course);
             await courses.SaveAsync(course);
         }
         return true;

@@ -65,6 +65,19 @@ public static class SharedCourseMapper
         foreach (var e in course.Expenses.Where(e => e.ShareId is null)) e.ShareId = ++next;
     }
 
+    /// <summary>
+    /// Turns a shared course back into a course of this phone only: drops the sharing state and every share number,
+    /// so that sharing it again starts afresh (the server would not know the old numbers).
+    /// </summary>
+    /// <param name="course">The course; changed in place.</param>
+    public static void Unshare(Course course)
+    {
+        course.Sharing = null;
+        foreach (var p in course.People) p.ShareId = null;
+        foreach (var e in course.Expenses) e.ShareId = null;
+        foreach (var e in course.SharedExpenses) e.ShareId = null;
+    }
+
     /// <summary>Builds the shared form of a course.</summary>
     /// <param name="course">The course; its people and expenses must have share numbers (<see cref="AssignShareIds"/>).</param>
     /// <param name="key">The key of the private blob, base64url.</param>

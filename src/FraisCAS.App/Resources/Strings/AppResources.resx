@@ -312,7 +312,7 @@ Une course partagée est supprimée du serveur après 90 jours sans modification
   <data name="Qr_ShareLink" xml:space="preserve"><value>Partager le lien</value></data>
   <data name="Qr_ImageDescription" xml:space="preserve"><value>Code QR du lien personnel</value></data>
   <data name="Sync_ShareTitle" xml:space="preserve"><value>Mettre la course en ligne</value></data>
-  <data name="Sync_ShareText" xml:space="preserve"><value>Pour afficher les codes QR, la course est enregistrée sur le serveur de Frais CAS. Chaque personne reçoit un code personnel : les CdC peuvent modifier la course, les autres la consultent. Les noms et coordonnées restent chiffrés.</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Pour afficher les codes QR, la course est enregistrée sur le serveur de Frais CAS. Chaque personne reçoit un code personnel : les CdC peuvent modifier la course, les autres la consultent et y ajoutent leurs dépenses partagées. Les noms et coordonnées restent chiffrés.</value></data>
   <data name="Sync_ShareAccept" xml:space="preserve"><value>Mettre en ligne</value></data>
   <data name="Sync_Offline" xml:space="preserve"><value>Impossible de joindre le serveur. Vérifiez la connexion et réessayez.</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Le serveur a refusé l'opération. Réessayez plus tard.</value></data>
@@ -331,4 +331,32 @@ Une course partagée est supprimée du serveur après 90 jours sans modification
   <data name="Courses_SharedChip" xml:space="preserve"><value>Partagée</value></data>
   <data name="Courses_ReaderChip" xml:space="preserve"><value>Lecture seule</value></data>
   <data name="Courses_DetachedChip" xml:space="preserve"><value>Copie locale</value></data>
+  <data name="Shared_Heading" xml:space="preserve"><value>Dépenses partagées</value></data>
+  <data name="Shared_Help" xml:space="preserve"><value>Repas, cafés… payés par l'un pour d'autres. Chacun peut ajouter les siens ; ils ne comptent pas dans les frais de course.</value></data>
+  <data name="Shared_Empty" xml:space="preserve"><value>Aucune dépense partagée.</value></data>
+  <data name="Shared_Add" xml:space="preserve"><value>+ Ajouter une dépense</value></data>
+  <data name="Shared_Edit" xml:space="preserve"><value>Dépense partagée</value></data>
+  <data name="Shared_Label" xml:space="preserve"><value>Quoi</value></data>
+  <data name="Shared_LabelPlaceholder" xml:space="preserve"><value>Repas à la cabane, cafés…</value></data>
+  <data name="Shared_PaidBy" xml:space="preserve"><value>Payé par</value></data>
+  <data name="Shared_For" xml:space="preserve"><value>Pour</value></data>
+  <data name="Shared_Everyone" xml:space="preserve"><value>Tout le monde</value></data>
+  <data name="Shared_Nobody" xml:space="preserve"><value>Personne</value></data>
+  <data name="Shared_Date" xml:space="preserve"><value>Date (facultatif)</value></data>
+  <data name="Shared_ClearDate" xml:space="preserve"><value>Effacer la date</value></data>
+  <data name="Shared_PerPerson" xml:space="preserve"><value>{0} par personne</value></data>
+  <data name="Shared_Detail" xml:space="preserve"><value>payé par {0} · pour {1}</value></data>
+  <data name="Shared_DetailEveryone" xml:space="preserve"><value>payé par {0} · pour tout le monde</value></data>
+  <data name="Shared_Count" xml:space="preserve"><value>{0} personne(s)</value></data>
+  <data name="Shared_NoPayer" xml:space="preserve"><value>payeur absent de la course</value></data>
+  <data name="Shared_Incomplete" xml:space="preserve"><value>Indiquez qui a payé et pour qui.</value></data>
+  <data name="Shared_Total" xml:space="preserve"><value>Dépenses partagées : {0}</value></data>
+  <data name="Shared_RemoveConfirm" xml:space="preserve"><value>Supprimer « {0} » ?</value></data>
+  <data name="Shared_ReadOnly" xml:space="preserve"><value>Seul son auteur ou un CdC peut modifier cette dépense.</value></data>
+  <data name="Shared_AddedBy" xml:space="preserve"><value>ajoutée par {0}</value></data>
+  <data name="Settlement_Shared" xml:space="preserve"><value>Dépenses partagées</value></data>
+  <data name="Settlement_SharedTotal" xml:space="preserve"><value>Total partagé</value></data>
+  <data name="Settlement_SharedNote" xml:space="preserve"><value>Hors frais de course : non compris dans le total ni dans la part par participant.</value></data>
+  <data name="Settlement_SharedTransfers" xml:space="preserve"><value>Dépenses partagées, directement entre vous :</value></data>
+  <data name="Warning_SharedExpenseIncomplete" xml:space="preserve"><value>Certaines dépenses partagées n'ont pas de payeur ou personne pour les partager : elles ne sont pas incluses dans les remboursements.</value></data>
 </root>

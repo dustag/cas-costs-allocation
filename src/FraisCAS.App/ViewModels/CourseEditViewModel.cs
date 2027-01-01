@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FraisCAS.Core.Models;
 using FraisCAS.Core.Services;
+using FraisCAS.Core.Sharing;
 using FraisCAS.Services;
 using FraisCAS.Views;
 using static FraisCAS.Localization.LocalizationManager;
@@ -45,6 +46,9 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
     /// <summary>Gets the expenses other than cars.</summary>
     public ObservableCollection<ExpenseItemViewModel> OtherExpenses { get; } = [];
+
+    /// <summary>Gets the shared expenses (meals, café…), which any member can add.</summary>
+    public ObservableCollection<SharedExpenseItem> SharedExpenses { get; } = [];
 
     /// <summary>Gets the sections the user can choose from.</summary>
     public ObservableCollection<Section> Sections { get; } = [];
@@ -96,6 +100,15 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
 
     /// <summary>Caption of the contribution checkbox, with the section's amount per day.</summary>
     [ObservableProperty] private string contributionText = "";
+
+    /// <summary>Whether this phone may add shared expenses: always, unless the shared course is a local copy (revoked link).</summary>
+    [ObservableProperty] private bool canAddShared = true;
+
+    /// <summary>Whether the course has at least one shared expense.</summary>
+    [ObservableProperty] private bool hasSharedExpenses;
+
+    /// <summary>Formatted total of the shared expenses (e.g. "Dépenses partagées : CHF 102.50"); empty without any.</summary>
+    [ObservableProperty] private string sharedTotalText = "";
 
     /// <summary>Whether this phone may change the course (always, unless it is a shared course read with a participant link).</summary>
     [ObservableProperty] private bool canEdit = true;
@@ -192,6 +205,89 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         Recalculate();
     }
 
+    // ----- Shared expenses -----
+
+    /// <summary>Rebuilds the list of shared expenses from the course and the settlement (names, rights, warnings).</summary>
+    /// <param name="settlement">The settlement just computed, which resolves the payer and the people of each expense.</param>
+    private void RefreshSharedExpenses(Settlement settlement)
+    {
+        var lines = settlement.SharedLines.ToDictionary(l => l.Expense.Id);
+        SharedExpenses.Clear();
+        foreach (var e in _course.SharedExpenses)
+        {
+            lines.TryGetValue(e.Id, out var line);
+            var payer = line?.Payer?.Name ?? T("Shared_NoPayer");
+            var members = line?.Members ?? [];
+            var forText = members.Count == _course.People.Count && members.Count > 0
+                ? null
+                : members.Count <= 3 ? string.Join(", ", members.Select(m => m.Name)) : T("Shared_Count", members.Count);
+            var detail = forText is null ? T("Shared_DetailEveryone", payer) : T("Shared_Detail", payer, forText);
+            // Someone else's expense, on a shared course: say who added it (the one to ask for a change).
+            if (_course.Sharing is not null && e.AuthorId is { } author && author != SharedExpenseSync.Me(_course)?.Id
+                && _course.People.FirstOrDefault(p => p.Id == author) is { } by)
+                detail += " · " + T("Shared_AddedBy", by.Name);
+            SharedExpenses.Add(new SharedExpenseItem(e, string.IsNullOrWhiteSpace(e.Label) ? "?" : e.Label,
+                Money.Format(e.Amount), detail, SharedExpenseSync.CanChange(_course, e),
+                line is null || line.Payer is null || line.Members.Count == 0));
+        }
+        HasSharedExpenses = SharedExpenses.Count > 0;
+        SharedTotalText = HasSharedExpenses ? T("Shared_Total", Money.Format(settlement.SharedTotal)) : "";
+    }
+
+    /// <summary>Opens the form for a new shared expense: paid by this phone's person (or the first CdC), for everyone.</summary>
+    /// <returns>A task that completes when the form is closed.</returns>
+    [RelayCommand]
+    private async Task AddSharedExpenseAsync()
+    {
+        if (!CanAddShared || _course.People.Count == 0) return;
+        var me = SharedExpenseSync.Me(_course);
+        var expense = new SharedExpense
+        {
+            PayerId = (me ?? _course.People.FirstOrDefault(p => p.IsLeader) ?? _course.People[0]).Id,
+            ForIds = _course.People.Select(p => p.Id).ToList(),
+            // The server records the author from the token; set here too so the rights hold before it answers.
+            AuthorId = me?.Id,
+        };
+        var form = await SharedExpensePage.ShowAsync(_course.People, expense, isNew: true);
+        if (form is null || form.Delete) return;
+        Apply(expense, form);
+        _course.SharedExpenses.Add(expense);
+        Recalculate();
+    }
+
+    /// <summary>Opens the form of a shared expense this phone may change; explains who can change it otherwise.</summary>
+    /// <param name="item">The shared expense.</param>
+    /// <returns>A task that completes when the form is closed.</returns>
+    [RelayCommand]
+    private async Task EditSharedExpenseAsync(SharedExpenseItem item)
+    {
+        if (!item.CanChange)
+        {
+            await Dialogs.AlertAsync(item.Title, T("Shared_ReadOnly"));
+            return;
+        }
+        var form = await SharedExpensePage.ShowAsync(_course.People, item.Expense, isNew: false);
+        if (form is null) return;
+        // The course may have been reloaded from the server while the form was open: find the expense again.
+        var current = _course.SharedExpenses.FirstOrDefault(e => e.Id == item.Expense.Id);
+        if (current is null) return; // deleted by a CdC in the meantime
+        if (form.Delete) _course.SharedExpenses.Remove(current);
+        else Apply(current, form);
+        Recalculate();
+    }
+
+    /// <summary>Copies the values of the form to a shared expense.</summary>
+    /// <param name="expense">The shared expense.</param>
+    /// <param name="form">The values entered.</param>
+    private static void Apply(SharedExpense expense, SharedExpenseFormResult form)
+    {
+        expense.Label = form.Label;
+        expense.Amount = form.Amount;
+        expense.PayerId = form.PayerId;
+        expense.ForIds = form.ForIds;
+        expense.Date = form.Date;
+    }
+
     // ----- Shared course -----
 
     /// <summary>Starts the synchronisation of a shared course while its page is visible.</summary>
@@ -231,6 +327,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     private void UpdateSharingState()
     {
         CanEdit = SyncService.CanEdit(_course);
+        CanAddShared = SharedExpenseSync.CanAdd(_course);
         IsShared = _course.Sharing is not null;
         ShowShareMenu = CanEdit && online.IsEnabled;
         ShowRemoveButtons = CanEdit && !ShowShareMenu;
@@ -244,7 +341,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         if (_course.Sharing is not { } s) return "";
         if (s.Detached) return T("Sync_StatusDetached");
         var role = T(CanEdit ? "Sync_StatusShared" : "Sync_StatusReader");
-        var pending = SyncService.HasUnsentChanges(_course);
+        var pending = SyncService.HasUnsentChanges(_course) || SyncService.HasUnsentShared(_course);
         var state = !online.IsEnabled ? T("Sync_StatusModeOff")
             : sync.GetState(_course.Id) == SyncState.Offline ? T(pending ? "Sync_StatusPending" : "Sync_StatusOffline")
             : pending ? T("Sync_StatusPending")
@@ -541,6 +638,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
     internal void OnPeopleChanged()
     {
         foreach (var e in Cars.Concat(OtherExpenses)) e.Refresh();
+        if (!_loading) RefreshSharedExpenses(SettlementCalculator.Compute(_course));
     }
 
     /// <summary>Called when a person's leader flag changes: updates <see cref="Leaders"/> and the totals.</summary>
@@ -651,6 +749,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         HasCars = Cars.Count > 0;
         HasOtherExpenses = OtherExpenses.Count > 0;
         foreach (var e in Cars.Concat(OtherExpenses)) e.Refresh();
+        RefreshSharedExpenses(settlement);
 
         // Every change goes through here: persist it, since mobile apps can be killed without
         // ever leaving the page (saving only in OnDisappearing lost data).
@@ -679,12 +778,16 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         }
     }
 
-    /// <summary>Saves the course (ignored while loading and for a read-only course) and schedules its sending when it is shared.</summary>
+    /// <summary>
+    /// Saves the course (ignored while loading and for a local copy of a revoked course) and schedules its sending when
+    /// it is shared.
+    /// </summary>
     /// <returns>A task that completes when the course is saved.</returns>
     public async Task SaveAsync()
     {
-        // A reader cannot change the course: its file only changes with the versions received.
-        if (_loading || !CanEdit) return;
+        // A participant can only change shared expenses (the rest of the page is disabled), so saving writes just those;
+        // a local copy of a revoked course no longer changes at all.
+        if (_loading || !(CanEdit || CanAddShared)) return;
         await _saveLock.WaitAsync();
         try
         {
@@ -696,7 +799,7 @@ public partial class CourseEditViewModel(CourseStore courses, SectionStore secti
         {
             _saveLock.Release();
         }
-        // A CdC's change to a shared course is sent to the others shortly after.
+        // A change to a shared course is sent to the others shortly after (shared expenses by every member).
         sync.SchedulePush(_course);
         SyncStatusText = StatusText();
     }

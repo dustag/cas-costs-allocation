@@ -70,6 +70,27 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
     /// <summary>Gets the transfers to make.</summary>
     public ObservableCollection<TransferItem> Transfers { get; } = [];
 
+    /// <summary>Gets the shared expenses (meals, café…), outside the course costs.</summary>
+    public ObservableCollection<LineItem> SharedLines { get; } = [];
+
+    /// <summary>
+    /// Gets the transfers of the shared expenses made directly between people, when the course costs go through the
+    /// main leader; empty otherwise (they are then part of <see cref="Transfers"/>).
+    /// </summary>
+    public ObservableCollection<TransferItem> SharedTransfers { get; } = [];
+
+    /// <summary>Gets every transfer to make, for the TWINT buttons: <see cref="Transfers"/> then <see cref="SharedTransfers"/>.</summary>
+    public ObservableCollection<TransferItem> AllTransfers { get; } = [];
+
+    /// <summary>Whether the course has shared expenses.</summary>
+    [ObservableProperty] private bool hasShared;
+
+    /// <summary>Formatted total of the shared expenses.</summary>
+    [ObservableProperty] private string sharedTotalText = "";
+
+    /// <summary>Whether the shared expenses have their own transfers, directly between people.</summary>
+    [ObservableProperty] private bool hasSharedTransfers;
+
     /// <summary>Gets the lines of the claim to the section (DropTour headings), when the section reimburses the leaders.</summary>
     public ObservableCollection<LineItem> ClaimLines { get; } = [];
 
@@ -170,23 +191,39 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         foreach (var line in s.Lines)
             Lines.Add(new LineItem(LineLabel(line), LineDetail(line, p), Money.Format(line.Amount)));
 
+        SharedLines.Clear();
+        foreach (var line in s.SharedLines)
+        {
+            var payer = line.Payer is null ? T("Settlement_NoPayer") : T("Settlement_PaidBy", line.Payer.Name);
+            SharedLines.Add(new LineItem(string.IsNullOrWhiteSpace(line.Expense.Label) ? "?" : line.Expense.Label,
+                $"{payer} · {T("Settlement_SplitEveryone", line.Members.Count)}", Money.Format(line.Amount)));
+        }
+        HasShared = SharedLines.Count > 0;
+        SharedTotalText = Money.Format(s.SharedTotal);
+
         Balances.Clear();
         foreach (var b in s.Balances.OrderByDescending(b => b.Person.IsLeader).ThenBy(b => b.Person.Name))
         {
-            // Displayed shares and balances are rounded to the section step, like the transfers.
+            // Displayed shares and balances are rounded to the section step, like the transfers. The shared expenses
+            // are included, so that each row still adds up (advanced − share = balance).
             var net = Money.Round(b.Net, p.RoundingStep);
             Balances.Add(new BalanceItem(
                 b.Person.Name, b.Person.IsLeader,
-                Money.FormatNumber(b.Paid),
-                Money.FormatNumber(Money.Round(b.Share, p.RoundingStep)),
+                Money.FormatNumber(b.Paid + b.SharedPaid),
+                Money.FormatNumber(Money.Round(b.Share + b.SharedShare, p.RoundingStep)),
                 (net > 0 ? "+" : "") + Money.FormatNumber(net),
                 net > 0, net < 0));
         }
 
         Transfers.Clear();
         foreach (var t in s.Transfers) Transfers.Add(new TransferItem(t));
-        HasTransfers = Transfers.Count > 0;
-        ThroughLeaderText = s.PaymentsThroughLeader && HasTransfers && s.MainLeader is not null
+        SharedTransfers.Clear();
+        foreach (var t in s.SharedTransfers) SharedTransfers.Add(new TransferItem(t));
+        AllTransfers.Clear();
+        foreach (var t in Transfers.Concat(SharedTransfers)) AllTransfers.Add(t);
+        HasSharedTransfers = SharedTransfers.Count > 0;
+        HasTransfers = AllTransfers.Count > 0;
+        ThroughLeaderText = s.PaymentsThroughLeader && Transfers.Count > 0 && s.MainLeader is not null
             ? T("Settlement_ThroughLeader", s.MainLeader.Name)
             : "";
 
@@ -302,12 +339,24 @@ public partial class SettlementViewModel(CourseStore courses, ShareService share
         foreach (var l in Lines) sb.AppendLine($"• {l.Label}{colon}{l.AmountText}");
         sb.AppendLine($"{T("Settlement_Total")}{colon}{TotalText}");
         if (!string.IsNullOrEmpty(PerParticipantText)) sb.AppendLine(PerParticipantText);
-        if (Transfers.Count > 0)
+        if (SharedLines.Count > 0)
+        {
+            sb.AppendLine();
+            sb.AppendLine(T("Settlement_Shared") + colon.TrimEnd());
+            foreach (var l in SharedLines) sb.AppendLine($"• {l.Label}{colon}{l.AmountText}");
+            sb.AppendLine($"{T("Settlement_SharedTotal")}{colon}{SharedTotalText}");
+        }
+        if (AllTransfers.Count > 0)
         {
             sb.AppendLine();
             sb.AppendLine(T("Settlement_Transfers") + colon.TrimEnd());
             if (!string.IsNullOrEmpty(ThroughLeaderText)) sb.AppendLine(ThroughLeaderText);
             foreach (var t in Transfers) sb.AppendLine("→ " + t.Text);
+            if (SharedTransfers.Count > 0)
+            {
+                sb.AppendLine(T("Settlement_SharedTransfers"));
+                foreach (var t in SharedTransfers) sb.AppendLine("→ " + t.Text);
+            }
         }
         if (!string.IsNullOrEmpty(CascoText))
         {

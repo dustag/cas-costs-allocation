@@ -312,7 +312,7 @@ Una gita condivisa viene cancellata dal server dopo 90 giorni senza modifiche. P
   <data name="Qr_ShareLink" xml:space="preserve"><value>Condividere il link</value></data>
   <data name="Qr_ImageDescription" xml:space="preserve"><value>Codice QR del link personale</value></data>
   <data name="Sync_ShareTitle" xml:space="preserve"><value>Mettere online la gita</value></data>
-  <data name="Sync_ShareText" xml:space="preserve"><value>Per mostrare i codici QR, la gita viene salvata sul server di Frais CAS. Ogni persona riceve un codice personale: i capigita possono modificare la gita, gli altri la consultano. Nomi e recapiti restano cifrati.</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Per mostrare i codici QR, la gita viene salvata sul server di Frais CAS. Ogni persona riceve un codice personale: i capigita possono modificare la gita, gli altri la consultano e vi aggiungono le loro spese condivise. Nomi e recapiti restano cifrati.</value></data>
   <data name="Sync_ShareAccept" xml:space="preserve"><value>Mettere online</value></data>
   <data name="Sync_Offline" xml:space="preserve"><value>Impossibile raggiungere il server. Verificate la connessione e riprovate.</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Il server ha rifiutato l'operazione. Riprovate più tardi.</value></data>
@@ -331,4 +331,32 @@ Una gita condivisa viene cancellata dal server dopo 90 giorni senza modifiche. P
   <data name="Courses_SharedChip" xml:space="preserve"><value>Condivisa</value></data>
   <data name="Courses_ReaderChip" xml:space="preserve"><value>Sola lettura</value></data>
   <data name="Courses_DetachedChip" xml:space="preserve"><value>Copia locale</value></data>
+  <data name="Shared_Heading" xml:space="preserve"><value>Spese condivise</value></data>
+  <data name="Shared_Help" xml:space="preserve"><value>Pasti, caffè… pagati da qualcuno per altri. Ognuno può aggiungere i propri; non contano nelle spese di gita.</value></data>
+  <data name="Shared_Empty" xml:space="preserve"><value>Nessuna spesa condivisa.</value></data>
+  <data name="Shared_Add" xml:space="preserve"><value>+ Aggiungi una spesa</value></data>
+  <data name="Shared_Edit" xml:space="preserve"><value>Spesa condivisa</value></data>
+  <data name="Shared_Label" xml:space="preserve"><value>Cosa</value></data>
+  <data name="Shared_LabelPlaceholder" xml:space="preserve"><value>Cena in capanna, caffè…</value></data>
+  <data name="Shared_PaidBy" xml:space="preserve"><value>Pagato da</value></data>
+  <data name="Shared_For" xml:space="preserve"><value>Per</value></data>
+  <data name="Shared_Everyone" xml:space="preserve"><value>Tutti</value></data>
+  <data name="Shared_Nobody" xml:space="preserve"><value>Nessuno</value></data>
+  <data name="Shared_Date" xml:space="preserve"><value>Data (facoltativa)</value></data>
+  <data name="Shared_ClearDate" xml:space="preserve"><value>Cancella la data</value></data>
+  <data name="Shared_PerPerson" xml:space="preserve"><value>{0} a persona</value></data>
+  <data name="Shared_Detail" xml:space="preserve"><value>pagato da {0} · per {1}</value></data>
+  <data name="Shared_DetailEveryone" xml:space="preserve"><value>pagato da {0} · per tutti</value></data>
+  <data name="Shared_Count" xml:space="preserve"><value>{0} persona/e</value></data>
+  <data name="Shared_NoPayer" xml:space="preserve"><value>pagante non più nella gita</value></data>
+  <data name="Shared_Incomplete" xml:space="preserve"><value>Indicate chi ha pagato e per chi.</value></data>
+  <data name="Shared_Total" xml:space="preserve"><value>Spese condivise: {0}</value></data>
+  <data name="Shared_RemoveConfirm" xml:space="preserve"><value>Eliminare «{0}»?</value></data>
+  <data name="Shared_ReadOnly" xml:space="preserve"><value>Solo chi l'ha inserita o un capogita può modificare questa spesa.</value></data>
+  <data name="Shared_AddedBy" xml:space="preserve"><value>aggiunta da {0}</value></data>
+  <data name="Settlement_Shared" xml:space="preserve"><value>Spese condivise</value></data>
+  <data name="Settlement_SharedTotal" xml:space="preserve"><value>Totale condiviso</value></data>
+  <data name="Settlement_SharedNote" xml:space="preserve"><value>Escluse dalle spese di gita: non comprese nel totale né nella quota per partecipante.</value></data>
+  <data name="Settlement_SharedTransfers" xml:space="preserve"><value>Spese condivise, direttamente tra voi:</value></data>
+  <data name="Warning_SharedExpenseIncomplete" xml:space="preserve"><value>Alcune spese condivise non hanno un pagante o nessuno con cui dividerle: non sono incluse nei rimborsi.</value></data>
 </root>

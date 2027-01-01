@@ -312,7 +312,7 @@ Eine geteilte Tour wird nach 90 Tagen ohne Änderung vom Server gelöscht. Sie k
   <data name="Qr_ShareLink" xml:space="preserve"><value>Link teilen</value></data>
   <data name="Qr_ImageDescription" xml:space="preserve"><value>QR-Code des persönlichen Links</value></data>
   <data name="Sync_ShareTitle" xml:space="preserve"><value>Tour online stellen</value></data>
-  <data name="Sync_ShareText" xml:space="preserve"><value>Für die QR-Codes wird die Tour auf dem Server von Frais CAS gespeichert. Jede Person erhält einen persönlichen Code: Die TL können die Tour ändern, die anderen sie ansehen. Namen und Kontaktdaten bleiben verschlüsselt.</value></data>
+  <data name="Sync_ShareText" xml:space="preserve"><value>Für die QR-Codes wird die Tour auf dem Server von Frais CAS gespeichert. Jede Person erhält einen persönlichen Code: Die TL können die Tour ändern, die anderen sie ansehen und ihre geteilten Ausgaben erfassen. Namen und Kontaktdaten bleiben verschlüsselt.</value></data>
   <data name="Sync_ShareAccept" xml:space="preserve"><value>Online stellen</value></data>
   <data name="Sync_Offline" xml:space="preserve"><value>Der Server ist nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.</value></data>
   <data name="Sync_Failed" xml:space="preserve"><value>Der Server hat den Vorgang abgelehnt. Versuchen Sie es später erneut.</value></data>
@@ -331,4 +331,32 @@ Eine geteilte Tour wird nach 90 Tagen ohne Änderung vom Server gelöscht. Sie k
   <data name="Courses_SharedChip" xml:space="preserve"><value>Geteilt</value></data>
   <data name="Courses_ReaderChip" xml:space="preserve"><value>Nur lesen</value></data>
   <data name="Courses_DetachedChip" xml:space="preserve"><value>Lokale Kopie</value></data>
+  <data name="Shared_Heading" xml:space="preserve"><value>Geteilte Ausgaben</value></data>
+  <data name="Shared_Help" xml:space="preserve"><value>Essen, Kaffee… von jemandem für andere bezahlt. Alle können ihre eigenen erfassen; sie zählen nicht zu den Tourenkosten.</value></data>
+  <data name="Shared_Empty" xml:space="preserve"><value>Keine geteilten Ausgaben.</value></data>
+  <data name="Shared_Add" xml:space="preserve"><value>+ Ausgabe hinzufügen</value></data>
+  <data name="Shared_Edit" xml:space="preserve"><value>Geteilte Ausgabe</value></data>
+  <data name="Shared_Label" xml:space="preserve"><value>Was</value></data>
+  <data name="Shared_LabelPlaceholder" xml:space="preserve"><value>Essen in der Hütte, Kaffee…</value></data>
+  <data name="Shared_PaidBy" xml:space="preserve"><value>Bezahlt von</value></data>
+  <data name="Shared_For" xml:space="preserve"><value>Für</value></data>
+  <data name="Shared_Everyone" xml:space="preserve"><value>Alle</value></data>
+  <data name="Shared_Nobody" xml:space="preserve"><value>Niemand</value></data>
+  <data name="Shared_Date" xml:space="preserve"><value>Datum (optional)</value></data>
+  <data name="Shared_ClearDate" xml:space="preserve"><value>Datum löschen</value></data>
+  <data name="Shared_PerPerson" xml:space="preserve"><value>{0} pro Person</value></data>
+  <data name="Shared_Detail" xml:space="preserve"><value>bezahlt von {0} · für {1}</value></data>
+  <data name="Shared_DetailEveryone" xml:space="preserve"><value>bezahlt von {0} · für alle</value></data>
+  <data name="Shared_Count" xml:space="preserve"><value>{0} Person(en)</value></data>
+  <data name="Shared_NoPayer" xml:space="preserve"><value>Zahler/in nicht mehr in der Tour</value></data>
+  <data name="Shared_Incomplete" xml:space="preserve"><value>Geben Sie an, wer bezahlt hat und für wen.</value></data>
+  <data name="Shared_Total" xml:space="preserve"><value>Geteilte Ausgaben: {0}</value></data>
+  <data name="Shared_RemoveConfirm" xml:space="preserve"><value>«{0}» löschen?</value></data>
+  <data name="Shared_ReadOnly" xml:space="preserve"><value>Nur wer sie erfasst hat oder die Tourenleitung kann diese Ausgabe ändern.</value></data>
+  <data name="Shared_AddedBy" xml:space="preserve"><value>erfasst von {0}</value></data>
+  <data name="Settlement_Shared" xml:space="preserve"><value>Geteilte Ausgaben</value></data>
+  <data name="Settlement_SharedTotal" xml:space="preserve"><value>Total geteilt</value></data>
+  <data name="Settlement_SharedNote" xml:space="preserve"><value>Nicht Teil der Tourenkosten: weder im Total noch im Anteil pro Teilnehmende/n enthalten.</value></data>
+  <data name="Settlement_SharedTransfers" xml:space="preserve"><value>Geteilte Ausgaben, direkt untereinander:</value></data>
+  <data name="Warning_SharedExpenseIncomplete" xml:space="preserve"><value>Einige geteilte Ausgaben haben keine/n Zahler/in oder niemanden zum Teilen: Sie sind in den Rückzahlungen nicht enthalten.</value></data>
 </root>

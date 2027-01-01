@@ -254,6 +254,45 @@
                                     IsVisible="{Binding CanEdit}" />
                         </VerticalStackLayout>
                     </Border>
+
+                    <!-- ===== Shared expenses (meals, café…) =====
+                         Outside the tour rules, and open to every member: not disabled for a participant, unlike the
+                         cards above. Each row opens its form when this phone may change it. -->
+                    <Border Style="{StaticResource Card}">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{loc:Translate Shared_Heading}" Style="{StaticResource SectionTitle}" />
+                            <BoxView Style="{StaticResource RedRule}" />
+                            <Label Text="{loc:Translate Shared_Help}" Style="{StaticResource Muted}" />
+                            <Label Text="{loc:Translate Shared_Empty}" Style="{StaticResource Muted}"
+                                   IsVisible="{Binding HasSharedExpenses, Converter={StaticResource InvertedBool}}" />
+
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding SharedExpenses}" Spacing="0">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SharedExpenseItem">
+                                        <VerticalStackLayout Spacing="2" Padding="0,8,0,0">
+                                            <VerticalStackLayout.GestureRecognizers>
+                                                <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CourseEditViewModel}}, Path=EditSharedExpenseCommand}"
+                                                                      CommandParameter="{Binding .}" />
+                                            </VerticalStackLayout.GestureRecognizers>
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <Label Text="{Binding Title}" FontFamily="HindSemiBold" FontSize="16" />
+                                                <Label Grid.Column="1" Text="{Binding AmountText}" Style="{StaticResource Amount}" />
+                                            </Grid>
+                                            <Label Text="{Binding Detail}" Style="{StaticResource Muted}" />
+                                            <Label Text="{loc:Translate Shared_Incomplete}" TextColor="{StaticResource SacRed}" FontSize="13"
+                                                   IsVisible="{Binding HasWarning}" />
+                                            <BoxView Style="{StaticResource Separator}" Margin="0,6,0,0" />
+                                        </VerticalStackLayout>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+
+                            <Label Text="{Binding SharedTotalText}" FontFamily="HindSemiBold" HorizontalOptions="End"
+                                   IsVisible="{Binding HasSharedExpenses}" />
+                            <Button Text="{loc:Translate Shared_Add}" Style="{StaticResource SecondaryButton}" Command="{Binding AddSharedExpenseCommand}"
+                                    Margin="0,8,0,0" IsVisible="{Binding CanAddShared}" IsEnabled="{Binding HasPeople}" />
+                        </VerticalStackLayout>
+                    </Border>
                 </VerticalStackLayout>
             </ScrollView>
         </RefreshView>

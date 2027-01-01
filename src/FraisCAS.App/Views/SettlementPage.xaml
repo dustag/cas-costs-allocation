@@ -48,6 +48,30 @@
                             <Label Text="{Binding CountsText}" TextColor="{StaticResource SacTextMuted}" FontSize="13" />
                             <Label Text="{Binding PerParticipantText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" FontSize="15" />
 
+                            <!-- Shared expenses (meals, café…): outside the course costs, settled with them below. -->
+                            <VerticalStackLayout IsVisible="{Binding HasShared}" Spacing="6" Margin="0,8,0,0">
+                                <Label Text="{loc:Translate Settlement_Shared}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding SharedLines}" Spacing="6">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:LineItem">
+                                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                                <VerticalStackLayout>
+                                                    <Label Text="{Binding Label}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
+                                                    <Label Text="{Binding Detail}" TextColor="{StaticResource SacTextMuted}" FontSize="12" />
+                                                </VerticalStackLayout>
+                                                <Label Grid.Column="1" Text="{Binding AmountText}" TextColor="{StaticResource SacText}" FontFamily="HindSemiBold" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                                <BoxView Color="{StaticResource SacBorder}" HeightRequest="1" />
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{loc:Translate Settlement_SharedTotal}" FontFamily="HindSemiBold" TextColor="{StaticResource SacText}" />
+                                    <Label Grid.Column="1" Text="{Binding SharedTotalText}" FontFamily="HindSemiBold" TextColor="{StaticResource SacText}" />
+                                </Grid>
+                                <Label Text="{loc:Translate Settlement_SharedNote}" TextColor="{StaticResource SacTextMuted}" FontSize="12" />
+                            </VerticalStackLayout>
+
                             <!-- Balances per person -->
                             <Label Text="{loc:Translate Settlement_Balances}" FontFamily="HindBold" FontSize="16" TextColor="{StaticResource SacText}" Margin="0,8,0,0" />
                             <!-- Columns: name, leader chip, paid, share, net. The amounts have fixed widths so that the
@@ -149,6 +173,29 @@
                                 </BindableLayout.ItemTemplate>
                             </VerticalStackLayout>
 
+                            <!-- Course costs through the main leader: the shared expenses are settled directly between people. -->
+                            <VerticalStackLayout IsVisible="{Binding HasSharedTransfers}" Spacing="4" Margin="0,4,0,0">
+                                <Label Text="{loc:Translate Settlement_SharedTransfers}" TextColor="{StaticResource SacText}" FontSize="13" />
+                                <VerticalStackLayout BindableLayout.ItemsSource="{Binding SharedTransfers}" Spacing="4">
+                                    <BindableLayout.ItemTemplate>
+                                        <DataTemplate x:DataType="vm:TransferItem">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <Label TextColor="{StaticResource SacText}">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="{Binding FromName}" FontFamily="HindSemiBold" />
+                                                            <Span Text="  →  " TextColor="{StaticResource SacRed}" />
+                                                            <Span Text="{Binding ToName}" FontFamily="HindSemiBold" />
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                                <Label Grid.Column="1" Text="{Binding AmountText}" FontFamily="HindBold" TextColor="{StaticResource SacText}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </BindableLayout.ItemTemplate>
+                                </VerticalStackLayout>
+                            </VerticalStackLayout>
+
                             <Label Text="{Binding CascoText}" IsVisible="{Binding CascoText, Converter={StaticResource IsNotEmpty}}"
                                    TextColor="{StaticResource SacText}" FontSize="13" Margin="0,4,0,0" />
 
@@ -212,7 +259,7 @@
                         <Label Text="{loc:Translate Twint_Heading}" Style="{StaticResource SectionTitle}" />
                         <BoxView Style="{StaticResource RedRule}" />
                         <Label Text="{loc:Translate Twint_Help}" Style="{StaticResource Muted}" />
-                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding Transfers}" Spacing="6">
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding AllTransfers}" Spacing="6">
                             <BindableLayout.ItemTemplate>
                                 <DataTemplate x:DataType="vm:TransferItem">
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
